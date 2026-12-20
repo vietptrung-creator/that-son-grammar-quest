@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Back to Roots: Thất Sơn Grammar Quest</title>
-<meta name="claude:search" content="Game học ngữ pháp tiếng Anh dạng phiêu lưu pixel: học sinh hóa thân Hổ Con đi qua 10 địa danh An Giang, trả lời câu trắc nghiệm để hạ quái lỗi và lên Núi Cấm. Có Chuỗi thử thách 15 ải ngữ pháp chế độ Vượt ải 15 câu tổng hợp và Vòng Extra 15 câu dạng đề thi (chọn đáp án, tìm lỗi sai, câu gần nghĩa), chia ba bậc Đồng, Bạc, Vàng (cơ bản, trung cấp, nâng cao), tính giờ, 3 mạng, chấm sao. Giao diện tối, núi về đêm, nhân vật pixel kiểu game retro.">
+<meta name="claude:search" content="Game học ngữ pháp tiếng Anh dạng phiêu lưu pixel: học sinh hóa thân Hổ Con đi qua 10 địa danh An Giang, trả lời câu trắc nghiệm để hạ quái lỗi và lên Núi Cấm. Có Chuỗi thử thách 15 ải ngữ pháp các Phó bản đánh trùm 15 câu hỗn hợp có bảng xếp hạng và Vòng Extra 15 câu dạng đề thi (chọn đáp án, tìm lỗi sai, câu gần nghĩa), chia ba bậc Đồng, Bạc, Vàng (cơ bản, trung cấp, nâng cao), tính giờ, 3 mạng, chấm sao. Giao diện tối, núi về đêm, nhân vật pixel kiểu game retro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
@@ -266,6 +266,31 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balanc
 .mapgates small{color:var(--muted);font-size:.72rem;text-align:center}
 .mapgates .ex{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--panel))}
 .mapgates .ex.lock{opacity:.6}
+/* ---------- phó bản ---------- */
+.pbcard{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:10px}
+.pbcard.open{border-color:var(--tiger)}
+.pbcard.won{border-color:var(--jade)}
+.pbcard.soon,.pbcard.lock{opacity:.6}
+.pbart .px{width:60px;height:60px}
+.pbinfo b{display:block;font-family:var(--f-display);font-size:1.2rem;line-height:1.1}
+.pbinfo small{display:block;color:var(--muted);font-size:.8rem}
+.pbinfo .pbst{color:var(--ink);font-weight:600;margin-top:2px}
+.pbbtns{display:flex;flex-direction:column;gap:6px}
+.pbbtns .btn{min-height:40px;padding:0 14px;font-size:1rem}
+.pbhero{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;margin-bottom:12px}
+.pbhero .px{width:96px;height:96px}
+.pbhero b{font-family:var(--f-display);font-size:1.3rem;color:var(--ember)}
+.pbhero p{margin:4px 0 0;color:var(--muted)}
+.fighter.foe.rage .px{filter:drop-shadow(0 0 8px var(--ember)) saturate(1.4)}
+.rank{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.rank li{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:8px;align-items:center;background:var(--panel-2);border-radius:10px;padding:7px 10px;font-size:.92rem}
+.rank li.me{outline:2px solid var(--tiger)}
+.rank li.gap{margin-top:6px}
+.rank .rk{text-align:center;font-family:var(--f-display);font-weight:800}
+.rank .rn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank .rs{font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.rank .rt{color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+.myrank{margin:0 0 4px;color:var(--ink)!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
@@ -317,7 +342,7 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balanc
   <div class="stages" id="stages"></div>
   <div class="mapgates">
     <button id="mg-chain"><span>⚔️</span><b>Thử thách</b><small id="mg-chain-s">15 ải</small></button>
-    <button id="mg-va"><span>⛩️</span><b>Vượt ải</b><small id="mg-va-s">15 câu</small></button>
+    <button id="mg-va"><span>🏯</span><b>Phó bản</b><small id="mg-va-s">Đánh trùm</small></button>
     <button id="mg-ex" class="ex"><span id="mg-ex-i">🔒</span><b>Vòng Extra</b><small id="mg-ex-s">Thử lửa</small></button>
   </div>
   <div class="trail" id="trail"></div>
@@ -377,10 +402,17 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balanc
   <div class="screenhead"><button class="iconbtn" data-back aria-label="Về bản đồ">←</button><div><div class="lbl">15 điểm ngữ pháp · <span id="ch-count">0/15</span> ải đã qua</div><h2>Chuỗi thử thách</h2></div></div>
   <div class="chhero"><div id="ch-elder"></div><div class="bubble">Mười lăm ải canh đường lên đỉnh. Qua ải trước mới mở ải sau. Hết <b>3 mạng</b> là phải đánh lại, nên đọc kỹ <b>bí kíp</b> trước mỗi ải.</div></div>
   <div class="tierbar"><span style="--tc:var(--bronze)">Đồng · Cơ bản</span><span style="--tc:var(--silver)">Bạc · Trung cấp</span><span style="--tc:var(--gold)">Vàng · Nâng cao</span></div>
-  <button class="vagate" id="va-open"><span class="vaic">⛩️</span><span><b>Vượt ải · 15 câu</b><small id="va-sub">Mỗi ải 1 câu, đúng 10/15 để vượt. Ông Hổ chỉ ra điểm ngữ pháp còn yếu.</small></span><span class="cst">▶</span></button>
-  <button class="vagate exgate" id="ex-open"><span class="vaic" id="ex-ic">🔒</span><span><b>Vòng Extra · Thử lửa Núi Cấm</b><small id="ex-sub">15 câu dạng đề thi, khó dần. Vượt ải để mở khóa.</small></span><span class="cst">▶</span></button>
+  <button class="vagate" id="va-open"><span class="vaic">🏯</span><span><b>Phó bản · đánh trùm</b><small id="va-sub">15 câu hỗn hợp mỗi phó bản · có bảng xếp hạng.</small></span><span class="cst">▶</span></button>
+  <button class="vagate exgate" id="ex-open"><span class="vaic" id="ex-ic">🔒</span><span><b>Vòng Extra · Thử lửa Núi Cấm</b><small id="ex-sub">15 câu dạng đề thi, khó dần. Thắng phó bản để mở khóa.</small></span><span class="cst">▶</span></button>
   <div id="ch-list"></div>
   <button class="linkbtn" id="ch-unlock">Giáo viên: mở tất cả ải để xem thử</button>
+</section>
+
+<!-- PHÓ BẢN -->
+<section id="s-pb" hidden>
+  <div class="screenhead"><button class="iconbtn" data-back aria-label="Về bản đồ">←</button><div><div class="lbl">Ngữ pháp hỗn hợp · <span id="pb-count">0</span> trùm đã hạ</div><h2>Phó bản</h2></div></div>
+  <div class="chhero"><div id="pb-elder"></div><div class="bubble">Quanh Thất Sơn còn những <b>phó bản</b> do trùm canh giữ. Mỗi phó bản 15 câu, khó dần. Hạ trùm này mới tới trùm sau, và tên em sẽ lên <b>bảng xếp hạng</b>.</div></div>
+  <div id="pb-list"></div>
 </section>
 
 <!-- CHALLENGE PLAY -->
@@ -395,9 +427,9 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balanc
 
 </div>
 
-<script src="config.js?v=20261220d"></script>
-<script src="js/data.js?v=20261220d"></script>
-<script src="js/game.js?v=20261220d"></script>
+<script src="config.js?v=20261220e"></script>
+<script src="js/data.js?v=20261220e"></script>
+<script src="js/game.js?v=20261220e"></script>
 <script>
 loadData().then(function(D){startGame(D);var n=document.getElementById('loadnote');if(n)n.textContent='Câu hỏi lấy từ: '+D.source;})
  .catch(function(e){console.error(e);var n=document.getElementById('loadnote');if(n)n.textContent='Không tải được câu hỏi. Kiểm tra mạng rồi tải lại trang.';});

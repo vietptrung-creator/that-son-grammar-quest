@@ -11,14 +11,16 @@ Game luyện ngữ pháp cho HS THPT Ba Chúc, An Giang. Chủ dự án: Lu (th�
 - HS không gọi AI trực tiếp (điều khoản nhà cung cấp AI cấm người dưới 18 tuổi).
 
 ## Ngân hàng câu hỏi (Sheet tab CauHoi)
-Cột: ma, nhom (M1 / A01–A15 / EX), dang (mc / err), cau_hoi (___ là chỗ trống; err dùng 4 cụm [ngoặc vuông]), dap_an_dung (err: chữ A–D), giai_thich, sai_1/phan_hoi_1/ma_loi_1 … sai_3, vong (M1: luyen/trum; EX: p1/p2/p3).
-Tối thiểu: M1 10 luyện + 5 trùm; mỗi ải 6 câu; EX mỗi phần 5 câu. Tab BiKip: nhom, bac, ten, cong_thuc (dòng cách bằng ||, **đậm**), vi_du.
+Cột: ma, nhom (M1 / A01–A15 / EX / PB1–PB6), dang (mc / err), cau_hoi (___ là chỗ trống; err dùng 4 cụm [ngoặc vuông]), dap_an_dung (err: chữ A–D), giai_thich, sai_1/phan_hoi_1/ma_loi_1 … sai_3, vong (M1: luyen/trum; EX: p1/p2/p3; PB: co/trung/cao).
+Tối thiểu: M1 10 luyện + 5 trùm; mỗi ải 6 câu; EX mỗi phần 5 câu; mỗi PB 5 co (mc) + trung (≥2 mc, ≥2 err, tổng ≥5) + 5 cao (mc, chọn mệnh đề). Tab BiKip: nhom, bac, ten, cong_thuc (dòng cách bằng ||, **đậm**), vi_du.
 
 ## Thiết kế đã chốt
 - 10 màn = 10 địa danh: Trà Sư, Hồ Tà Pạ, Núi Tượng, Núi Két, Núi Nước, Núi Dài Năm Giếng, Núi Dài, Núi Cô Tô, Núi Sam (quái: con sam biển), Núi Cấm. Màn 1 quái Cò Trắng.
 - Ông Hổ dẫn đường; HS tiến hóa Hổ Con → Hổ Tơ → Hổ Săn → Hổ Chiến → Chúa Sơn Lâm → Hổ Có Cánh.
 - 15 ải: Đồng (A01–05, 30s), Bạc (A06–10, 40s), Vàng (A11–15, 45s); 6 câu/lượt, 3 mạng.
-- Vòng Extra: mở sau khi vượt ải (≥10/15); 5 câu mỗi phần p1 chọn đáp án, p2 tìm lỗi sai, p3 câu gần nghĩa (khó, cả 4 phương án đúng ngữ pháp); 60s/câu; ≥12/15 nhận Đôi cánh.
-- Kế hoạch: đổi "Vượt ải" thành "Phó bản": nhiều địa danh phụ, mỗi phó bản một trùm, 15 câu cơ bản → nâng cao, nhiều dạng câu hỏi.
+- Vòng Extra: mở khi thắng min(3, số phó bản đã có) phó bản (hoặc đã vượt ải ở bản cũ); 5 câu mỗi phần p1 chọn đáp án, p2 tìm lỗi sai, p3 câu gần nghĩa (khó, cả 4 phương án đúng ngữ pháp); 60s/câu; ≥12/15 nhận Đôi cánh.
+- Phó bản (thay Vượt ải, code VA cũ còn nhưng không có lối vào): 6 phó bản trong PBS (js/game.js): PB1 Đồi Tức Dụp (Dơi Hang Tức Dụp), PB2 Cánh đồng thốt nốt (Bù Nhìn Thốt Nốt), PB3 Chợ nổi Long Xuyên, PB4 Búng Bình Thiên, PB5 Núi Ba Thê – Óc Eo, PB6 Cù lao Ông Hổ. Hiện có câu cho PB1–PB2.
+  Ngữ pháp hỗn hợp, 100% trắc nghiệm: câu 1–5 cơ bản chọn đáp án; 6–10 trung cấp, mỗi lượt bốc 2–3 câu tìm lỗi sai, còn lại chọn đáp án; 11–15 nâng cao chọn mệnh đề hoàn thành câu. 120s/câu, 5 tim, trùm 15 máu, Hổ Gầm khi đúng 3 câu liên tiếp. Mở dần.
+  Bảng xếp hạng mỗi phó bản: Apps Script doGet ?bxh=PBn trả điểm cao nhất mỗi tên (bằng điểm thì ít giây hơn xếp trên).
 - Giao diện: tối, núi đêm, pixel art; font Baloo 2 + Be Vietnam Pro; ưu tiên điện thoại.
 - Sau mỗi lần sửa config.js hoặc js/*.js, đổi số `?v=` trên các thẻ script trong index.html để trình duyệt HS không dùng bản cũ.

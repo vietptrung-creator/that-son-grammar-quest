@@ -1,12 +1,14 @@
 /* Back to Roots: Thất Sơn Grammar Quest – mã game. Dữ liệu câu hỏi đến từ js/data.js */
 function startGame(D){
 /* ================= SPRITES ================= */
-const PAL={k:'#1A1210',o:'#F28C28',d:'#B9560F',w:'#FFF7EA',p:'#F2A1A8',r:'#E53C32',y:'#F2C14E'};
+const PAL={k:'#1A1210',o:'#F28C28',d:'#B9560F',w:'#FFF7EA',p:'#F2A1A8',r:'#E53C32',y:'#F2C14E',v:'#6B4FA0',n:'#8B5A2B',s:'#E8C07A',g:'#3E8C5A'};
 const SPR={
  cub:["................","..kk........kk..",".kpok......kopk.",".koookkkkkkoook.","kooooookkooooook","koooookookoooook","kookwoooooowkook","kookkooooookkook","kdoowwwwwwwwoodk","kdowwwwkkwwwwodk","koowwkwkkwkwwook",".koowwwwwwwwook.","..kkoowwwwookk..","..kdoowwwwoodk..","..kooowwwwoook..","..kwwkkkkkkwwk.."],
  elder:["................","..kk........kk..",".kpok......kopk.",".koookkkkkkoook.","kooooookkooooook","kwwwookookoowwwk","kookwoooooowkook","kookkooooookkook","kdoowwwwwwwwoodk","kdowwwwkkwwwwodk","koowwkwkkwkwwook",".kwwwwwwwwwwwwk.","..kwwwwwwwwwwk..","...kwwwwwwwwk...","....kwwwwwwk....",".....kwwwwk....."],
  stork:["................",".....kkkk.......","....kwwwwk......","....kwrwwk......","oooooowwwk......","....kkwwwk......","......kwwk......","......kwwk......","......kwwwkkk...",".....kwwwwwwwkk.",".....kwwwwwwkkkk","......kwwwwkkk..",".......kkkkk....","........o.o.....","........o.o.....",".......oo.oo...."],
- boss:["....y.y.y.......","....kyyyyk......","....kwwwwk......","....kwrwwk......","oooooowwwk......","....kkwwwk......","......kwwk......","......kwwk......","......kwwwkkk...",".....kwwwwwwwkk.",".....kwwwwwwkkkk","......kwwwwkkk..",".......kkkkk....","........o.o.....","........o.o.....",".......oo.oo...."]
+ boss:["....y.y.y.......","....kyyyyk......","....kwwwwk......","....kwrwwk......","oooooowwwk......","....kkwwwk......","......kwwk......","......kwwk......","......kwwwkkk...",".....kwwwwwwwkk.",".....kwwwwwwkkkk","......kwwwwkkk..",".......kkkkk....","........o.o.....","........o.o.....",".......oo.oo...."],
+ bat:["................","..k..........k..",".kvk........kvk.",".kvvk......kvvk.","kvvvvk.kk.kvvvvk","kvvvvvkvvkvvvvvk","kvvvvkvvvvkvvvvk","kvvvkvrvvrvkvvvk",".kvvkvvvvvvkvvk.","..kvkvwvvwvkvk..","...kkvvvvvvkk...",".....kvvvvk.....","......kvvk......",".......kk.......","................","................"],
+ scare:["......kkkk......",".....knnnnk.....","....knnnnnnk....","...kkkkkkkkkk...","....kssssssk....","....kskssksk....","....kssssssk....","....ksskkssk....","..kkkkggggkkkk..","..ksggggggggsk..","..k.kggggggk.k..","....kggggggk....","....kgnggngk....",".....kggggk.....",".......nn.......","......nnnn......"]
 };
 function px(name,flip,over){
   const P=over?Object.assign({},PAL,over):PAL;
@@ -62,8 +64,8 @@ const sfx={
 };
 
 /* ================= NAV ================= */
-const SCREENS=['home','map','lesson','battle','reward','book','cards','chain','chal'];
-function show(n){SCREENS.forEach(s=>$('s-'+s).hidden=s!==n);window.scrollTo(0,0);if(n==='map')renderMap();if(n==='book')renderBook();if(n==='cards')renderCards();if(n!=='chal')clearInterval(chTimer);if(n==='chain'){$('ch-elder').innerHTML=px('elder');renderChain()}}
+const SCREENS=['home','map','lesson','battle','reward','book','cards','chain','chal','pb'];
+function show(n){SCREENS.forEach(s=>$('s-'+s).hidden=s!==n);window.scrollTo(0,0);if(n==='map')renderMap();if(n==='book')renderBook();if(n==='cards')renderCards();if(n!=='chal')clearInterval(chTimer);if(n==='pb')renderPB();if(n==='chain'){$('ch-elder').innerHTML=px('elder');renderChain()}}
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>show('map'));
 let toastT;function toast(t){let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';document.body.appendChild(el)}el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2600)}
 
@@ -94,9 +96,9 @@ function renderMap(){
  $('trail').querySelectorAll('.node').forEach(b=>b.onclick=()=>openLevel(+b.dataset.lv));
  $('d-cnt').textContent=S.cards.length+'/10';
  {const st=S.chain||{},eo=exOpen();$('mg-chain-s').textContent=Object.values(st).filter(x=>x&&x.done).length+'/15 ải';
-  $('mg-va-s').textContent=S.va&&S.va.best!=null?'Kỷ lục '+S.va.best+'/15':'15 câu';
+  $('mg-va-s').textContent=pbWins()+' trùm đã hạ';
   $('mg-ex').classList.toggle('lock',!eo);$('mg-ex-i').textContent=eo?(S.ex&&S.ex.wings?'🪽':'🔥'):'🔒';
-  $('mg-ex-s').textContent=!eo?'Vượt ải để mở':S.ex&&S.ex.best!=null?'Kỷ lục '+S.ex.best+'/15':'Đã mở!';}
+  $('mg-ex-s').textContent=!eo?exNeedText():S.ex&&S.ex.best!=null?'Kỷ lục '+S.ex.best+'/15':'Đã mở!';}
  $('d-review').classList.toggle('hot',weakTotal()>0);
  const here=$('trail').querySelector('.node.open');if(here)setTimeout(()=>here.scrollIntoView({block:'center'}),60);
 }
@@ -289,9 +291,9 @@ function renderChain(){
   ${idx.map(i=>{const c=CHAIN[i],s=st[i],open=chOpen(i),ok=s&&s.done;
    return `<button class="crow ${ok?'ok':open?'open':'lock'}" data-ch="${i}"><span class="cn">${String(i+1).padStart(2,'0')}</span><span class="cname"><b>${esc(c.n)}</b><small>${ok?'Kỷ lục '+s.best+'/6':open?'Sẵn sàng':'Qua ải '+String(i).padStart(2,'0')+' để mở'}</small></span><span class="cst">${ok?stars(s.stars):open?'▶':'🔒'}</span></button>`}).join('')}</div>`}).join('');
  $('ch-list').querySelectorAll('.crow').forEach(b=>b.onclick=()=>{const i=+b.dataset.ch;if(!chOpen(i)){toast('Qua ải trước để mở ải này nhé.');return}chIntro(i)});
- if(S.va&&S.va.best!=null)$('va-sub').textContent=`Kỷ lục ${S.va.best}/15${S.va.passed?' · đã vượt ải':''} · lần gần nhất ${S.va.last}/15. Bấm để thử lại.`;
+ $('va-sub').textContent=`${pbWins()} trùm đã hạ · 15 câu hỗn hợp mỗi phó bản · có bảng xếp hạng.`;
  {const eo=exOpen();$('ex-open').classList.toggle('lock',!eo);$('ex-ic').textContent=eo?(S.ex&&S.ex.wings?'🪽':'🔥'):'🔒';
-  $('ex-sub').textContent=!eo?'15 câu dạng đề thi, khó dần. Vượt ải (đúng 10/15) để mở khóa.':S.ex&&S.ex.best!=null?`Kỷ lục ${S.ex.best}/15${S.ex.wings?' · đã có Đôi cánh':''}. Đúng 12/15 để nhận Đôi cánh Núi Cấm.`:'Đã mở! 15 câu dạng đề thi. Đúng 12/15 để nhận Đôi cánh Núi Cấm.'}
+  $('ex-sub').textContent=!eo?'15 câu dạng đề thi, khó dần. '+exNeedText()+' khóa.':S.ex&&S.ex.best!=null?`Kỷ lục ${S.ex.best}/15${S.ex.wings?' · đã có Đôi cánh':''}. Đúng 12/15 để nhận Đôi cánh Núi Cấm.`:'Đã mở! 15 câu dạng đề thi. Đúng 12/15 để nhận Đôi cánh Núi Cấm.'}
  $('ch-unlock').textContent=S.unlockAll?'Khóa lại theo thứ tự':'Giáo viên: mở tất cả ải để xem thử';
 }
 function chIntro(i){
@@ -449,20 +451,20 @@ function vaIntro(){
  $('vab').onclick=()=>show('chain');$('vago').onclick=vaStart;
  show('chal');
 }
-$('va-open').onclick=vaIntro;
+$('va-open').onclick=()=>show('pb');
 
 /* ================= VÒNG EXTRA · THỬ LỬA NÚI CẤM ================= */
 const EXP=['Chọn đáp án đúng','Tìm lỗi sai','Chọn câu gần nghĩa nhất'];
 const EXB=D.ex;
 const EXT=60;
 let EXS=null;
-function exOpen(){return S.unlockAll||!!(S.va&&S.va.passed)}
+function exOpen(){return S.unlockAll||!!(S.va&&S.va.passed)||pbWins()>=pbNeed()}
 function exPart(k){return k<5?0:k<10?1:2}
 function exIntro(){
- if(!exOpen()){toast('Vượt ải (đúng từ 10/15) để mở Vòng Extra nhé.');return}
+ if(!exOpen()){toast(exNeedText()+' Vòng Extra nhé.');return}
  const e=S.ex||{};
  $('ch-play').innerHTML=`<div class="screenhead"><button class="iconbtn" id="exb" aria-label="Về chuỗi thử thách">←</button><div><div class="lbl">Vòng Extra · dạng đề thi</div><h2>Thử lửa Núi Cấm</h2></div></div>
-  <div class="teach">${px('elder')}<div class="bubble">Vòng cuối dành cho Hổ đã vượt ải. <b>15 câu mới</b>, mỗi câu trộn nhiều điểm ngữ pháp, khó dần tới câu cuối. Đúng <b>12/15</b> thì nhận <b>🪽 Đôi cánh Núi Cấm</b>.</div></div>
+  <div class="teach">${px('elder')}<div class="bubble">Vòng cuối dành cho Hổ đã hạ trùm phó bản. <b>15 câu mới</b>, mỗi câu trộn nhiều điểm ngữ pháp, khó dần tới câu cuối. Đúng <b>12/15</b> thì nhận <b>🪽 Đôi cánh Núi Cấm</b>.</div></div>
   <div class="box"><h3>Ba phần thi</h3><p>Câu 1–5: ${EXP[0]}<br>Câu 6–10: ${EXP[1]}, chạm vào phần gạch chân bị sai<br>Câu 11–15: ${EXP[2]}, cả 4 câu đều đúng ngữ pháp, phải xét nghĩa<br>${EXT} giây mỗi câu, không mất mạng.</p></div>
   ${e.best!=null?`<div class="box"><h3>Lần trước</h3><p>Lần gần nhất ${e.last}/15 · kỷ lục ${e.best}/15${e.wings?' · đã có Đôi cánh 🪽':''}</p></div>`:''}
   <div class="nextrow"><button class="btn full" id="exgo">Bắt đầu thử lửa</button></div>`;
@@ -539,7 +541,164 @@ function exEnd(){
  window.scrollTo(0,0);
 }
 $('ex-open').onclick=exIntro;
-$('mg-chain').onclick=()=>show('chain');$('mg-va').onclick=vaIntro;$('mg-ex').onclick=exIntro;
+$('mg-chain').onclick=()=>show('chain');$('mg-va').onclick=()=>show('pb');$('mg-ex').onclick=exIntro;
+
+/* ================= PHÓ BẢN ================= */
+const PBS=[
+ {k:'PB1',n:'Đồi Tức Dụp',boss:'Dơi Hang Tức Dụp',spr:'bat',d:'Hang đá trên đồi, nơi bầy dơi canh giữ lỗi ngữ pháp.'},
+ {k:'PB2',n:'Cánh đồng thốt nốt',boss:'Bù Nhìn Thốt Nốt',spr:'scare',d:'Giữa hàng thốt nốt Tri Tôn, bù nhìn bày bẫy câu sai.'},
+ {k:'PB3',n:'Chợ nổi Long Xuyên',boss:'Ghe Ma Chợ Nổi',spr:'stork',d:'Sắp mở.'},
+ {k:'PB4',n:'Búng Bình Thiên',boss:'Cá Lóc Khổng Lồ',spr:'stork',d:'Sắp mở.'},
+ {k:'PB5',n:'Núi Ba Thê – Óc Eo',boss:'Tượng Đá Óc Eo',spr:'stork',d:'Sắp mở.'},
+ {k:'PB6',n:'Cù lao Ông Hổ',boss:'Bóng Hổ Thử Thách',spr:'stork',d:'Sắp mở.'}
+];
+const PBT=120,PBHP=15,PBLIVES=5;
+const WAVES=['Cơ bản','Trung cấp','Nâng cao'];
+let PBR=null;
+function pbState(){S.pb=S.pb||{};return S.pb}
+function pbBuilt(i){return !!(D.pb&&D.pb[PBS[i].k])}
+function pbOpen(i){return pbBuilt(i)&&(S.unlockAll||i===0||!!(pbState()[PBS[i-1].k]&&pbState()[PBS[i-1].k].win))}
+function pbWins(){return PBS.filter(p=>pbState()[p.k]&&pbState()[p.k].win).length}
+function pbNeed(){return Math.max(1,Math.min(3,PBS.filter((_,i)=>pbBuilt(i)).length))}
+function exNeedText(){return `Thắng ${pbNeed()} phó bản để mở`}
+function renderPB(){
+ const st=pbState();
+ $('pb-elder').innerHTML=px('elder');
+ $('pb-count').textContent=pbWins()+'/'+PBS.filter((_,i)=>pbBuilt(i)).length;
+ $('pb-list').innerHTML=PBS.map((p,i)=>{const s=st[p.k],built=pbBuilt(i),open=pbOpen(i);
+  const status=!built?'Sắp mở':s&&s.win?`Đã hạ · kỷ lục ${s.best}/15 · ${stars(s.stars)}`:open?'Sẵn sàng':'Hạ phó bản trước để mở';
+  return `<div class="pbcard ${!built?'soon':open?'open':'lock'} ${s&&s.win?'won':''}">
+   <div class="pbart">${px(p.spr==='bat'?'bat':p.spr==='scare'?'scare':'stork',false,built?null:{w:'#4A5A55',k:'#22302C',o:'#4A5A55',r:'#4A5A55',y:'#4A5A55'})}</div>
+   <div class="pbinfo"><span class="lbl">Phó bản ${i+1}</span><b>${esc(p.n)}</b><small>Trùm: ${esc(p.boss)}</small><small class="pbst">${esc(status)}</small></div>
+   <div class="pbbtns">${built?`<button class="btn ${open?'':'ghost'}" data-go="${i}">${open?'Vào':'🔒'}</button><button class="btn ghost" data-rank="${i}" aria-label="Bảng xếp hạng">🏆</button>`:''}</div></div>`}).join('');
+ $('pb-list').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const i=+b.dataset.go;if(!pbOpen(i)){toast(`Hạ ${PBS[i-1].n} trước để mở phó bản này.`);return}pbIntro(i)});
+ $('pb-list').querySelectorAll('[data-rank]').forEach(b=>b.onclick=()=>pbRankScreen(+b.dataset.rank));
+}
+function pbIntro(i){
+ const p=PBS[i],s=pbState()[p.k];
+ $('ch-play').innerHTML=`<div class="screenhead"><button class="iconbtn" id="pbb" aria-label="Về danh sách phó bản">←</button><div><div class="lbl">Phó bản ${i+1}</div><h2>${esc(p.n)}</h2></div></div>
+  <div class="pbhero">${px(p.spr==='bat'?'bat':p.spr==='scare'?'scare':'stork')}<div><b>${esc(p.boss)}</b><p>${esc(p.d)}</p></div></div>
+  <div class="box"><h3>Luật phó bản</h3><p>15 câu ngữ pháp hỗn hợp, khó dần qua 3 đợt:<br>Câu 1–5 · Cơ bản: chọn đáp án đúng<br>Câu 6–10 · Trung cấp: chọn đáp án hoặc tìm lỗi sai<br>Câu 11–15 · Nâng cao: chọn mệnh đề hoàn thành câu<br>${PBT} giây mỗi câu · em có ${PBLIVES} tim · trùm có ${PBHP} máu.<br>Trả lời đúng 3 câu liên tiếp tung <b>Hổ Gầm</b>, chém thêm 1 máu.</p></div>
+  ${s&&s.best!=null?`<div class="box"><h3>Thành tích của em</h3><p>Kỷ lục ${s.best}/15${s.win?' · đã hạ trùm '+stars(s.stars):''}</p></div>`:''}
+  <div class="box"><h3>🏆 Top 5 phó bản</h3><div id="pbtop"><p>Đang tải bảng xếp hạng…</p></div></div>
+  <div class="nextrow"><button class="btn full" id="pbgo">Vào phó bản</button></div>`;
+ $('pbb').onclick=()=>show('pb');$('pbgo').onclick=()=>pbStart(i);
+ show('chal');loadRank(p.k,'pbtop',5);
+}
+function pbStart(i){
+ const b=D.pb[PBS[i].k],nerr=2+(Math.random()<.5?1:0);
+ const mid=shuffle([...shuffle(b.terr).slice(0,nerr),...shuffle(b.tmc).slice(0,5-nerr)]);
+ PBR={i,list:[...shuffle(b.co).slice(0,5),...mid,...shuffle(b.cao).slice(0,5)],k:0,right:0,wrong:[],lives:PBLIVES,hp:PBHP,combo:0,t0:Date.now()};
+ pbAsk();
+}
+function pbArena(){
+ const p=PBS[PBR.i];
+ return `<div class="arena" id="pbarena"><div class="stars"></div><div class="ground"></div>
+  <div class="combo ${PBR.combo>=3?'hot':''}" id="pbcombo">${PBR.combo>=3?'🔥 Chuỗi '+PBR.combo:'Chuỗi '+PBR.combo}</div>
+  <div class="hpw"><b>${esc(p.boss)}</b><div class="hp"><i id="pbhp" style="width:${PBR.hp/PBHP*100}%"></i></div><div class="hearts" id="pbhearts">${'❤️'.repeat(PBR.lives)}${'🖤'.repeat(PBLIVES-PBR.lives)}</div></div>
+  <div class="fighter hero" id="pb-hero">${px('cub')}</div><div class="fighter foe big ${PBR.k>=10?'rage':''}" id="pb-foe">${px(p.spr==='bat'?'bat':p.spr==='scare'?'scare':'stork')}</div></div>`;
+}
+function pbAsk(){
+ clearInterval(chTimer);
+ const k=PBR.k,it=PBR.list[k],w=k<5?0:k<10?1:2;let body,opts=null;
+ if(it.k==='mc'){
+  opts=shuffle(it.o);
+  body=`<p class="qtext ${w===2?'long':''}">${esc(it.q).replace(/___/g,'<span class="blank">?</span>')}</p>${w===2?'<div class="lbl" style="margin-top:8px">Chọn mệnh đề hoàn thành câu</div>':''}<div class="opts ${w===2?'longopts':''}" id="pbopts">${opts.map((o,j)=>`<button class="opt" data-k="${j}"><span class="k">${'ABCD'[j]}</span><span>${esc(o[0])}</span></button>`).join('')}</div>`;
+ }else{
+  let n=0;
+  const sent=it.p.map(x=>typeof x==='string'?esc(x):`<button class="seg" data-k="${n}">${esc(x[0])}<sup>${'ABCD'[n++]}</sup></button>`).join('');
+  body=`<p class="qtext errline">${sent}</p><div class="lbl" style="margin-top:8px">Tìm lỗi sai: chạm vào phần sai, hoặc chọn chữ cái</div><div class="opts errpick" id="pbopts">${[0,1,2,3].map(j=>`<button class="opt" data-k="${j}"><span>${'ABCD'[j]}</span></button>`).join('')}</div>`;
+ }
+ $('ch-play').innerHTML=`<div class="screenhead"><button class="iconbtn" id="pbb" aria-label="Rời phó bản">←</button><div><div class="lbl">${esc(PBS[PBR.i].n)} · Đợt ${w+1}: ${WAVES[w]}</div><h2>Câu ${k+1}/15</h2></div></div>
+  ${pbArena()}
+  <div class="vatrack">${PBR.list.map((_,j)=>`<i class="${j<k?(PBR.wrong.includes(j)?'x':'v'):j===k?'now':''}" style="--tc:${['var(--bronze)','var(--silver)','var(--gold)'][j<5?0:j<10?1:2]}"></i>`).join('')}</div>
+  <div class="progress"><span>${k===10?'⚠️ Trùm nổi giận!':k>10?'🔥 Đợt nâng cao':'Đợt '+(w+1)+' · '+WAVES[w]}</span><span id="ch-sec">${PBT}s</span></div>
+  <div class="timebar"><i id="ch-tb"></i></div>
+  <div class="qcard" id="pbq">${body}<div id="pbfb"></div></div>`;
+ $('pbb').onclick=()=>{clearInterval(chTimer);show('pb')};
+ $('pbq').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>pbAnswer(opts,+b.dataset.k));
+ const end=Date.now()+PBT*1000;
+ chTimer=setInterval(()=>{const left=Math.max(0,end-Date.now());const tb=$('ch-tb');if(!tb){clearInterval(chTimer);return}
+  tb.style.width=(left/(PBT*1000)*100)+'%';tb.classList.toggle('low',left<15000);$('ch-sec').textContent=Math.ceil(left/1000)+'s';
+  if(left<=0){clearInterval(chTimer);pbAnswer(opts,-1)}},250);
+ window.scrollTo(0,0);
+}
+function pbAnswer(opts,pick){
+ const q=$('pbq');if(!q||q.classList.contains('locked'))return;q.classList.add('locked');clearInterval(chTimer);
+ const it=PBR.list[PBR.k],mark=(j,c)=>q.querySelectorAll(`[data-k="${j}"]`).forEach(b=>b.classList.add(c));let ok,fb;
+ if(it.k==='mc'){const ci=opts.findIndex(o=>o[1]==='');ok=pick===ci;mark(ci,'good');if(!ok&&pick>=0)mark(pick,'bad');
+  fb=ok?`<div>${esc(it.ok)}</div>`:`${pick>=0?`<div>${esc(opts[pick][1])}</div>`:''}<div>Đáp án đúng: <b>${esc(opts[ci][0])}</b>. ${esc(it.ok)}</div>`}
+ else{ok=pick===it.a;mark(it.a,'good');if(!ok&&pick>=0)mark(pick,'bad');
+  fb=ok?`<div>Sửa: <b>${esc(it.fix)}</b>. ${esc(it.ok)}</div>`:`<div>Lỗi nằm ở phần <b>${'ABCD'[it.a]}</b>, sửa thành <b>${esc(it.fix)}</b>. ${esc(it.ok)}</div>`}
+ let head;
+ if(ok){PBR.right++;PBR.combo++;const roar=PBR.combo%3===0;PBR.hp=Math.max(0,PBR.hp-(roar?2:1));S.xp+=roar?25:20;
+  anim($('pb-hero'),'lunge');setTimeout(()=>anim($('pb-foe'),'hit'),160);
+  if(roar){sfx.roar();const r=document.createElement('div');r.className='roar';r.textContent='HỔ GẦM!';$('pbarena').appendChild(r);setTimeout(()=>r.remove(),900)}else sfx.hit();
+  head=`<div class="verdict ok">${PRAISE[Math.random()*PRAISE.length|0]} +${roar?25:20} ⭐${roar?' · Hổ Gầm!':''}</div>`}
+ else{PBR.combo=0;PBR.lives--;PBR.wrong.push(PBR.k);sfx.bad();anim(q,'shake');anim($('pb-hero'),'hit');
+  head=`<div class="verdict no">${pick<0?'Hết giờ!':'Trúng đòn phản công!'} Mất 1 tim.</div>`}
+ save();
+ const hp=$('pbhp');if(hp)hp.style.width=(PBR.hp/PBHP*100)+'%';
+ const he=$('pbhearts');if(he)he.textContent='❤️'.repeat(PBR.lives)+'🖤'.repeat(PBLIVES-PBR.lives);
+ const c=$('pbcombo');if(c){c.textContent=PBR.combo>=3?'🔥 Chuỗi '+PBR.combo:'Chuỗi '+PBR.combo;c.classList.toggle('hot',PBR.combo>=3)}
+ const over=PBR.lives<=0,last=PBR.k===14;
+ $('pbfb').innerHTML=`<div class="fb">${px('elder')}<div class="bubble">${head}${fb}</div></div><div class="nextrow"><button class="btn full" id="pbnx">${over||last?'Xem kết quả':'Câu tiếp'}</button></div>`;
+ $('pbnx').onclick=()=>{if(over||last)pbEnd();else{PBR.k++;pbAsk()}};
+ $('pbfb').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function pbEnd(){
+ const p=PBS[PBR.i],st=pbState(),sec=Math.round((Date.now()-PBR.t0)/1000),win=PBR.lives>0,r=PBR.right;
+ const nstar=win?(PBR.lives>=5?3:PBR.lives>=3?2:1):0,prev=st[p.k]||{},first=win&&!prev.win;
+ st[p.k]={win:!!(prev.win||win),best:Math.max(prev.best||0,r),stars:Math.max(prev.stars||0,nstar)};
+ if(first)S.xp+=100;bumpStreak();save();win?sfx.win():sfx.bad();
+ const done=PBR.k+1;
+ const rows=[0,1,2].map(wv=>{const idx=[0,1,2,3,4].map(j=>wv*5+j).filter(j=>j<done),got=idx.filter(j=>!PBR.wrong.includes(j)).length;
+  return `<div class="vrow" style="--tc:${['var(--bronze)','var(--silver)','var(--gold)'][wv]}"><span>Đợt ${wv+1} · ${WAVES[wv]}</span><div class="vbar"><i style="width:${idx.length?got/5*100:0}%"></i></div><b>${idx.length?got+'/5':'–'}</b></div>`}).join('');
+ const miss=PBR.wrong.map(j=>{const it=PBR.list[j];return `<div class="missrow"><b>Câu ${j+1}</b> · ${esc(it.k==='mc'?it.o[0][0]:'Phần '+'ABCD'[it.a]+' → '+it.fix)}</div>`}).join('');
+ const code=`TSGQ|${S.name}|${p.k}|${r}/15|${win?'thang':'thua'}|${sec}s`;
+ const nx=PBR.i+1<PBS.length&&pbOpen(PBR.i+1)?PBR.i+1:null;
+ $('ch-play').innerHTML=`<div class="phase">${win?px('cub'):px(p.spr==='bat'?'bat':p.spr==='scare'?'scare':'stork')}
+  <div class="lbl">${esc(p.n)} · ${sec} giây</div>
+  <h2>${win?'Hạ gục '+esc(p.boss)+'!':'Em đã gục ngã'}</h2>
+  ${win?`<div class="bigstars" style="color:var(--gold)">${stars(nstar)}</div>`:''}
+  <div class="vascore">${r}<small>/15</small></div>
+  <p>${win?(first?'+100 ⭐ thưởng lần đầu hạ trùm. ':''):`Hết ${PBLIVES} tim ở câu ${done}. Ôn lại các câu sai rồi phục thù nhé. `}Kỷ lục: ${st[p.k].best}/15.</p></div>
+  <div class="box"><h3>🏆 Thứ hạng của em</h3><div id="pbmyrank"><p>${CFG.SCRIPT_URL?'Đang cập nhật bảng xếp hạng…':'Bảng xếp hạng cần kết nối máy nhận kết quả.'}</p></div></div>
+  <div class="box"><h3>Kết quả theo đợt</h3>${rows}</div>
+  ${miss?`<div class="box"><h3>Đáp án các câu em sai</h3>${miss}</div>`:''}
+  <div class="box"><h3>📤 Mã kết quả</h3><p class="sendst" id="sendst">${sendNote()}</p><div class="copyrow"><input id="pbcode" readonly value="${esc(code)}" aria-label="Mã kết quả"><button class="btn ghost" id="pbcp" style="min-height:44px;padding:0 14px;font-size:1rem">Chép</button></div></div>
+  <div class="homecta">${nx!==null&&win?`<button class="btn full" id="pbn">Phó bản tiếp: ${esc(PBS[nx].n)}</button>`:''}<button class="btn ${nx!==null&&win?'ghost':''} full" id="pbr">${win?'Đánh lại để lấy 3 sao':'Phục thù'}</button><button class="btn ghost full" id="pbl">Về danh sách phó bản</button></div>`;
+ if($('pbn'))$('pbn').onclick=()=>pbIntro(nx);
+ $('pbr').onclick=()=>pbIntro(PBR.i);$('pbl').onclick=()=>show('pb');
+ $('pbcp').onclick=()=>{const v=$('pbcode').value;try{navigator.clipboard.writeText(v).then(()=>toast('Đã chép mã kết quả.'),()=>{$('pbcode').select();toast('Em bấm giữ để chép mã nhé.')})}catch(e){$('pbcode').select();toast('Em bấm giữ để chép mã nhé.')}};
+ report({che_do:'Phó bản',nhom:p.k,diem:r,tong:15,chi_tiet:(win?'Thắng · còn '+PBR.lives+' tim':'Thua ở câu '+done)+' · sai câu: '+(PBR.wrong.map(j=>j+1).join(', ')||'không'),thoi_gian:sec,ma:code});
+ if(CFG.SCRIPT_URL)setTimeout(()=>loadRank(p.k,'pbmyrank',5,true),2500);
+ window.scrollTo(0,0);
+}
+/* ---------- bảng xếp hạng ---------- */
+const normName=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+function rankHTML(list,max,mine){
+ if(!list.length)return '<p>Chưa có ai hạ phó bản này. Em hãy là người đầu tiên!</p>';
+ const me=normName(S.name),pos=list.findIndex(x=>normName(x.ten)===me);
+ let h=(mine?`<p class="myrank">${pos>=0?`Em đang đứng <b>hạng ${pos+1}</b> trên ${list.length} Hổ đã vào phó bản này.`:'Kết quả của em đang được cập nhật, em mở lại bảng sau ít phút nhé.'}</p>`:'')+'<ol class="rank">';
+ list.slice(0,max).forEach((x,i)=>{h+=`<li class="${normName(x.ten)===me?'me':''}"><span class="rk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="rn">${esc(x.ten)}</span><span class="rs">${esc(x.diem)}/15</span><span class="rt">${esc(x.tg)}s</span></li>`});
+ if(pos>=max){const x=list[pos];h+=`<li class="me gap"><span class="rk">${pos+1}</span><span class="rn">${esc(x.ten)}</span><span class="rs">${esc(x.diem)}/15</span><span class="rt">${esc(x.tg)}s</span></li>`}
+ return h+'</ol>';
+}
+function loadRank(k,elId,max,mine){
+ const el=()=>document.getElementById(elId);
+ if(!CFG.SCRIPT_URL){if(el())el().innerHTML='<p>Bảng xếp hạng cần kết nối máy nhận kết quả.</p>';return}
+ fetch(CFG.SCRIPT_URL+'?bxh='+encodeURIComponent(k)+'&t='+Date.now()).then(r=>r.json()).then(d=>{if(el())el().innerHTML=rankHTML(Array.isArray(d.list)?d.list:[],max,mine)})
+  .catch(()=>{if(el())el().innerHTML='<p>Chưa tải được bảng xếp hạng. Kiểm tra mạng rồi thử lại.</p>'});
+}
+function pbRankScreen(i){
+ const p=PBS[i];
+ $('ch-play').innerHTML=`<div class="screenhead"><button class="iconbtn" id="pbb" aria-label="Về danh sách phó bản">←</button><div><div class="lbl">Bảng xếp hạng · Phó bản ${i+1}</div><h2>${esc(p.n)}</h2></div></div>
+  <div class="box"><p>Xếp theo số câu đúng cao nhất của mỗi Hổ; bằng điểm thì ai nhanh hơn xếp trên.</p><div id="pbrankall"><p>Đang tải…</p></div></div>
+  <div class="homecta"><button class="btn ghost full" id="pbrl">Tải lại</button></div>`;
+ $('pbb').onclick=()=>show('pb');$('pbrl').onclick=()=>loadRank(p.k,'pbrankall',20,true);
+ show('chal');loadRank(p.k,'pbrankall',20,true);
+}
 
 /* ================= GỬI KẾT QUẢ VỀ GOOGLE SHEET ================= */
 const CFG=window.TSGQ_CONFIG||{};

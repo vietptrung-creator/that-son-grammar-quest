@@ -57,6 +57,20 @@ function build(rows,bk){
   ex[p]=items.length>=5?items:null;
  });
  D.ex=ex;
+ /* Phó bản */
+ const toItem=r=>{
+  if(T(r.dang).toLowerCase()==='err'){const parts=errParts(r.cau_hoi),a='ABCD'.indexOf(T(r.dap_an_dung).toUpperCase());
+   return parts&&a>=0&&ok(r)?{k:'err',p:parts,a,fix:r.sai_1,ok:r.giai_thich}:null}
+  return mcOk(r)?{k:'mc',q:r.cau_hoi,ok:r.giai_thich,o:[[r.dap_an_dung,''],[r.sai_1,r.phan_hoi_1],[r.sai_2,r.phan_hoi_2],[r.sai_3,r.phan_hoi_3]]}:null;
+ };
+ const pb={};
+ for(let i=1;i<=6;i++){
+  const k='PB'+i,rs=g(k),by=v=>rs.filter(r=>T(r.vong).toLowerCase()===v).map(toItem).filter(Boolean);
+  const co=by('co').filter(x=>x.k==='mc'),tr=by('trung'),cao=by('cao').filter(x=>x.k==='mc');
+  const tmc=tr.filter(x=>x.k==='mc'),terr=tr.filter(x=>x.k==='err');
+  pb[k]=co.length>=5&&cao.length>=5&&tmc.length>=2&&terr.length>=2&&tmc.length+terr.length>=5?{co,tmc,terr,cao}:null;
+ }
+ D.pb=pb;
  return D;
 }
 
@@ -68,6 +82,7 @@ window.loadData=async function(){
  if(S&&S.m1){D.m1=S.m1;D.practice=S.practice;D.boss=S.boss}else{D.m1=L.m1;D.practice=L.practice;D.boss=L.boss}
  D.chain=L.chain.map((c,i)=>(S&&S.chain[i])||c);
  D.ex={};['p1','p2','p3'].forEach(p=>D.ex[p]=(S&&S.ex[p])||L.ex[p]);
+ D.pb={};for(let i=1;i<=6;i++){const k='PB'+i;D.pb[k]=(S&&S.pb[k])||L.pb[k]||null}
  return D;
 };
 })();

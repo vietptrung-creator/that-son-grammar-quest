@@ -31,6 +31,25 @@ function doPost(e) {
   }
 }
 
-function doGet() {
-  return ContentService.createTextOutput('Thất Sơn Grammar Quest: máy nhận kết quả đang chạy.');
+/** Bảng xếp hạng phó bản: ?bxh=PB1 → điểm cao nhất của mỗi học sinh (chỉ họ tên, điểm, thời gian). */
+function doGet(e) {
+  const nhom = e && e.parameter && e.parameter.bxh;
+  if (!nhom) return ContentService.createTextOutput('Thất Sơn Grammar Quest: máy nhận kết quả đang chạy.');
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TAB);
+  const best = {};
+  if (sh && sh.getLastRow() > 1) {
+    const rows = sh.getRange(2, 1, sh.getLastRow() - 1, 9).getValues();
+    rows.forEach(r => {
+      if (String(r[3]) !== 'Phó bản' || String(r[4]) !== nhom) return;
+      const ten = String(r[1]).trim(); if (!ten) return;
+      const key = ten.toLowerCase().replace(/\s+/g, ' ');
+      const diem = Number(r[5]) || 0, tg = Number(r[8]) || 99999;
+      const b = best[key];
+      if (!b) best[key] = { ten: ten, diem: diem, tg: tg, luot: 1 };
+      else { b.luot++; if (diem > b.diem || (diem === b.diem && tg < b.tg)) { b.diem = diem; b.tg = tg; b.ten = ten; } }
+    });
+  }
+  const list = Object.keys(best).map(k => best[k]).sort((a, b) => b.diem - a.diem || a.tg - b.tg).slice(0, 100);
+  return ContentService.createTextOutput(JSON.stringify({ nhom: nhom, list: list }))
+    .setMimeType(ContentService.MimeType.JSON);
 }
