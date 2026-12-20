@@ -20,3 +20,4 @@ Tối thiểu: M1 10 luyện + 5 trùm; mỗi ải 6 câu; EX mỗi phần 5 câ
 - Vòng Extra: mở sau khi vượt ải (≥10/15); 5 câu mỗi phần p1 chọn đáp án, p2 tìm lỗi sai, p3 câu gần nghĩa (khó, cả 4 phương án đúng ngữ pháp); 60s/câu; ≥12/15 nhận Đôi cánh.
 - Kế hoạch: đổi "Vượt ải" thành "Phó bản": nhiều địa danh phụ, mỗi phó bản một trùm, 15 câu cơ bản → nâng cao, nhiều dạng câu hỏi.
 - Giao diện: tối, núi đêm, pixel art; font Baloo 2 + Be Vietnam Pro; ưu tiên điện thoại.
+- Sau mỗi lần sửa config.js hoặc js/*.js, đổi số `?v=` trên các thẻ script trong index.html để trình duyệt HS không dùng bản cũ.

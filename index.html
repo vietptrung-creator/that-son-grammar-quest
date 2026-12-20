@@ -397,9 +397,9 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balanc
 
 </div>
 
-<script src="config.js"></script>
-<script src="js/data.js"></script>
-<script src="js/game.js"></script>
+<script src="config.js?v=20261220b"></script>
+<script src="js/data.js?v=20261220b"></script>
+<script src="js/game.js?v=20261220b"></script>
 <script>
 loadData().then(function(D){startGame(D);var n=document.getElementById('loadnote');if(n)n.textContent='Câu hỏi lấy từ: '+D.source;})
  .catch(function(e){console.error(e);var n=document.getElementById('loadnote');if(n)n.textContent='Không tải được câu hỏi. Kiểm tra mạng rồi tải lại trang.';});
