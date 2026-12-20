@@ -552,7 +552,7 @@ const WAVES=['Cơ bản','Trung cấp','Nâng cao'];
 let PBR=null;
 function pbState(){S.pb=S.pb||{};return S.pb}
 function pbBuilt(i){return !!(D.pb&&D.pb[PBS[i].k])}
-function pbOpen(i){return pbBuilt(i)&&(S.unlockAll||i===0||!!(pbState()[PBS[i-1].k]&&pbState()[PBS[i-1].k].win))}
+function pbOpen(i){return pbBuilt(i)}
 function pbWins(){return PBS.filter(p=>pbState()[p.k]&&pbState()[p.k].win).length}
 function pbNeed(){return Math.max(1,Math.min(3,PBS.filter((_,i)=>pbBuilt(i)).length))}
 function exNeedText(){return `Thắng ${pbNeed()} phó bản để mở`}
