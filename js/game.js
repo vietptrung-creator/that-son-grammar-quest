@@ -457,13 +457,13 @@ let EXS=null;
 function exOpen(){return S.unlockAll||!!(S.va&&S.va.passed)||pbWins()>=pbNeed()}
 function exPart(k){return k<5?0:k<10?1:2}
 function exIntro(){
- if(!exOpen()){toast(exNeedText()+' Vòng Extra nhé.');return}
+ if(!exOpen()){toast(exNeedText()+' Đại chiến Vồ Bồ Hong nhé.');return}
  const e=S.ex||{};
- $('ch-play').innerHTML=`<div class="screenhead"><button class="iconbtn" id="exb" aria-label="Về chuỗi thử thách">←</button><div><div class="lbl">Vòng Extra · dạng đề thi</div><h2>Thử lửa Núi Cấm</h2></div></div>
+ $('ch-play').innerHTML=`<div class="screenhead"><button class="iconbtn" id="exb" aria-label="Về chuỗi thử thách">←</button><div><div class="lbl">Trận cuối · dạng đề thi</div><h2>Đại chiến Vồ Bồ Hong</h2></div></div>
   <div class="teach">${px('elder')}<div class="bubble">Vòng cuối dành cho Hổ đã hạ trùm phó bản. <b>15 câu mới</b>, mỗi câu trộn nhiều điểm ngữ pháp, khó dần tới câu cuối. Đúng <b>12/15</b> thì nhận <b>🪽 Đôi cánh Núi Cấm</b>.</div></div>
   <div class="box"><h3>Ba phần thi</h3><p>Câu 1–5: ${EXP[0]}<br>Câu 6–10: ${EXP[1]}, chạm vào phần gạch chân bị sai<br>Câu 11–15: ${EXP[2]}, cả 4 câu đều đúng ngữ pháp, phải xét nghĩa<br>${EXT} giây mỗi câu, không mất mạng.</p></div>
   ${e.best!=null?`<div class="box"><h3>Lần trước</h3><p>Lần gần nhất ${e.last}/15 · kỷ lục ${e.best}/15${e.wings?' · đã có Đôi cánh 🪽':''}</p></div>`:''}
-  <div class="nextrow"><button class="btn full" id="exgo">Bắt đầu thử lửa</button></div>`;
+  <div class="nextrow"><button class="btn full" id="exgo">Vào đại chiến</button></div>`;
  $('exb').onclick=()=>show('chain');$('exgo').onclick=exStart;
  show('chal');
 }
@@ -480,9 +480,9 @@ function exAsk(){
   const sent=it.p.map(x=>typeof x==='string'?esc(x):`<button class="seg" data-k="${n}">${esc(x[0])}<sup>${'ABCD'[n++]}</sup></button>`).join('');
   body=`<p class="qtext errline">${sent}</p><div class="lbl" style="margin-top:8px">Chạm vào phần sai, hoặc chọn chữ cái</div><div class="opts errpick" id="exopts">${[0,1,2,3].map(j=>`<button class="opt" data-k="${j}"><span>${'ABCD'[j]}</span></button>`).join('')}</div>`;
  }
- $('ch-play').innerHTML=`<div class="screenhead"><button class="iconbtn" id="exb" aria-label="Bỏ vòng extra">←</button><div><div class="lbl">Vòng Extra · Phần ${part+1}: ${EXP[part]}</div><h2>Câu ${k+1}/15</h2></div></div>
+ $('ch-play').innerHTML=`<div class="screenhead"><button class="iconbtn" id="exb" aria-label="Bỏ vòng extra">←</button><div><div class="lbl">Đại chiến Vồ Bồ Hong · Phần ${part+1}: ${EXP[part]}</div><h2>Câu ${k+1}/15</h2></div></div>
   <div class="vatrack">${EXS.list.map((_,j)=>`<i class="${j<k?(EXS.wrong.includes(j)?'x':'v'):j===k?'now':''}" style="--tc:${['var(--bronze)','var(--silver)','var(--gold)'][exPart(j)]}"></i>`).join('')}</div>
-  <div class="progress"><span>${k>=10?'🔥 Câu phân loại':'Thử lửa Núi Cấm'}</span><span id="ch-sec">${EXT}s</span></div>
+  <div class="progress"><span>${k>=10?'🔥 Câu phân loại':'Đại chiến Vồ Bồ Hong'}</span><span id="ch-sec">${EXT}s</span></div>
   <div class="timebar"><i id="ch-tb"></i></div>
   <div class="qcard" id="exq">${body}<div id="exfb"></div></div>`;
  $('exb').onclick=()=>{clearInterval(chTimer);show('chain')};
@@ -523,16 +523,16 @@ function exEnd(){
  const miss=EXS.wrong.map(j=>{const it=EXS.list[j];const ans=it.k==='mc'?it.o[0][0]:`Phần ${'ABCD'[it.a]} → ${it.fix}`;return `<div class="missrow"><b>Câu ${j+1}</b> · ${esc(ans)}</div>`}).join('');
  const code=`TSGQ|${S.name}|EX|${r}/15|sai:${EXS.wrong.map(j=>j+1).join(',')||'0'}|${sec}s`;
  $('ch-play').innerHTML=`<div class="phase">${wings?`<div class="wingwrap">${px('cub')}<span class="wing l">🪽</span><span class="wing r">🪽</span></div>`:px('stork')}
-  <div class="lbl">Vòng Extra · ${sec} giây</div>
-  <h2>${wings?'Như hổ thêm cánh!':'Lửa còn chưa tôi đủ'}</h2>
+  <div class="lbl">Đại chiến Vồ Bồ Hong · ${sec} giây</div>
+  <h2>${wings?'Như hổ thêm cánh!':'Chưa chinh phục được Vồ Bồ Hong'}</h2>
   <div class="vascore">${r}<small>/15</small></div>
   <p>${wings?(firstWings?'Em nhận <b>🪽 Đôi cánh Núi Cấm</b> và +100 ⭐. ':'Em vẫn giữ Đôi cánh Núi Cấm. '):'Cần đúng 12/15 để nhận Đôi cánh Núi Cấm. '}Kỷ lục: ${S.ex.best}/15.</p></div>
   <div class="box"><h3>Kết quả theo phần</h3>${rows}</div>
   ${miss?`<div class="box"><h3>Đáp án các câu em sai</h3>${miss}</div>`:''}
   <p class="sendst" id="sendst">${sendNote()}</p>
-  <div class="homecta"><button class="btn full" id="exr">Thử lửa lần nữa</button><button class="btn ghost full" id="exl">Về chuỗi thử thách</button></div>`;
+  <div class="homecta"><button class="btn full" id="exr">Đại chiến lần nữa</button><button class="btn ghost full" id="exl">Về chuỗi thử thách</button></div>`;
  $('exr').onclick=exIntro;
- report({che_do:'Vòng Extra',nhom:'EX',diem:r,tong:15,chi_tiet:(wings?'Đôi cánh · ':'')+'Sai câu: '+(EXS.wrong.map(j=>j+1).join(', ')||'không'),thoi_gian:sec,ma:code});$('exl').onclick=()=>show('chain');
+ report({che_do:'Đại chiến Vồ Bồ Hong',nhom:'EX',diem:r,tong:15,chi_tiet:(wings?'Đôi cánh · ':'')+'Sai câu: '+(EXS.wrong.map(j=>j+1).join(', ')||'không'),thoi_gian:sec,ma:code});$('exl').onclick=()=>show('chain');
  window.scrollTo(0,0);
 }
 $('ex-open').onclick=exIntro;
