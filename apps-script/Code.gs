@@ -4,7 +4,7 @@
  * rồi Triển khai → Ứng dụng web (Thực thi với tư cách: Tôi · Ai có quyền truy cập: Bất kỳ ai).
  */
 const TAB = 'KetQua';
-const HEAD = ['Thời điểm nhận', 'Họ tên', 'Lớp', 'Chế độ', 'Nhóm', 'Điểm', 'Tổng', 'Chi tiết', 'Thời gian làm (giây)', 'XP', 'Mã kết quả'];
+const HEAD = ['Thời điểm nhận', 'Họ tên', 'Môn phái', 'Chế độ', 'Nhóm', 'Điểm', 'Tổng', 'Chi tiết', 'Thời gian làm (giây)', 'XP', 'Mã kết quả'];
 
 function doPost(e) {
   const lock = LockService.getScriptLock();

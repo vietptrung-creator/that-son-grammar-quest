@@ -69,16 +69,28 @@ let toastT;function toast(t){let el=document.querySelector('.toast');if(!el){el=
 
 /* ================= HOME ================= */
 $('home-elder').innerHTML=px('elder');
-$('tname').value=S.name;$('tclass').value=S.cls||'';
+const SECTS=[
+ {n:'Thất Sơn Phái',i:'⛰️',c:'#8FB8C9',d:'Vững như bảy núi'},
+ {n:'Tràm Xanh Môn',i:'🌿',c:'#46C38D',d:'Bền bỉ như rừng tràm Trà Sư'},
+ {n:'Thốt Nốt Môn',i:'🌴',c:'#F28C28',d:'Ngọt bền như thốt nốt Tri Tôn'},
+ {n:'Hậu Giang Bang',i:'🌊',c:'#5AA9F0',d:'Cuồn cuộn như sông Hậu'},
+ {n:'Óc Eo Phái',i:'🏺',c:'#F2C14E',d:'Gìn giữ cổ học Óc Eo'}
+];
+const sectOf=n=>SECTS.find(s=>s.n===n);
+let pickSect=S.cls&&sectOf(S.cls)?S.cls:'';
+function drawSects(){$('sects').innerHTML='<legend>Chọn môn phái</legend>'+SECTS.map(s=>`<button type="button" class="sect" role="radio" aria-checked="${s.n===pickSect}" data-s="${esc(s.n)}" style="--sc:${s.c}"><span class="si">${s.i}</span><span><b>${esc(s.n)}</b><small>${esc(s.d)}</small></span></button>`).join('');
+ $('sects').querySelectorAll('.sect').forEach(b=>b.onclick=()=>{pickSect=b.dataset.s;tone(520,.06);drawSects()})}
+drawSects();
+$('tname').value=S.name;
 if(S.name){$('home-say').innerHTML=`Chào <b>${esc(S.name)}</b>! Ông Hổ đợi em nãy giờ. Đi tiếp thôi!`;$('go-map').textContent='Tiếp tục hành trình'}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 $('nameform').onsubmit=e=>{e.preventDefault();$('go-map').click()};
-$('go-map').onclick=()=>{const v=$('tname').value.trim();if(!v){$('tname').focus();toast('Em nhập tên trước nhé, để thầy cô biết bài của ai.');return}S.name=v;S.cls=$('tclass').value.trim();save();tone(660,.08);show('map')};
+$('go-map').onclick=()=>{const v=$('tname').value.trim();if(!v){$('tname').focus();toast('Em nhập tên trước nhé, để thầy cô biết bài của ai.');return}if(!pickSect){toast('Em chọn một môn phái để gia nhập nhé.');return}S.name=v;S.cls=pickSect;save();tone(660,.08);show('map')};
 
 /* ================= MAP ================= */
 function renderMap(){
  const si=stageIdx();
- $('tb-ava').innerHTML=px('cub');$('tb-name').textContent=S.name||'Hổ Con';$('tb-stage').textContent=STAGES[si].n;
+ $('tb-ava').innerHTML=px('cub');$('tb-name').textContent=S.name||'Hổ Con';{const sp=sectOf(S.cls);$('tb-stage').innerHTML=esc(STAGES[si].n)+(sp?` · <span class="sp" style="--sc:${sp.c}">${sp.i} ${esc(sp.n)}</span>`:'')}
  $('tb-xp').textContent=S.xp;$('tb-streak').textContent=S.streak.n;$('snd').textContent=S.sound?'🔊':'🔇';
  $('stages').innerHTML=STAGES.map((s,k)=>`<div class="stg ${k<=si?'on':''} ${k===5?'wing':''}"><i></i>${s.n}</div>`).join('');
  const cur=S.cleared.length;let h='';
