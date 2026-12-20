@@ -6,7 +6,7 @@ Game luyện ngữ pháp cho HS THPT Ba Chúc, An Giang. Chủ dự án: Lu (th�
 - Web tĩnh trên GitHub Pages, không build, không thư viện.
 - `index.html`: CSS + markup. `js/game.js`: toàn bộ logic, bọc trong `startGame(D)`. `js/data.js`: `loadData()` đọc Google Sheet (gviz CSV, tab `CauHoi` và `BiKip`), từng nhóm thiếu câu thì dùng `data/*.json`.
 - `config.js`: `SHEET_ID` (ngân hàng câu hỏi, chia sẻ ai có link đều xem) và `SCRIPT_URL` (Apps Script nhận kết quả, ghi vào Sheet kết quả riêng tư).
-- Màn chào: HS nhập họ tên và chọn 1 trong 5 môn phái (Thất Sơn Phái, Tràm Xanh Môn, Thốt Nốt Môn, Hậu Giang Bang, Óc Eo Phái); lưu ở S.cls, gửi trong trường `lop`, cột "Môn phái" ở Sheet kết quả.
+- Màn chào: HS chỉ nhập họ tên (Lu đã bỏ ô Lớp và môn phái; có thể thêm lại sau).
 - Tiến độ HS lưu `localStorage` khóa `tsgq-v1`; hàng đợi kết quả chưa gửi: `tsgq-outbox`.
 - HS không gọi AI trực tiếp (điều khoản nhà cung cấp AI cấm người dưới 18 tuổi).
 

@@ -266,14 +266,6 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balanc
 .mapgates small{color:var(--muted);font-size:.72rem;text-align:center}
 .mapgates .ex{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--panel))}
 .mapgates .ex.lock{opacity:.6}
-.sects{border:0;padding:0;margin:4px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.sects legend{font-weight:600;padding:0;margin-bottom:6px}
-.sect{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:center;text-align:left;background:var(--night);border:2px solid var(--line);border-radius:12px;padding:8px 10px;min-height:56px}
-.sect .si{font-size:1.5rem;text-align:center}
-.sect b{display:block;font-family:var(--f-display);font-size:1.02rem;line-height:1.1;color:var(--sc)}
-.sect small{display:block;color:var(--muted);font-size:.72rem;line-height:1.25}
-.sect[aria-checked="true"]{border-color:var(--sc);background:color-mix(in srgb,var(--sc) 18%,var(--night))}
-.who small .sp{color:var(--sc);font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
@@ -303,8 +295,7 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balanc
   <form class="namebox" id="nameform">
     <label for="tname">Tên của Hổ Con (họ tên em)</label>
     <input id="tname" autocomplete="off" maxlength="40" placeholder="Ví dụ: Nguyễn Văn An">
-    <fieldset class="sects" id="sects"><legend>Chọn môn phái</legend></fieldset>
-    <p class="hint">Họ tên và môn phái đi kèm kết quả em gửi cho thầy cô.</p>
+    <p class="hint">Họ tên đi kèm kết quả em gửi cho thầy cô.</p>
   </form>
   <div class="homecta">
     <button class="btn full" id="go-map">Lên đường</button>
@@ -404,9 +395,9 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balanc
 
 </div>
 
-<script src="config.js?v=20261220c"></script>
-<script src="js/data.js?v=20261220c"></script>
-<script src="js/game.js?v=20261220c"></script>
+<script src="config.js?v=20261220d"></script>
+<script src="js/data.js?v=20261220d"></script>
+<script src="js/game.js?v=20261220d"></script>
 <script>
 loadData().then(function(D){startGame(D);var n=document.getElementById('loadnote');if(n)n.textContent='Câu hỏi lấy từ: '+D.source;})
  .catch(function(e){console.error(e);var n=document.getElementById('loadnote');if(n)n.textContent='Không tải được câu hỏi. Kiểm tra mạng rồi tải lại trang.';});
