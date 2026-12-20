@@ -235,11 +235,9 @@ function renderReward(first){
   ${cardHTML(1)}
   <div class="box"><h3>🐯 ${STAGES[si].n}</h3><p>${left>0?`Qua thêm ${left} màn nữa để tiến hóa thành <b>${STAGES[si+1].n}</b>.`:'Em đã tiến hóa!'}</p></div>
   <div class="box"><h3>📖 Quái còn bám theo em</h3><p>${top.length?top.map(([c,v])=>`<span class="code">${c}</span>${esc(CODES[c].m)} (${v} lần)`).join('<br>')+'<br>Vào <b>Quái quay lại</b> để đánh 5 câu dành riêng cho em.':'Không quái nào bám theo. Tuyệt vời!'}</p></div>
-  <div class="box"><h3>📤 Nộp kết quả cho thầy cô</h3><p class="sendst" id="sendst">${sendNote()}</p>
-   <div class="copyrow"><input id="rcode" readonly value="${esc(resultCode())}" aria-label="Mã kết quả"><button class="btn ghost" id="cp" style="min-height:44px;padding:0 14px;font-size:1rem">Chép</button></div></div>
+  <p class="sendst" id="sendst">${sendNote()}</p>
   <button class="btn full" id="rw-map">Về bản đồ</button>
  </div>`;
- $('cp').onclick=()=>{const v=$('rcode').value;try{navigator.clipboard.writeText(v).then(()=>toast('Đã chép mã kết quả.'),()=>{$('rcode').select();toast('Em bấm giữ để chép mã nhé.')})}catch(e){$('rcode').select();toast('Em bấm giữ để chép mã nhé.')}};
  $('rw-map').onclick=()=>show('map');
  report({che_do:'Màn 1',nhom:'M1',diem:B.right,tong:5,chi_tiet:`Luyện ${p.right}/10 · trùm ${B.right}/5 · lỗi ${Object.entries(S.codes).filter(([,v])=>v>0).map(([k,v])=>k+':'+v).join(',')||'không'}`,ma:resultCode()});
  show('reward');
@@ -367,12 +365,11 @@ function chEnd(){
   ${medal?`<div class="medalwin" style="--tc:${T.c}">🏅 Huy chương ${T.n.replace('Bậc ','')} · hoàn thành 5 ải ${T.lv.toLowerCase()}</div>`:''}
   </div>
   ${CH.miss.length?`<div class="box"><h3>Câu cần xem lại</h3><p>${CH.miss.map(m=>esc(m)).join('<br>')}</p></div>`:''}
-  <div class="box"><h3>📤 Mã kết quả</h3><p class="sendst" id="sendst">${sendNote()}</p><div class="copyrow"><input id="chcode" readonly value="${esc(code)}" aria-label="Mã kết quả"><button class="btn ghost" id="chcp" style="min-height:44px;padding:0 14px;font-size:1rem">Chép</button></div></div>
+  <p class="sendst" id="sendst">${sendNote()}</p>
   <div class="homecta">${win&&nxt!==null?`<button class="btn full" id="chn">Ải tiếp: ${esc(CHAIN[nxt].n)}</button>`:''}<button class="btn ${win&&nxt!==null?'ghost':''} full" id="chr">${win?'Chơi lại để lấy 3 sao':'Thử lại'}</button><button class="btn ghost full" id="chl">Về chuỗi thử thách</button></div>`;
  if($('chn'))$('chn').onclick=()=>chIntro(nxt);
  $('chr').onclick=()=>chIntro(CH.i);
  report({che_do:'Thử thách',nhom:'A'+String(CH.i+1).padStart(2,'0'),diem:CH.right,tong:6,chi_tiet:(win?nstar+' sao':'thua · hết mạng')+' · '+c.n,thoi_gian:sec,ma:code});$('chl').onclick=()=>show('chain');
- $('chcp').onclick=()=>{const v=$('chcode').value;try{navigator.clipboard.writeText(v).then(()=>toast('Đã chép mã kết quả.'),()=>{$('chcode').select();toast('Em bấm giữ để chép mã nhé.')})}catch(e){$('chcode').select();toast('Em bấm giữ để chép mã nhé.')}};
  window.scrollTo(0,0);
 }
 $('d-chain').onclick=()=>show('chain');
@@ -433,12 +430,11 @@ function vaEnd(){
   <p>Sức mạnh hiện tại: <b>${rank}</b>. ${win?(prev.passed?'':'+50 ⭐ thưởng lần đầu vượt ải. '):'Cần đúng 10/15 để vượt ải. '}Kỷ lục: ${S.va.best}/15.</p></div>
   <div class="box"><h3>Kết quả theo bậc</h3>${tierRows}</div>
   ${weak?`<div class="box"><h3>Điểm ngữ pháp cần luyện</h3><p>Ông Hổ đề nghị em luyện lại các ải này.</p>${weak}</div>`:'<div class="box"><h3>Trọn vẹn 15/15</h3><p>Không sai điểm ngữ pháp nào. Như hổ thêm cánh!</p></div>'}
-  <div class="box"><h3>📤 Mã kết quả</h3><p class="sendst" id="sendst">${sendNote()}</p><div class="copyrow"><input id="vacode" readonly value="${esc(code)}" aria-label="Mã kết quả"><button class="btn ghost" id="vacp" style="min-height:44px;padding:0 14px;font-size:1rem">Chép</button></div></div>
+  <p class="sendst" id="sendst">${sendNote()}</p>
   <div class="homecta"><button class="btn full" id="var">Vượt ải lần nữa</button><button class="btn ghost full" id="val">Về chuỗi thử thách</button></div>`;
  $('ch-play').querySelectorAll('.weak').forEach(b=>b.onclick=()=>{const i=+b.dataset.ch;if(!chOpen(i)){toast('Ải này chưa mở. Qua các ải trước trong Chuỗi thử thách nhé.');return}chIntro(i)});
  $('var').onclick=vaIntro;
  report({che_do:'Vượt ải',nhom:'VA',diem:r,tong:15,chi_tiet:'Sai ải: '+(VA.wrong.map(i=>String(i+1).padStart(2,'0')).join(', ')||'không'),thoi_gian:sec,ma:code});$('val').onclick=()=>show('chain');
- $('vacp').onclick=()=>{const v=$('vacode').value;try{navigator.clipboard.writeText(v).then(()=>toast('Đã chép mã kết quả.'),()=>{$('vacode').select();toast('Em bấm giữ để chép mã nhé.')})}catch(e){$('vacode').select();toast('Em bấm giữ để chép mã nhé.')}};
  window.scrollTo(0,0);
 }
 function vaIntro(){
@@ -533,11 +529,10 @@ function exEnd(){
   <p>${wings?(firstWings?'Em nhận <b>🪽 Đôi cánh Núi Cấm</b> và +100 ⭐. ':'Em vẫn giữ Đôi cánh Núi Cấm. '):'Cần đúng 12/15 để nhận Đôi cánh Núi Cấm. '}Kỷ lục: ${S.ex.best}/15.</p></div>
   <div class="box"><h3>Kết quả theo phần</h3>${rows}</div>
   ${miss?`<div class="box"><h3>Đáp án các câu em sai</h3>${miss}</div>`:''}
-  <div class="box"><h3>📤 Mã kết quả</h3><p class="sendst" id="sendst">${sendNote()}</p><div class="copyrow"><input id="excode" readonly value="${esc(code)}" aria-label="Mã kết quả"><button class="btn ghost" id="excp" style="min-height:44px;padding:0 14px;font-size:1rem">Chép</button></div></div>
+  <p class="sendst" id="sendst">${sendNote()}</p>
   <div class="homecta"><button class="btn full" id="exr">Thử lửa lần nữa</button><button class="btn ghost full" id="exl">Về chuỗi thử thách</button></div>`;
  $('exr').onclick=exIntro;
  report({che_do:'Vòng Extra',nhom:'EX',diem:r,tong:15,chi_tiet:(wings?'Đôi cánh · ':'')+'Sai câu: '+(EXS.wrong.map(j=>j+1).join(', ')||'không'),thoi_gian:sec,ma:code});$('exl').onclick=()=>show('chain');
- $('excp').onclick=()=>{const v=$('excode').value;try{navigator.clipboard.writeText(v).then(()=>toast('Đã chép mã kết quả.'),()=>{$('excode').select();toast('Em bấm giữ để chép mã nhé.')})}catch(e){$('excode').select();toast('Em bấm giữ để chép mã nhé.')}};
  window.scrollTo(0,0);
 }
 $('ex-open').onclick=exIntro;
@@ -666,11 +661,10 @@ function pbEnd(){
   <div class="box"><h3>🏆 Thứ hạng của em</h3><div id="pbmyrank"><p>${CFG.SCRIPT_URL?'Đang cập nhật bảng xếp hạng…':'Bảng xếp hạng cần kết nối máy nhận kết quả.'}</p></div></div>
   <div class="box"><h3>Kết quả theo đợt</h3>${rows}</div>
   ${miss?`<div class="box"><h3>Đáp án các câu em sai</h3>${miss}</div>`:''}
-  <div class="box"><h3>📤 Mã kết quả</h3><p class="sendst" id="sendst">${sendNote()}</p><div class="copyrow"><input id="pbcode" readonly value="${esc(code)}" aria-label="Mã kết quả"><button class="btn ghost" id="pbcp" style="min-height:44px;padding:0 14px;font-size:1rem">Chép</button></div></div>
+  <p class="sendst" id="sendst">${sendNote()}</p>
   <div class="homecta">${nx!==null&&win?`<button class="btn full" id="pbn">Phó bản tiếp: ${esc(PBS[nx].n)}</button>`:''}<button class="btn ${nx!==null&&win?'ghost':''} full" id="pbr">${win?'Đánh lại để lấy 3 sao':'Phục thù'}</button><button class="btn ghost full" id="pbl">Về danh sách phó bản</button></div>`;
  if($('pbn'))$('pbn').onclick=()=>pbIntro(nx);
  $('pbr').onclick=()=>pbIntro(PBR.i);$('pbl').onclick=()=>show('pb');
- $('pbcp').onclick=()=>{const v=$('pbcode').value;try{navigator.clipboard.writeText(v).then(()=>toast('Đã chép mã kết quả.'),()=>{$('pbcode').select();toast('Em bấm giữ để chép mã nhé.')})}catch(e){$('pbcode').select();toast('Em bấm giữ để chép mã nhé.')}};
  report({che_do:'Phó bản',nhom:p.k,diem:r,tong:15,chi_tiet:(win?'Thắng · còn '+PBR.lives+' tim':'Thua ở câu '+done)+' · sai câu: '+(PBR.wrong.map(j=>j+1).join(', ')||'không'),thoi_gian:sec,ma:code});
  if(CFG.SCRIPT_URL)setTimeout(()=>loadRank(p.k,'pbmyrank',5,true),2500);
  window.scrollTo(0,0);
@@ -706,12 +700,12 @@ const OUT='tsgq-outbox';
 function outbox(){try{return JSON.parse(localStorage.getItem(OUT)||'[]')}catch(e){return[]}}
 function setOutbox(a){try{localStorage.setItem(OUT,JSON.stringify(a))}catch(e){}}
 function postResult(o){return fetch(CFG.SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)})}
-function sendNote(){return CFG.SCRIPT_URL?'Đang gửi kết quả cho thầy cô…':'Chép mã này gửi thầy cô.'}
+function sendNote(){return CFG.SCRIPT_URL?'Đang gửi kết quả cho thầy cô…':''}
 function report(o){
  if(!CFG.SCRIPT_URL)return;
  o=Object.assign({ten:S.name,lop:'',xp:S.xp,luc:new Date().toLocaleString('vi-VN')},o);
  const say=t=>{const el=document.getElementById('sendst');if(el)el.textContent=t};
- postResult(o).then(()=>say('✓ Đã tự gửi kết quả cho thầy cô. Em vẫn có thể chép mã bên dưới.'))
+ postResult(o).then(()=>say('✓ Đã tự gửi kết quả cho thầy cô.'))
   .catch(()=>{const a=outbox();a.push(o);setOutbox(a);say('Chưa có mạng. Kết quả sẽ tự gửi khi em mở lại game lúc có mạng.')});
 }
 function flushOutbox(){if(!CFG.SCRIPT_URL)return;const a=outbox();if(!a.length)return;setOutbox([]);a.forEach(o=>postResult(o).catch(()=>{const b=outbox();b.push(o);setOutbox(b)}))}

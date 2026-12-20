@@ -290,6 +290,7 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balanc
 .rank .rn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rank .rs{font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
 .rank .rt{color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+.sendst{text-align:center;color:var(--muted);font-size:.88rem;margin:4px 0}
 .myrank{margin:0 0 4px;color:var(--ink)!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -427,9 +428,9 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balanc
 
 </div>
 
-<script src="config.js?v=20261220e"></script>
-<script src="js/data.js?v=20261220e"></script>
-<script src="js/game.js?v=20261220e"></script>
+<script src="config.js?v=20261220f"></script>
+<script src="js/data.js?v=20261220f"></script>
+<script src="js/game.js?v=20261220f"></script>
 <script>
 loadData().then(function(D){startGame(D);var n=document.getElementById('loadnote');if(n)n.textContent='Câu hỏi lấy từ: '+D.source;})
  .catch(function(e){console.error(e);var n=document.getElementById('loadnote');if(n)n.textContent='Không tải được câu hỏi. Kiểm tra mạng rồi tải lại trang.';});
