@@ -1,14 +1,16 @@
 /* Back to Roots: Thất Sơn Grammar Quest – mã game. Dữ liệu câu hỏi đến từ js/data.js */
 function startGame(D){
 /* ================= SPRITES ================= */
-const PAL={k:'#1A1210',o:'#F28C28',d:'#B9560F',w:'#FFF7EA',p:'#F2A1A8',r:'#E53C32',y:'#F2C14E',v:'#6B4FA0',n:'#8B5A2B',s:'#E8C07A',g:'#3E8C5A'};
+const PAL={k:'#1A1210',o:'#F28C28',d:'#B9560F',w:'#FFF7EA',p:'#F2A1A8',r:'#E53C32',y:'#F2C14E',v:'#6B4FA0',n:'#8B5A2B',s:'#E8C07A',g:'#3E8C5A',b:'#9FD3E6',u:'#2F5F8A'};
 const SPR={
  cub:["................","..kk........kk..",".kpok......kopk.",".koookkkkkkoook.","kooooookkooooook","koooookookoooook","kookwoooooowkook","kookkooooookkook","kdoowwwwwwwwoodk","kdowwwwkkwwwwodk","koowwkwkkwkwwook",".koowwwwwwwwook.","..kkoowwwwookk..","..kdoowwwwoodk..","..kooowwwwoook..","..kwwkkkkkkwwk.."],
  elder:["................","..kk........kk..",".kpok......kopk.",".koookkkkkkoook.","kooooookkooooook","kwwwookookoowwwk","kookwoooooowkook","kookkooooookkook","kdoowwwwwwwwoodk","kdowwwwkkwwwwodk","koowwkwkkwkwwook",".kwwwwwwwwwwwwk.","..kwwwwwwwwwwk..","...kwwwwwwwwk...","....kwwwwwwk....",".....kwwwwk....."],
  stork:["................",".....kkkk.......","....kwwwwk......","....kwrwwk......","oooooowwwk......","....kkwwwk......","......kwwk......","......kwwk......","......kwwwkkk...",".....kwwwwwwwkk.",".....kwwwwwwkkkk","......kwwwwkkk..",".......kkkkk....","........o.o.....","........o.o.....",".......oo.oo...."],
  boss:["....y.y.y.......","....kyyyyk......","....kwwwwk......","....kwrwwk......","oooooowwwk......","....kkwwwk......","......kwwk......","......kwwk......","......kwwwkkk...",".....kwwwwwwwkk.",".....kwwwwwwkkkk","......kwwwwkkk..",".......kkkkk....","........o.o.....","........o.o.....",".......oo.oo...."],
  bat:["................","..k..........k..",".kvk........kvk.",".kvvk......kvvk.","kvvvvk.kk.kvvvvk","kvvvvvkvvkvvvvvk","kvvvvkvvvvkvvvvk","kvvvkvrvvrvkvvvk",".kvvkvvvvvvkvvk.","..kvkvwvvwvkvk..","...kkvvvvvvkk...",".....kvvvvk.....","......kvvk......",".......kk.......","................","................"],
- scare:["......kkkk......",".....knnnnk.....","....knnnnnnk....","...kkkkkkkkkk...","....kssssssk....","....kskssksk....","....kssssssk....","....ksskkssk....","..kkkkggggkkkk..","..ksggggggggsk..","..k.kggggggk.k..","....kggggggk....","....kgnggngk....",".....kggggk.....",".......nn.......","......nnnn......"]
+ scare:["......kkkk......",".....knnnnk.....","....knnnnnnk....","...kkkkkkkkkk...","....kssssssk....","....kskssksk....","....kssssssk....","....ksskkssk....","..kkkkggggkkkk..","..ksggggggggsk..","..k.kggggggk.k..","....kggggggk....","....kgnggngk....",".....kggggk.....",".......nn.......","......nnnn......"],
+ ghost:["................","......kkkk......",".....kbbbbk.....","....kbbbbbbk....","....kbkbbkbk....","....kbbbbbbk....","....kbbkkbbk....","....kbbbbbbk....","...kbbbbbbbbk...","...kbkbbbbkbk...","..kkkkkkkkkkkk..","..knnnnnnnnnnk..","...knnnnnnnnk...","....kkkkkkkk....","uu..uu..uu..uu..","................"],
+ fish:["................","................","................","......kkkkkkk...","....kkgggggggk..","...kgggnggnggk.k","..kgwkgggggggkgk",".kgggggggggggggk",".krrgggnggngggk.","..kgggggggggkgk.","...kkgggggggk.kk",".....kkkkkkk....","................","................","................","................"]
 };
 function px(name,flip,over){
   const P=over?Object.assign({},PAL,over):PAL;
@@ -542,8 +544,8 @@ $('mg-chain').onclick=()=>show('chain');$('mg-va').onclick=()=>show('pb');$('mg-
 const PBS=[
  {k:'PB1',n:'Đồi Tức Dụp',boss:'Dơi Hang Tức Dụp',spr:'bat',d:'Hang đá trên đồi, nơi bầy dơi canh giữ lỗi ngữ pháp.'},
  {k:'PB2',n:'Cánh đồng thốt nốt',boss:'Bù Nhìn Thốt Nốt',spr:'scare',d:'Giữa hàng thốt nốt Tri Tôn, bù nhìn bày bẫy câu sai.'},
- {k:'PB3',n:'Chợ nổi Long Xuyên',boss:'Ghe Ma Chợ Nổi',spr:'stork',d:'Sắp mở.'},
- {k:'PB4',n:'Búng Bình Thiên',boss:'Cá Lóc Khổng Lồ',spr:'stork',d:'Sắp mở.'},
+ {k:'PB3',n:'Chợ nổi Long Xuyên',boss:'Ghe Ma Chợ Nổi',spr:'ghost',d:'Lúc trời chưa sáng, chiếc ghe ma len giữa chợ nổi, chở đầy câu sai.'},
+ {k:'PB4',n:'Búng Bình Thiên',boss:'Cá Lóc Khổng Lồ',spr:'fish',d:'Dưới mặt hồ Búng Bình Thiên, con cá lóc khổng lồ rình đớp lỗi ngữ pháp.'},
  {k:'PB5',n:'Núi Ba Thê – Óc Eo',boss:'Tượng Đá Óc Eo',spr:'stork',d:'Sắp mở.'},
  {k:'PB6',n:'Cù lao Ông Hổ',boss:'Bóng Hổ Thử Thách',spr:'stork',d:'Sắp mở.'}
 ];
@@ -563,7 +565,7 @@ function renderPB(){
  $('pb-list').innerHTML=PBS.map((p,i)=>{const s=st[p.k],built=pbBuilt(i),open=pbOpen(i);
   const status=!built?'Sắp mở':s&&s.win?`Đã hạ · kỷ lục ${s.best}/15 · ${stars(s.stars)}`:open?'Sẵn sàng':'Hạ phó bản trước để mở';
   return `<div class="pbcard ${!built?'soon':open?'open':'lock'} ${s&&s.win?'won':''}">
-   <div class="pbart">${px(p.spr==='bat'?'bat':p.spr==='scare'?'scare':'stork',false,built?null:{w:'#4A5A55',k:'#22302C',o:'#4A5A55',r:'#4A5A55',y:'#4A5A55'})}</div>
+   <div class="pbart">${px(SPR[p.spr]?p.spr:'stork',false,built?null:{w:'#4A5A55',k:'#22302C',o:'#4A5A55',r:'#4A5A55',y:'#4A5A55'})}</div>
    <div class="pbinfo"><span class="lbl">Phó bản ${i+1}</span><b>${esc(p.n)}</b><small>Trùm: ${esc(p.boss)}</small><small class="pbst">${esc(status)}</small></div>
    <div class="pbbtns">${built?`<button class="btn ${open?'':'ghost'}" data-go="${i}">${open?'Vào':'🔒'}</button><button class="btn ghost" data-rank="${i}" aria-label="Bảng xếp hạng">🏆</button>`:''}</div></div>`}).join('');
  $('pb-list').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const i=+b.dataset.go;if(!pbOpen(i)){toast(`Hạ ${PBS[i-1].n} trước để mở phó bản này.`);return}pbIntro(i)});
@@ -572,7 +574,7 @@ function renderPB(){
 function pbIntro(i){
  const p=PBS[i],s=pbState()[p.k];
  $('ch-play').innerHTML=`<div class="screenhead"><button class="iconbtn" id="pbb" aria-label="Về danh sách phó bản">←</button><div><div class="lbl">Phó bản ${i+1}</div><h2>${esc(p.n)}</h2></div></div>
-  <div class="pbhero">${px(p.spr==='bat'?'bat':p.spr==='scare'?'scare':'stork')}<div><b>${esc(p.boss)}</b><p>${esc(p.d)}</p></div></div>
+  <div class="pbhero">${px(SPR[p.spr]?p.spr:'stork')}<div><b>${esc(p.boss)}</b><p>${esc(p.d)}</p></div></div>
   <div class="box"><h3>Luật phó bản</h3><p>15 câu ngữ pháp hỗn hợp, khó dần qua 3 đợt:<br>Câu 1–5 · Cơ bản: chọn đáp án đúng<br>Câu 6–10 · Trung cấp: chọn đáp án hoặc tìm lỗi sai<br>Câu 11–15 · Nâng cao: chọn mệnh đề hoàn thành câu<br>${PBT} giây mỗi câu · em có ${PBLIVES} tim · trùm có ${PBHP} máu.<br>Trả lời đúng 3 câu liên tiếp tung <b>Hổ Gầm</b>, chém thêm 1 máu.</p></div>
   ${s&&s.best!=null?`<div class="box"><h3>Thành tích của em</h3><p>Kỷ lục ${s.best}/15${s.win?' · đã hạ trùm '+stars(s.stars):''}</p></div>`:''}
   <div class="box"><h3>🏆 Top 5 phó bản</h3><div id="pbtop"><p>Đang tải bảng xếp hạng…</p></div></div>
@@ -591,7 +593,7 @@ function pbArena(){
  return `<div class="arena" id="pbarena"><div class="stars"></div><div class="ground"></div>
   <div class="combo ${PBR.combo>=3?'hot':''}" id="pbcombo">${PBR.combo>=3?'🔥 Chuỗi '+PBR.combo:'Chuỗi '+PBR.combo}</div>
   <div class="hpw"><b>${esc(p.boss)}</b><div class="hp"><i id="pbhp" style="width:${PBR.hp/PBHP*100}%"></i></div><div class="hearts" id="pbhearts">${'❤️'.repeat(PBR.lives)}${'🖤'.repeat(PBLIVES-PBR.lives)}</div></div>
-  <div class="fighter hero" id="pb-hero">${px('cub')}</div><div class="fighter foe big ${PBR.k>=10?'rage':''}" id="pb-foe">${px(p.spr==='bat'?'bat':p.spr==='scare'?'scare':'stork')}</div></div>`;
+  <div class="fighter hero" id="pb-hero">${px('cub')}</div><div class="fighter foe big ${PBR.k>=10?'rage':''}" id="pb-foe">${px(SPR[p.spr]?p.spr:'stork')}</div></div>`;
 }
 function pbAsk(){
  clearInterval(chTimer);
@@ -652,7 +654,7 @@ function pbEnd(){
  const miss=PBR.wrong.map(j=>{const it=PBR.list[j];return `<div class="missrow"><b>Câu ${j+1}</b> · ${esc(it.k==='mc'?it.o[0][0]:'Phần '+'ABCD'[it.a]+' → '+it.fix)}</div>`}).join('');
  const code=`TSGQ|${S.name}|${p.k}|${r}/15|${win?'thang':'thua'}|${sec}s`;
  const nx=PBR.i+1<PBS.length&&pbOpen(PBR.i+1)?PBR.i+1:null;
- $('ch-play').innerHTML=`<div class="phase">${win?px('cub'):px(p.spr==='bat'?'bat':p.spr==='scare'?'scare':'stork')}
+ $('ch-play').innerHTML=`<div class="phase">${win?px('cub'):px(SPR[p.spr]?p.spr:'stork')}
   <div class="lbl">${esc(p.n)} · ${sec} giây</div>
   <h2>${win?'Hạ gục '+esc(p.boss)+'!':'Em đã gục ngã'}</h2>
   ${win?`<div class="bigstars" style="color:var(--gold)">${stars(nstar)}</div>`:''}
