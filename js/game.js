@@ -282,7 +282,7 @@ const CHAIN=D.chain;
 /* ---------- engine ---------- */
 let CH=null,chTimer=null;
 function chState(){S.chain=S.chain||{};return S.chain}
-function chOpen(i){return S.unlockAll||i===0||!!(chState()[i-1]&&chState()[i-1].done)}
+function chOpen(i){return true} /* Lu chọn mở sẵn cả 15 ải */
 function stars(n){return '★'.repeat(n)+'☆'.repeat(3-n)}
 function renderChain(){
  const st=chState(),done=CHAIN.filter((_,i)=>st[i]&&st[i].done).length;
@@ -296,7 +296,7 @@ function renderChain(){
  $('va-sub').textContent=`${pbWins()} trùm đã hạ · 15 câu hỗn hợp mỗi phó bản · có bảng xếp hạng.`;
  {const eo=exOpen();$('ex-open').classList.toggle('lock',!eo);$('ex-ic').textContent=eo?(S.ex&&S.ex.wings?'🪽':'🔥'):'🔒';
   $('ex-sub').textContent=!eo?'15 câu dạng đề thi, khó dần. '+exNeedText()+' khóa.':S.ex&&S.ex.best!=null?`Kỷ lục ${S.ex.best}/15${S.ex.wings?' · đã có Đôi cánh':''}. Đúng 12/15 để nhận Đôi cánh Núi Cấm.`:'Đã mở! 15 câu dạng đề thi. Đúng 12/15 để nhận Đôi cánh Núi Cấm.'}
- $('ch-unlock').textContent=S.unlockAll?'Khóa lại theo thứ tự':'Giáo viên: mở tất cả ải để xem thử';
+ $('ch-unlock').textContent=S.unlockAll?'Giáo viên: khóa lại Đại chiến':'Giáo viên: mở Đại chiến để xem thử';
 }
 function chIntro(i){
  const c=CHAIN[i],T=TIERS[c.t];
@@ -377,7 +377,7 @@ function chEnd(){
  window.scrollTo(0,0);
 }
 $('d-chain').onclick=()=>show('chain');
-$('ch-unlock').onclick=()=>{S.unlockAll=!S.unlockAll;save();renderChain();toast(S.unlockAll?'Đã mở tất cả 15 ải để xem thử.':'Đã khóa lại theo thứ tự.')};
+$('ch-unlock').onclick=()=>{S.unlockAll=!S.unlockAll;save();renderChain();toast(S.unlockAll?'Đã mở Đại chiến Vồ Bồ Hong để xem thử.':'Đã khóa lại Đại chiến.')};
 
 /* ================= VƯỢT ẢI: 15 CÂU, MỖI ẢI 1 CÂU ================= */
 let VA=null;
