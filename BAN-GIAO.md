@@ -6,7 +6,7 @@ Cập nhật ngày 22/12/2026 (đã có đủ 6 phó bản trên mạng). Chủ 
 
 **Mã đã lên GitHub ngày 22/12/2026, phó bản 5 và 6 đã chơi được thật** (đã mở game kiểm tra: cả 6 phó bản đều hiện "Sẵn sàng", đúng tên và đúng hình trùm).
 
-Đang làm: dựng lại 15 ải theo danh sách 15 điểm ngữ pháp Lu đã duyệt (mục 6). **Xong ải 1–5 (Luyện Khí)**, tiếp theo là ải 6–10 (Trúc Cơ).
+Đang làm: dựng lại 15 ải theo danh sách 15 điểm ngữ pháp Lu đã duyệt (mục 6). **Xong ải 1–5**, tiếp theo là ải 6–10.
 
 Lưu ý chung cho về sau: game đọc Sheet trước, chỉ nhóm nào Sheet thiếu mới lấy từ `data/cauhoi.json`. Vậy nên khi thêm phó bản hay màn mới, **đẩy mã lên GitHub trước, chép câu vào Sheet sau** — làm ngược thì học sinh sẽ thấy nội dung mới với tên và hình của bản cũ.
 
@@ -37,7 +37,7 @@ Hai tài khoản Claude **không nối với nhau được**: không chung trí 
 
 1. **Màn chào**: HS chỉ nhập họ tên (đã bỏ ô Lớp và môn phái).
 2. **Bản đồ 10 màn** (Ba Chúc → Núi Cấm): mới chơi được **màn 1 · Rừng tràm Trà Sư** (to be, quái Cò Trắng); màn 2–10 còn khóa.
-3. **Chuỗi thử thách 15 ải**: Luyện Khí A01–05 (30s/câu), Trúc Cơ A06–10 (40s), Kim Đan A11–15 (45s); 6 câu/lượt, 3 mạng, bí kíp trước mỗi ải.
+3. **Chuỗi thử thách 15 ải**: Cơ bản A01–05 (30s/câu), Trung cấp A06–10 (40s), Cao cấp A11–15 (45s); 6 câu/lượt, 3 mạng, bí kíp trước mỗi ải.
 4. **Phó bản** (thay "Vượt ải" cũ): ngữ pháp hỗn hợp, 100% trắc nghiệm, 15 câu/lượt bốc ngẫu nhiên:
    - câu 1–5 cơ bản (chọn đáp án), 6–10 trung cấp (bốc 2–3 câu tìm lỗi sai, còn lại chọn đáp án), 11–15 nâng cao (chọn mệnh đề hoàn thành câu);
    - 120s/câu, HS 5 tim, trùm 15 máu, đúng 3 câu liên tiếp tung Hổ Gầm;
@@ -56,7 +56,7 @@ Hai tài khoản Claude **không nối với nhau được**: không chung trí 
 - `apps-script/Code.gs`: `doPost` ghi kết quả vào tab `KetQua`; `doGet?bxh=PBn` trả bảng xếp hạng JSON. Sửa Code.gs thì phải **Triển khai → Quản lý tùy chọn triển khai → sửa → Phiên bản mới** để giữ nguyên link.
 - Hình pixel 16×16 nằm trong `SPR` ở đầu `js/game.js`; mỗi phó bản trỏ tới một hình qua `spr` trong mảng `PBS`. Hình của PB5 là `statue`, PB6 là `croc` (đếm được 5 chân).
 - Tiến độ HS lưu `localStorage` khóa `tsgq-v1`; hàng đợi kết quả: `tsgq-outbox`.
-- **Mỗi lần sửa `js/*.js` hoặc `config.js`: đổi số `?v=` trên 3 thẻ script trong `index.html`** (hiện là `20261222b`), nếu không máy HS dùng bản cũ đến 10 phút.
+- **Mỗi lần sửa `js/*.js` hoặc `config.js`: đổi số `?v=` trên 3 thẻ script trong `index.html`** (hiện là `20261222c`), nếu không máy HS dùng bản cũ đến 10 phút.
 - HS không gọi AI trực tiếp (điều khoản nhà cung cấp AI cấm người dưới 18 tuổi). AI chỉ dùng phía giáo viên.
 
 ## 4. Ngân hàng câu hỏi (Sheet tab CauHoi)
@@ -98,4 +98,4 @@ Cột: `ma | nhom | dang | cau_hoi | dap_an_dung | giai_thich | sai_1 | phan_hoi
 - **21/12/2026** — Soạn 32 câu cho PB5 Núi Ba Thê – Óc Eo và PB6 Ngã ba sông Vàm Nao (16 câu mỗi phó bản, đúng khuôn mục 4, không trùng câu cũ). Vẽ 2 hình trùm pixel `statue` và `croc`. Đổi tên, trùm và mô tả PB6 trong `PBS`. Ghi 32 câu vào `data/cauhoi.json`, đổi `?v=` thành `20261221a`. Lu đã duyệt bộ câu. Chưa đẩy lên GitHub vì tài khoản Claude chưa nối được GitHub. Chép bản zip lên Google Drive.
 - **22/12/2026** — Viết lại file bàn giao này cho khớp hiện trạng.
 - **22/12/2026** — Viết lại file bàn giao. Nối được GitHub, đẩy 5 file lên nhánh `main`. Mở game thật kiểm tra: PB5 Núi Ba Thê – Óc Eo và PB6 Ngã ba sông Vàm Nao đã hiện "Sẵn sàng", hình trùm hiện đúng. Chưa chép 32 câu vào Sheet.
-- **22/12/2026** — Đổi tên bậc thành Luyện Khí, Trúc Cơ, Kim Đan. Sửa PB5-07, PB6-06. Dựng lại ải 1–5 (60 câu, 5 bí kíp), Lu đã duyệt. Đồng bộ Sheet, chép PB5–PB6 vào Sheet.
+- **22/12/2026** — Đổi tên bậc thành Cơ bản, Trung cấp, Cao cấp (Lu đã thử tên tu tiên rồi bỏ). Sửa PB5-07, PB6-06. Dựng lại ải 1–5 (60 câu, 5 bí kíp), Lu đã duyệt. Đồng bộ Sheet, chép PB5–PB6 vào Sheet.
