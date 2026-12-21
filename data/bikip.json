@@ -37,71 +37,71 @@
 {
 "nhom": "A06",
 "bac": "Trung cấp",
-"ten": "Câu bị động",
-"cong_thuc": "Công thức: **S + be + V3** (+ by O) · thì nằm ở **be** || is/are + V3 · was/were + V3 · have/has been + V3 || will be + V3 · can/must/should + be + V3",
-"vi_du": "This bridge **was built** in 1990. It **will be repaired** next year."
+"ten": "Từ loại (danh, động, tính, trạng)",
+"cong_thuc": "**a/an/the (+ tính từ) + danh từ** · đuôi -tion, -ment, -ness, -ity || **Tính từ** đứng trước danh từ và sau be, look, feel · đuôi -ful, -ous, -ive, -al || **Trạng từ** (-ly) bổ nghĩa cho động từ hoặc cho tính từ || **-ed**: cảm xúc của người · **-ing**: tính chất của vật || Mẹo: nhìn từ **ngay trước** và **ngay sau** chỗ trống",
+"vi_du": "It was a **great success**. She drives **carefully**."
 },
 {
 "nhom": "A07",
 "bac": "Trung cấp",
-"ten": "Câu điều kiện loại 1 & 2",
-"cong_thuc": "**Loại 1** (có thể xảy ra): If + hiện tại đơn, **will + V** || **Loại 2** (trái hiện tại): If + quá khứ đơn (**were**), **would + V** || **Unless** = If … not",
-"vi_du": "If it **rains**, we **will stay** home. If I **were** you, I **would study** harder."
+"ten": "V-ing, to V & V nguyên mẫu",
+"cong_thuc": "**+ V-ing**: enjoy, avoid, mind, finish, suggest · sau mọi **giới từ** || **+ to V**: want, decide, hope, plan · advise/ask/tell **sb to V** || **+ V nguyên mẫu**: let/make **sb V** · sau can, must, should || **remember/forget to V**: việc phải làm · **remember/forget V-ing**: việc đã làm || **have + vật + V3**: nhờ, thuê người làm",
+"vi_du": "I **enjoy reading**. She **decided to study** abroad. They **let** me **go**."
 },
 {
 "nhom": "A08",
 "bac": "Trung cấp",
-"ten": "Mệnh đề quan hệ",
-"cong_thuc": "**who**: người (chủ ngữ) · **whom**: người (tân ngữ) · **which**: vật || **whose + N**: sở hữu · **where**: nơi chốn · **when**: thời gian || **that** thay who/which, nhưng **không** dùng sau dấu phẩy",
-"vi_du": "The girl **who** lives next door is my friend. Ba Chuc is the town **where** I live."
+"ten": "Trật tự từ trong cụm danh từ",
+"cong_thuc": "**Danh từ chính** luôn đứng **cuối** cụm || Mạo từ + **trạng từ** + **tính từ** + **danh từ phụ** + danh từ chính || Nhiều tính từ: **ý kiến → kích cỡ → tuổi → màu → nguồn gốc → chất liệu** || **such** + a/an + tính từ + danh từ · tính từ + **enough** + to V",
+"vi_du": "a **beautiful old wooden** boat · a **modern computer room**"
 },
 {
 "nhom": "A09",
 "bac": "Trung cấp",
-"ten": "Câu tường thuật",
-"cong_thuc": "**Lùi thì**: is → was · hiện tại đơn → quá khứ đơn · will → would · can → could || Câu hỏi: asked + **if**/wh- + S + V (**không đảo**) || Mệnh lệnh: told sb **to V** · cấm: told sb **not to V**",
-"vi_du": "“Where do you live?” → He asked me where **I lived**."
+"ten": "So sánh: hơn, nhất, kép",
+"cong_thuc": "Ngắn: **-er than / the -est** · Dài: **more … than / the most …** || Bất quy tắc: good/well → **better** → **best** · bad → **worse** → **worst** || **as + nguyên mẫu + as** · kém hơn: **less … than** · kém nhất: **the least …** || Nhấn mạnh: **much / far / a lot** + so sánh hơn, **không** dùng very || **The + so sánh hơn …, the + so sánh hơn …** · **hotter and hotter**",
+"vi_du": "**The harder** you study, **the better** you do. This is **much cheaper**."
 },
 {
 "nhom": "A10",
 "bac": "Trung cấp",
-"ten": "Liên từ & từ nối",
-"cong_thuc": "**although/though** + mệnh đề · **despite / in spite of** + N / V-ing || **because** + mệnh đề · **because of** + N || **so**: kết quả · **so that**: mục đích · **However,** đầu câu: tương phản",
-"vi_du": "**Although** it rained, we went out. **Despite** the rain, we went out."
+"ten": "Câu bị động",
+"cong_thuc": "**S + be + V3** (+ by O) · thì nằm ở **be** || is/are + V3 · was/were + V3 · have/has/had been + V3 || Đang diễn ra: is/are **being** + V3 · will/can/must + **be** + V3 || **It is said that** …: người ta nói rằng || make sb V → **be made to V**",
+"vi_du": "The road **is being repaired**. It **will be finished** next week."
 },
 {
 "nhom": "A11",
 "bac": "Cao cấp",
-"ten": "Điều kiện loại 3 & hỗn hợp",
-"cong_thuc": "**Loại 3** (trái quá khứ): If + **had V3**, would have V3 || **Hỗn hợp**: If + had V3, **would + V** (kết quả ở hiện tại, thường có now) || Đảo ngữ loại 3: **Had + S + V3**, would have V3",
-"vi_du": "If she **had studied**, she **would have passed**. If he **had listened**, he **wouldn’t be** in trouble now."
+"ten": "Liên từ & từ nối",
+"cong_thuc": "**although / even though** + mệnh đề · **despite / in spite of** + N, V-ing || **because** + mệnh đề · **because of** + N || **so**: kết quả · **so that**: mục đích · **in case**: phòng khi || Đầu câu, có dấu phẩy: **However** (tương phản) · **Therefore** (kết quả) · **In addition** (bổ sung) || **both … and · either … or · neither … nor**. Đã có although thì **không** dùng but",
+"vi_du": "**Although** it rained, we went out. **Despite** the rain, we went out."
 },
 {
 "nhom": "A12",
 "bac": "Cao cấp",
-"ten": "Đảo ngữ",
-"cong_thuc": "**No sooner** had S V3 **than** … · **Hardly/Scarcely** had S V3 **when** … || **Not until** + mốc/mệnh đề + trợ động từ + S + V || **Only when/after** …, **Never, Rarely, Seldom** + trợ động từ + S + V",
-"vi_du": "**No sooner had I got** home **than** it started to rain."
+"ten": "Mệnh đề quan hệ",
+"cong_thuc": "**who**: người · **whom**: người (tân ngữ, sau giới từ) · **which**: vật || **whose + N**: của · **why**: lý do · **when**: thời gian || **where** khi câu sau đã đủ ý · **which** khi câu sau còn thiếu tân ngữ || Sau **dấu phẩy** và sau **giới từ**: **không** dùng that || Đã có who/which/that thì **không** thêm it, him, them",
+"vi_du": "The town **where I live** is small. The town **which I visited** is small."
 },
 {
 "nhom": "A13",
 "bac": "Cao cấp",
 "ten": "Rút gọn mệnh đề",
-"cong_thuc": "Mệnh đề quan hệ **chủ động** → V-ing · **bị động** → V3 || the first / last / only + **to V** || Cùng chủ ngữ: V-ing (chủ động) · V3 (bị động) · **Having V3** (xong trước)",
-"vi_du": "The man **sitting** next to me … · **Having finished** his work, he went home."
+"cong_thuc": "**Chủ động** → V-ing: the man **sitting** there || **Bị động** → V3: the book **written** by him || the first / the last / the only + N + **to V** || Đầu câu, cùng chủ ngữ: **V-ing** (chủ động) · **V3** (bị động) · **Having V3** (xong trước) || Rút gọn thì bỏ who/which **và** bỏ cả am/is/are/was/were",
+"vi_du": "The goods **sold** here are cheap. **Built** in 1902, the church is famous."
 },
 {
 "nhom": "A14",
 "bac": "Cao cấp",
-"ten": "Câu ước & giả định",
-"cong_thuc": "**wish / If only** + quá khứ đơn (were): trái hiện tại || **wish** + had V3: trái quá khứ · **wish** + would V: mong điều khác đi, phàn nàn || **It’s (high) time** + S + quá khứ đơn · **would rather** + S + quá khứ đơn",
-"vi_du": "I **wish** I **were** taller. **It’s time** we **went** home."
+"ten": "Câu điều kiện các loại",
+"cong_thuc": "**Loại 0** (sự thật): If + hiện tại đơn, hiện tại đơn || **Loại 1** (có thể): If + hiện tại đơn, **will + V** || **Loại 2** (trái hiện tại): If + quá khứ đơn (**were**), **would + V** || **Loại 3** (trái quá khứ): If + **had V3**, **would have V3** · đảo ngữ: **Had + S + V3** || **Hỗn hợp**: If + had V3, would + V (kết quả **now**) || **Unless** = If … not · **as long as** = miễn là · **không** dùng will/would sau If",
+"vi_du": "If I **had listened**, I **wouldn’t be** in trouble **now**."
 },
 {
 "nhom": "A15",
 "bac": "Cao cấp",
-"ten": "Câu nhấn mạnh & so sánh kép",
-"cong_thuc": "Nhấn mạnh: **It is/was** + phần nhấn mạnh + **that/who** + phần còn lại || **It was not until** … **that** … || Càng … càng: **The + so sánh hơn …, the + so sánh hơn …** · ngày càng: **hotter and hotter / more and more + adj**",
-"vi_du": "It was **Nam who** broke the window. **The harder** you study, **the better** you do."
+"ten": "Tường thuật & viết lại câu",
+"cong_thuc": "**Lùi thì**: am/is → was · will → would · can → could || Câu hỏi: asked + **if**/wh- + **S + V** (không đảo) || told sb **(not) to V** · suggested **V-ing** · apologised **for V-ing** || **must have V3**: chắc đã · **can’t have V3**: chắc chắn đã không || **started … ago** = have been V-ing **for** … · isn’t necessary = **don’t have to**",
+"vi_du": "“Where do you live?” → He asked me where **I lived**."
 }
 ]
