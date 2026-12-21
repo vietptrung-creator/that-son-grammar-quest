@@ -1,107 +1,107 @@
 [
- {
-  "nhom": "A01",
-  "bac": "Luyện Khí",
-  "ten": "Hiện tại đơn & hiện tại tiếp diễn",
-  "cong_thuc": "**Hiện tại đơn**: thói quen, sự thật · always, usually, every day || **Hiện tại tiếp diễn**: am/is/are + V-ing · đang xảy ra · now, at the moment, Look!, Listen! || Động từ trạng thái (know, like, want, believe) **không** chia tiếp diễn",
-  "vi_du": "She **usually walks** to school, but today she **is riding** a bike."
- },
- {
-  "nhom": "A02",
-  "bac": "Luyện Khí",
-  "ten": "Quá khứ đơn & quá khứ tiếp diễn",
-  "cong_thuc": "**Quá khứ đơn**: việc đã xong · yesterday, ago, last … || **Quá khứ tiếp diễn**: was/were + V-ing · đang diễn ra tại một thời điểm trong quá khứ || Việc dài (quá khứ tiếp diễn) bị việc ngắn xen vào (quá khứ đơn): **while** + QKTD, **when** + QKĐ",
-  "vi_du": "**While** I **was cooking**, the phone **rang**."
- },
- {
-  "nhom": "A03",
-  "bac": "Luyện Khí",
-  "ten": "Hiện tại hoàn thành & quá khứ đơn",
-  "cong_thuc": "**Hiện tại hoàn thành**: have/has + V3 · kéo dài đến nay hoặc không rõ thời điểm || Dấu hiệu: for, since, already, yet, ever, never, just, so far, the first time || **Quá khứ đơn**: thời điểm xác định · yesterday, last …, in 2020, ago",
-  "vi_du": "I **have lived** here **since** 2015. I **moved** here **in** 2015."
- },
- {
-  "nhom": "A04",
-  "bac": "Luyện Khí",
-  "ten": "Động từ khuyết thiếu",
-  "cong_thuc": "**can**: có thể · **should**: nên · **must**: phải (luật, người nói thấy cần) || **have to**: phải (do hoàn cảnh) · quá khứ: **had to** || **mustn’t**: bị cấm · **don’t have to**: không cần || Sau động từ khuyết thiếu: **V nguyên mẫu**",
-  "vi_du": "You **mustn’t** smoke here. You **don’t have to** come early."
- },
- {
-  "nhom": "A05",
-  "bac": "Luyện Khí",
-  "ten": "Danh động từ (V-ing) & to V",
-  "cong_thuc": "**+ V-ing**: enjoy, avoid, mind, finish, keep, practise, stop, be good at … || **+ to V**: want, decide, hope, plan, agree, refuse, learn … || Sau **giới từ** (at, in, of, about …) luôn dùng **V-ing**",
-  "vi_du": "I **enjoy reading**. She **decided to study** abroad."
- },
- {
-  "nhom": "A06",
-  "bac": "Trúc Cơ",
-  "ten": "Câu bị động",
-  "cong_thuc": "Công thức: **S + be + V3** (+ by O) · thì nằm ở **be** || is/are + V3 · was/were + V3 · have/has been + V3 || will be + V3 · can/must/should + be + V3",
-  "vi_du": "This bridge **was built** in 1990. It **will be repaired** next year."
- },
- {
-  "nhom": "A07",
-  "bac": "Trúc Cơ",
-  "ten": "Câu điều kiện loại 1 & 2",
-  "cong_thuc": "**Loại 1** (có thể xảy ra): If + hiện tại đơn, **will + V** || **Loại 2** (trái hiện tại): If + quá khứ đơn (**were**), **would + V** || **Unless** = If … not",
-  "vi_du": "If it **rains**, we **will stay** home. If I **were** you, I **would study** harder."
- },
- {
-  "nhom": "A08",
-  "bac": "Trúc Cơ",
-  "ten": "Mệnh đề quan hệ",
-  "cong_thuc": "**who**: người (chủ ngữ) · **whom**: người (tân ngữ) · **which**: vật || **whose + N**: sở hữu · **where**: nơi chốn · **when**: thời gian || **that** thay who/which, nhưng **không** dùng sau dấu phẩy",
-  "vi_du": "The girl **who** lives next door is my friend. Ba Chuc is the town **where** I live."
- },
- {
-  "nhom": "A09",
-  "bac": "Trúc Cơ",
-  "ten": "Câu tường thuật",
-  "cong_thuc": "**Lùi thì**: is → was · hiện tại đơn → quá khứ đơn · will → would · can → could || Câu hỏi: asked + **if**/wh- + S + V (**không đảo**) || Mệnh lệnh: told sb **to V** · cấm: told sb **not to V**",
-  "vi_du": "“Where do you live?” → He asked me where **I lived**."
- },
- {
-  "nhom": "A10",
-  "bac": "Trúc Cơ",
-  "ten": "Liên từ & từ nối",
-  "cong_thuc": "**although/though** + mệnh đề · **despite / in spite of** + N / V-ing || **because** + mệnh đề · **because of** + N || **so**: kết quả · **so that**: mục đích · **However,** đầu câu: tương phản",
-  "vi_du": "**Although** it rained, we went out. **Despite** the rain, we went out."
- },
- {
-  "nhom": "A11",
-  "bac": "Kim Đan",
-  "ten": "Điều kiện loại 3 & hỗn hợp",
-  "cong_thuc": "**Loại 3** (trái quá khứ): If + **had V3**, would have V3 || **Hỗn hợp**: If + had V3, **would + V** (kết quả ở hiện tại, thường có now) || Đảo ngữ loại 3: **Had + S + V3**, would have V3",
-  "vi_du": "If she **had studied**, she **would have passed**. If he **had listened**, he **wouldn’t be** in trouble now."
- },
- {
-  "nhom": "A12",
-  "bac": "Kim Đan",
-  "ten": "Đảo ngữ",
-  "cong_thuc": "**No sooner** had S V3 **than** … · **Hardly/Scarcely** had S V3 **when** … || **Not until** + mốc/mệnh đề + trợ động từ + S + V || **Only when/after** …, **Never, Rarely, Seldom** + trợ động từ + S + V",
-  "vi_du": "**No sooner had I got** home **than** it started to rain."
- },
- {
-  "nhom": "A13",
-  "bac": "Kim Đan",
-  "ten": "Rút gọn mệnh đề",
-  "cong_thuc": "Mệnh đề quan hệ **chủ động** → V-ing · **bị động** → V3 || the first / last / only + **to V** || Cùng chủ ngữ: V-ing (chủ động) · V3 (bị động) · **Having V3** (xong trước)",
-  "vi_du": "The man **sitting** next to me … · **Having finished** his work, he went home."
- },
- {
-  "nhom": "A14",
-  "bac": "Kim Đan",
-  "ten": "Câu ước & giả định",
-  "cong_thuc": "**wish / If only** + quá khứ đơn (were): trái hiện tại || **wish** + had V3: trái quá khứ · **wish** + would V: mong điều khác đi, phàn nàn || **It’s (high) time** + S + quá khứ đơn · **would rather** + S + quá khứ đơn",
-  "vi_du": "I **wish** I **were** taller. **It’s time** we **went** home."
- },
- {
-  "nhom": "A15",
-  "bac": "Kim Đan",
-  "ten": "Câu nhấn mạnh & so sánh kép",
-  "cong_thuc": "Nhấn mạnh: **It is/was** + phần nhấn mạnh + **that/who** + phần còn lại || **It was not until** … **that** … || Càng … càng: **The + so sánh hơn …, the + so sánh hơn …** · ngày càng: **hotter and hotter / more and more + adj**",
-  "vi_du": "It was **Nam who** broke the window. **The harder** you study, **the better** you do."
- }
+{
+"nhom": "A01",
+"bac": "Luyện Khí",
+"ten": "Thì đơn & thì tiếp diễn",
+"cong_thuc": "**Hiện tại đơn**: thói quen, sự thật, lịch cố định · **Hiện tại tiếp diễn**: đang xảy ra · now, Look! || **Quá khứ đơn**: việc đã xong, chuỗi việc nối tiếp · yesterday, ago, last … || **Quá khứ tiếp diễn**: đang diễn ra tại một thời điểm quá khứ · việc dài bị việc ngắn xen vào || know, like, want, belong, taste (có vị): **không** chia tiếp diễn",
+"vi_du": "**While** I **was cooking**, the phone **rang**. The soup **tastes** good."
+},
+{
+"nhom": "A02",
+"bac": "Luyện Khí",
+"ten": "Thì hoàn thành & phối hợp thì",
+"cong_thuc": "**have/has + V3**: kéo dài đến nay · since, for, yet, the first time || **had + V3**: xảy ra **trước** một việc quá khứ khác || **will have + V3**: xong trước một mốc tương lai · by the end of next … || Nói về tương lai, sau **when, as soon as, until, before**: dùng hiện tại đơn, **không** dùng will || **has gone to**: đi chưa về · **has been to**: đi rồi về",
+"vi_du": "When I **arrived**, the bus **had left**. I’ll call you when I **get** home."
+},
+{
+"nhom": "A03",
+"bac": "Luyện Khí",
+"ten": "Hòa hợp chủ ngữ – động từ",
+"cong_thuc": "Tìm **chủ ngữ thật**, bỏ qua cụm chen giữa (of …, on …, together with …) || **Số ít**: each, every, one of + N số nhiều, V-ing, môn học, news, khoảng cách, số tiền || **The number of** + V số ít · **A number of** + V số nhiều || **neither/either A nor/or B**: chia theo chủ ngữ **gần** động từ || Sau **who/which**: chia theo danh từ đứng trước",
+"vi_du": "**One** of my friends **lives** here. **A number of** students **are** absent."
+},
+{
+"nhom": "A04",
+"bac": "Luyện Khí",
+"ten": "Mạo từ, lượng từ & đại từ",
+"cong_thuc": "**a/an** + danh từ đếm được số ít (theo **âm** đầu) · **the**: vật đã xác định hoặc duy nhất || **many, few, a few** + đếm được số nhiều · **much, little, a little** + không đếm được || **few/little**: hầu như không · **a few/a little**: có một ít || **Không đếm được**: information, advice, news, homework, furniture || **another** + số ít · **other** + N · **others** đứng một mình · **the other**: cái còn lại || **my** + N · **mine** đứng một mình · **me** sau động từ",
+"vi_du": "I need **some information**. **Some** like tea; **others** like coffee."
+},
+{
+"nhom": "A05",
+"bac": "Luyện Khí",
+"ten": "Giới từ & cụm động từ",
+"cong_thuc": "**at** + giờ · **on** + thứ, ngày · **in** + tháng, năm, buổi || depend **on** · famous **for** · responsible **for** · afraid **of** · different **from** || put **off**: hoãn · turn **off**: tắt · give **up**: từ bỏ · look **up**: tra cứu · look **after**: chăm sóc · run **out of**: hết || Học **cả cụm**, đừng dịch từng chữ từ tiếng Việt",
+"vi_du": "It **depends on** the weather. The trip was **put off**."
+},
+{
+"nhom": "A06",
+"bac": "Trúc Cơ",
+"ten": "Câu bị động",
+"cong_thuc": "Công thức: **S + be + V3** (+ by O) · thì nằm ở **be** || is/are + V3 · was/were + V3 · have/has been + V3 || will be + V3 · can/must/should + be + V3",
+"vi_du": "This bridge **was built** in 1990. It **will be repaired** next year."
+},
+{
+"nhom": "A07",
+"bac": "Trúc Cơ",
+"ten": "Câu điều kiện loại 1 & 2",
+"cong_thuc": "**Loại 1** (có thể xảy ra): If + hiện tại đơn, **will + V** || **Loại 2** (trái hiện tại): If + quá khứ đơn (**were**), **would + V** || **Unless** = If … not",
+"vi_du": "If it **rains**, we **will stay** home. If I **were** you, I **would study** harder."
+},
+{
+"nhom": "A08",
+"bac": "Trúc Cơ",
+"ten": "Mệnh đề quan hệ",
+"cong_thuc": "**who**: người (chủ ngữ) · **whom**: người (tân ngữ) · **which**: vật || **whose + N**: sở hữu · **where**: nơi chốn · **when**: thời gian || **that** thay who/which, nhưng **không** dùng sau dấu phẩy",
+"vi_du": "The girl **who** lives next door is my friend. Ba Chuc is the town **where** I live."
+},
+{
+"nhom": "A09",
+"bac": "Trúc Cơ",
+"ten": "Câu tường thuật",
+"cong_thuc": "**Lùi thì**: is → was · hiện tại đơn → quá khứ đơn · will → would · can → could || Câu hỏi: asked + **if**/wh- + S + V (**không đảo**) || Mệnh lệnh: told sb **to V** · cấm: told sb **not to V**",
+"vi_du": "“Where do you live?” → He asked me where **I lived**."
+},
+{
+"nhom": "A10",
+"bac": "Trúc Cơ",
+"ten": "Liên từ & từ nối",
+"cong_thuc": "**although/though** + mệnh đề · **despite / in spite of** + N / V-ing || **because** + mệnh đề · **because of** + N || **so**: kết quả · **so that**: mục đích · **However,** đầu câu: tương phản",
+"vi_du": "**Although** it rained, we went out. **Despite** the rain, we went out."
+},
+{
+"nhom": "A11",
+"bac": "Kim Đan",
+"ten": "Điều kiện loại 3 & hỗn hợp",
+"cong_thuc": "**Loại 3** (trái quá khứ): If + **had V3**, would have V3 || **Hỗn hợp**: If + had V3, **would + V** (kết quả ở hiện tại, thường có now) || Đảo ngữ loại 3: **Had + S + V3**, would have V3",
+"vi_du": "If she **had studied**, she **would have passed**. If he **had listened**, he **wouldn’t be** in trouble now."
+},
+{
+"nhom": "A12",
+"bac": "Kim Đan",
+"ten": "Đảo ngữ",
+"cong_thuc": "**No sooner** had S V3 **than** … · **Hardly/Scarcely** had S V3 **when** … || **Not until** + mốc/mệnh đề + trợ động từ + S + V || **Only when/after** …, **Never, Rarely, Seldom** + trợ động từ + S + V",
+"vi_du": "**No sooner had I got** home **than** it started to rain."
+},
+{
+"nhom": "A13",
+"bac": "Kim Đan",
+"ten": "Rút gọn mệnh đề",
+"cong_thuc": "Mệnh đề quan hệ **chủ động** → V-ing · **bị động** → V3 || the first / last / only + **to V** || Cùng chủ ngữ: V-ing (chủ động) · V3 (bị động) · **Having V3** (xong trước)",
+"vi_du": "The man **sitting** next to me … · **Having finished** his work, he went home."
+},
+{
+"nhom": "A14",
+"bac": "Kim Đan",
+"ten": "Câu ước & giả định",
+"cong_thuc": "**wish / If only** + quá khứ đơn (were): trái hiện tại || **wish** + had V3: trái quá khứ · **wish** + would V: mong điều khác đi, phàn nàn || **It’s (high) time** + S + quá khứ đơn · **would rather** + S + quá khứ đơn",
+"vi_du": "I **wish** I **were** taller. **It’s time** we **went** home."
+},
+{
+"nhom": "A15",
+"bac": "Kim Đan",
+"ten": "Câu nhấn mạnh & so sánh kép",
+"cong_thuc": "Nhấn mạnh: **It is/was** + phần nhấn mạnh + **that/who** + phần còn lại || **It was not until** … **that** … || Càng … càng: **The + so sánh hơn …, the + so sánh hơn …** · ngày càng: **hotter and hotter / more and more + adj**",
+"vi_du": "It was **Nam who** broke the window. **The harder** you study, **the better** you do."
+}
 ]

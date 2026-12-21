@@ -56,7 +56,7 @@ Hai tài khoản Claude **không nối với nhau được**: không chung trí 
 - `apps-script/Code.gs`: `doPost` ghi kết quả vào tab `KetQua`; `doGet?bxh=PBn` trả bảng xếp hạng JSON. Sửa Code.gs thì phải **Triển khai → Quản lý tùy chọn triển khai → sửa → Phiên bản mới** để giữ nguyên link.
 - Hình pixel 16×16 nằm trong `SPR` ở đầu `js/game.js`; mỗi phó bản trỏ tới một hình qua `spr` trong mảng `PBS`. Hình của PB5 là `statue`, PB6 là `croc` (đếm được 5 chân).
 - Tiến độ HS lưu `localStorage` khóa `tsgq-v1`; hàng đợi kết quả: `tsgq-outbox`.
-- **Mỗi lần sửa `js/*.js` hoặc `config.js`: đổi số `?v=` trên 3 thẻ script trong `index.html`** (hiện là `20261222a`), nếu không máy HS dùng bản cũ đến 10 phút.
+- **Mỗi lần sửa `js/*.js` hoặc `config.js`: đổi số `?v=` trên 3 thẻ script trong `index.html`** (hiện là `20261222b`), nếu không máy HS dùng bản cũ đến 10 phút.
 - HS không gọi AI trực tiếp (điều khoản nhà cung cấp AI cấm người dưới 18 tuổi). AI chỉ dùng phía giáo viên.
 
 ## 4. Ngân hàng câu hỏi (Sheet tab CauHoi)
