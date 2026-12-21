@@ -97,8 +97,8 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balanc
 .start small{display:block;color:var(--muted)}
 @keyframes glow{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--tiger) 22%,transparent)}}
 @keyframes bob{50%{transform:translateY(-4px)}}
-.dock{position:sticky;bottom:0;margin-inline:-16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--night);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.dock button{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600;font-size:.78rem;line-height:1.2}
+.dock{position:sticky;bottom:0;margin-inline:-16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--night);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.dock button{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600;font-size:.74rem;line-height:1.2}
 .dock button span{font-size:1.3rem}
 .dock button.hot{border-color:var(--tiger)}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#1A1210;font-weight:600;padding:10px 16px;border-radius:12px;max-width:calc(100% - 32px);z-index:20;box-shadow:0 8px 30px rgba(0,0,0,.4)}
@@ -300,6 +300,22 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balanc
 .rank .rt{color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
 .sendst{text-align:center;color:var(--muted);font-size:.88rem;margin:4px 0}
 .myrank{margin:0 0 4px;color:var(--ink)!important}
+/* ---------- anh hùng bảng ---------- */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--panel);border-radius:14px;padding:5px;margin-bottom:12px}
+.tabs button{min-height:44px;border-radius:10px;font-weight:700;color:var(--muted)}
+.tabs button.on{background:var(--gold);color:#2A1C04}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin:8px 0 4px}
+.podium.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.podium.n1{grid-template-columns:minmax(0,1fr)}
+.pod{background:var(--panel-2);border-radius:14px 14px 6px 6px;border-top:4px solid var(--silver);padding:10px 6px;text-align:center;display:flex;flex-direction:column;gap:2px;align-items:center}
+.pod.p1{border-color:var(--gold);padding-block:18px 24px}.pod.p2{padding-bottom:14px}.pod.p3{border-color:var(--bronze)}
+.pod.me{outline:2px solid var(--tiger)}
+.pod .md{font-size:1.7rem;line-height:1}.pod b{font-size:.88rem;line-height:1.25;overflow-wrap:anywhere}
+.pod i{font-style:normal;font-family:var(--f-display);font-weight:800;font-size:1.5rem;line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums}
+.maho{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.3rem;font-weight:700;letter-spacing:.06em;color:var(--gold);user-select:all}
+.mahorow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mahorow .btn{min-height:42px;padding:0 16px;font-size:1rem}
+#rs-box{margin-top:12px}
+.tlink{display:block;text-align:center;color:var(--muted);font-size:.82rem;padding:8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
@@ -334,7 +350,15 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balanc
   <div class="homecta">
     <button class="btn full" id="go-map">Lên đường</button>
   </div>
+  <button class="linkbtn" id="rs-open">Đã chơi trên máy khác? Nhập Mã Hổ để chơi tiếp</button>
+  <div id="rs-box" hidden><form class="namebox" id="rs-form">
+    <label for="rs-ma">Mã Hổ của em</label>
+    <input id="rs-ma" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="HO-........">
+    <p class="hint" id="rs-say">Mã nằm ở cuối trang Anh Hùng Bảng trên máy cũ.</p>
+    <button class="btn ghost full">Lấy lại tiến độ</button>
+  </form></div>
   <p class="proto" id="loadnote">Đang tải câu hỏi…</p>
+  <a class="tlink" href="giaovien.html">Đài quan sát (dành cho thầy cô)</a>
 </section>
 
 <!-- MAP -->
@@ -356,7 +380,8 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balanc
   </div>
   <div class="trail" id="trail"></div>
   <div class="dock">
-    <button id="d-chain" class="chainbtn"><span>⚔️</span>Thử thách 15 ải</button>
+    <button id="d-chain" class="chainbtn"><span>⚔️</span>Thử thách</button>
+    <button id="mg-ah" class="chainbtn"><span>🏆</span>Anh Hùng Bảng</button>
     <button id="d-book"><span>📖</span>Sổ săn quái</button>
     <button id="d-review"><span>🔁</span>Quái quay lại</button>
     <button id="d-cards"><span>🃏</span>Thẻ địa danh <em id="d-cnt" style="font-style:normal">0/10</em></button>
@@ -414,6 +439,16 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balanc
 <!-- CHALLENGE PLAY -->
 <section id="s-chal" hidden><div id="ch-play"></div></section>
 
+<!-- ANH HÙNG BẢNG -->
+<section id="s-ah" hidden>
+  <div class="screenhead"><button class="iconbtn" data-back aria-label="Về bản đồ">←</button><div><div class="lbl">Bầy Hổ Thất Sơn</div><h2>Anh Hùng Bảng</h2></div></div>
+  <div class="tabs" id="ah-tabs"><button data-t="tong">Từ trước tới nay</button><button data-t="tuan">Tuần này</button></div>
+  <div class="box" id="ah-list"></div>
+  <div class="homecta"><button class="btn ghost full" id="ah-re">Tải lại</button></div>
+  <div class="box" style="margin-top:16px"><h3>Cách tính điểm</h3><p>Mỗi câu đúng là 1 điểm. Mỗi màn, ải, phó bản và Đại chiến chỉ lấy <b>lần cao nhất</b>, nên muốn lên hạng thì chinh phục thêm chặng mới hoặc phá kỷ lục cũ. Bằng điểm thì ai đạt trước xếp trên. Bảng tuần tính lại từ sáng thứ Hai.</p></div>
+  <div class="box" style="margin-top:12px"><h3>Mã Hổ của em</h3><div class="mahorow"><span class="maho" id="ah-ma"></span><button class="btn ghost" id="ah-copy">Chép mã</button></div><p>Ghi mã này vào vở. Đổi máy hay lỡ xóa game, em nhập mã ở trang đầu là chơi tiếp. Đừng đưa mã cho bạn khác.</p><button class="linkbtn" id="ah-switch"></button></div>
+</section>
+
 <!-- CARDS -->
 <section id="s-cards" hidden>
   <div class="screenhead"><button class="iconbtn" data-back aria-label="Về bản đồ">←</button><div><div class="lbl">Bộ sưu tập</div><h2>An Giang in English</h2></div></div>
@@ -423,10 +458,10 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balanc
 
 </div>
 
-<script src="config.js?v=20261222f"></script>
-<script src="js/levels.js?v=20261222f"></script>
-<script src="js/data.js?v=20261222f"></script>
-<script src="js/game.js?v=20261222f"></script>
+<script src="config.js?v=20261222g"></script>
+<script src="js/levels.js?v=20261222g"></script>
+<script src="js/data.js?v=20261222g"></script>
+<script src="js/game.js?v=20261222g"></script>
 <script>
 /* Tự cập nhật: máy đang giữ trang cũ thì tải lại bản mới, tiến độ chơi vẫn còn */
 (function(){

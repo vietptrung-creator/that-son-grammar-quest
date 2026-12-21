@@ -88,7 +88,7 @@ Cột: `ma | nhom | dang | cau_hoi | dap_an_dung | giai_thich | sai_1 | phan_hoi
 
 1. **Chỉnh 15 ải theo góp ý của Lu.** 15 điểm: 1 Thì đơn & tiếp diễn; 2 Thì hoàn thành & phối hợp thì; 3 Hòa hợp chủ–vị; 4 Mạo từ, lượng từ, đại từ; 5 Giới từ & cụm động từ; 6 Từ loại; 7 V-ing, to V, V nguyên mẫu; 8 Trật tự từ; 9 So sánh; 10 Bị động; 11 Liên từ, từ nối; 12 Mệnh đề quan hệ; 13 Rút gọn mệnh đề; 14 Câu điều kiện; 15 Tường thuật & viết lại câu.
 2. Chỉnh 10 màn trên bản đồ theo góp ý của Lu (đã dựng đủ, đưa lên không qua duyệt từng câu).
-4. **Trang giáo viên** ("Đài quan sát Núi Cấm"): tổng hợp Sheet kết quả theo HS, điểm mạnh/yếu, AI nhận xét phía giáo viên.
+4. Đài quan sát đã có (nhận xét tự động theo luật có sẵn, chưa dùng AI). Có thể thêm nhận xét bằng AI ở phía giáo viên khi Lu muốn.
 5. Có thể thêm lại ô Lớp, hoặc thi đua theo nhóm, khi Lu muốn.
 
 ## 7. Câu mở đầu để dán vào tài khoản Claude mới
@@ -103,3 +103,4 @@ Cột: `ma | nhom | dang | cau_hoi | dap_an_dung | giai_thich | sai_1 | phan_hoi
 - **22/12/2026** — Đổi tên bậc thành Cơ bản, Trung cấp, Cao cấp (Lu đã thử tên tu tiên rồi bỏ). Sửa PB5-07, PB6-06. Dựng lại ải 1–5 (60 câu, 5 bí kíp), Lu đã duyệt. Đồng bộ Sheet, chép PB5–PB6 vào Sheet.
 - **22/12/2026** — Dựng lại ải 6–15 (120 câu, 10 bí kíp), đưa lên thẳng theo yêu cầu của Lu.
 - **22/12/2026** — Dựng đủ 10 màn bản đồ (150 câu, 9 quái mới, 10 thẻ địa danh), nối với 15 ải. Mở sẵn Đại chiến Vồ Bồ Hong. Thêm tự cập nhật bản mới.
+- **22/12/2026** — Thêm Anh Hùng Bảng, Đài quan sát Núi Cấm (`giaovien.html`) và lưu tiến độ người chơi vào tab `NguoiChoi` của Sheet kết quả. `Code.gs` lên phiên bản triển khai 4, link giữ nguyên. Thêm tab `CaiDat` (tài khoản, mật khẩu, tên ẩn khỏi bảng). Chi tiết kỹ thuật ở `CLAUDE.md`.

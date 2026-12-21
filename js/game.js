@@ -42,6 +42,10 @@ function blank(){return{name:'',xp:0,cleared:[],codes:{},missed:[],cards:[],stre
 let S=blank();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(blank(),JSON.parse(raw))}catch(e){}
 if(S.mapv!==2){S.codes={};S.missed=[];S.mapv=2} /* bản đồ mới: mã lỗi đổi thành "màn.lỗi" */
+/* Mã Hổ: mã riêng của từng người chơi, dùng để lưu tiến độ về Google Sheet và chơi tiếp trên máy khác */
+const MAHO=/^HO-[A-HJ-NP-Z2-9]{8}$/;
+function newMaHo(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint8Array(8);(window.crypto||{getRandomValues:x=>x.forEach((_,i)=>x[i]=Math.random()*256)}).getRandomValues(b);return 'HO-'+[...b].map(x=>a[x%32]).join('')}
+if(!MAHO.test(S.maho||'')){S.maho=newMaHo();save()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const $=id=>document.getElementById(id);
 function stageIdx(){let i=0;STAGES.forEach((s,k)=>{if(S.cleared.length>=s.at)i=k});return i}
@@ -57,8 +61,8 @@ const sfx={
 };
 
 /* ================= NAV ================= */
-const SCREENS=['home','map','lesson','battle','reward','book','cards','chain','chal','pb'];
-function show(n){SCREENS.forEach(s=>$('s-'+s).hidden=s!==n);window.scrollTo(0,0);if(n==='map')renderMap();if(n==='book')renderBook();if(n==='cards')renderCards();if(n!=='chal')clearInterval(chTimer);if(n==='pb')renderPB();if(n==='chain'){$('ch-elder').innerHTML=px('elder');renderChain()}}
+const SCREENS=['home','map','lesson','battle','reward','book','cards','chain','chal','pb','ah'];
+function show(n){SCREENS.forEach(s=>$('s-'+s).hidden=s!==n);window.scrollTo(0,0);if(n==='map')renderMap();if(n==='book')renderBook();if(n==='cards')renderCards();if(n!=='chal')clearInterval(chTimer);if(n==='pb')renderPB();if(n==='ah')renderAH();if(n==='chain'){$('ch-elder').innerHTML=px('elder');renderChain()}}
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>show('map'));
 let toastT;function toast(t){let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';document.body.appendChild(el)}el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2600)}
 
@@ -715,12 +719,71 @@ function postResult(o){return fetch(CFG.SCRIPT_URL,{method:'POST',mode:'no-cors'
 function sendNote(){return CFG.SCRIPT_URL?'Đang gửi kết quả cho thầy cô…':''}
 function report(o){
  if(!CFG.SCRIPT_URL)return;
- o=Object.assign({ten:S.name,lop:'',xp:S.xp,luc:new Date().toLocaleString('vi-VN')},o);
+ o=Object.assign({ten:S.name,lop:'',xp:S.xp,luc:new Date().toLocaleString('vi-VN'),hs:snapshot()},o);
  const say=t=>{const el=document.getElementById('sendst');if(el)el.textContent=t};
  postResult(o).then(()=>say('✓ Đã tự gửi kết quả cho thầy cô.'))
   .catch(()=>{const a=outbox();a.push(o);setOutbox(a);say('Chưa có mạng. Kết quả sẽ tự gửi khi em mở lại game lúc có mạng.')});
 }
 function flushOutbox(){if(!CFG.SCRIPT_URL)return;const a=outbox();if(!a.length)return;setOutbox([]);a.forEach(o=>postResult(o).catch(()=>{const b=outbox();b.push(o);setOutbox(b)}))}
+
+/* ================= LƯU TIẾN ĐỘ VỀ GOOGLE SHEET ================= */
+let lastXp=S.xp;
+function snapshot(){
+ const st=S.chain||{},pb=S.pb||{};lastXp=S.xp;
+ const loi=Object.entries(S.codes||{}).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,12).map(x=>x[0]+':'+x[1]).join(',');
+ return{ma:S.maho,ten:S.name,xp:S.xp,man:S.cleared.length,ai:Object.values(st).filter(x=>x&&x.done).length,pb:Object.values(pb).filter(x=>x&&x.win).length,ex:S.ex&&S.ex.best!=null?S.ex.best:null,loi,dl:S};
+}
+function pushSave(){return postResult({viec:'luu',hs:snapshot()})}
+/* Rời game giữa chừng mà có tiến bộ thì cũng lưu */
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='hidden'||!CFG.SCRIPT_URL||!S.name||S.xp===lastXp)return;
+ try{navigator.sendBeacon(CFG.SCRIPT_URL,new Blob([JSON.stringify({viec:'luu',hs:snapshot()})],{type:'text/plain;charset=utf-8'}))}catch(e){}});
+function restoreFrom(ma,say){
+ ma=ma.trim().toUpperCase().replace(/\s/g,'');if(/^[A-Z0-9]{8}$/.test(ma))ma='HO-'+ma;
+ if(!MAHO.test(ma)){say('Mã Hổ có dạng HO- và 8 chữ, số. Em xem lại nhé.');return}
+ say('Đang tìm…');
+ fetch(CFG.SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({viec:'khoiphuc',ma})}).then(r=>r.json()).then(d=>{
+  if(!d.ok){say(d.loi==='khong_co'?'Không tìm thấy mã này. Em xem lại từng chữ nhé.':d.loi==='cho'?'Nhiều người đang nhập sai mã, em chờ 10 phút rồi thử lại.':'Chưa mở được mã này. Em báo thầy cô nhé.');return}
+  const x=JSON.parse(JSON.stringify(d.dl),(k,v)=>typeof v==='string'?v.replace(/[<>"]/g,''):v),b=blank();
+  if(!x||typeof x!=='object'||!Array.isArray(x.cleared)||!Array.isArray(x.cards)||!Array.isArray(x.missed)){say('Dữ liệu của mã này bị hỏng. Em báo thầy cô nhé.');return}
+  S=Object.assign(b,x,{xp:Number(x.xp)||0,name:String(x.name||d.ten||''),maho:ma});if(!S.streak||typeof S.streak!=='object')S.streak={last:'',n:0};
+  lastXp=S.xp;save();$('tname').value=S.name;show('map');toast('Đã lấy lại tiến độ của '+S.name+'.');
+ }).catch(()=>say('Chưa kết nối được. Kiểm tra mạng rồi thử lại.'));
+}
+$('rs-open').onclick=()=>{$('rs-box').hidden=false;$('rs-open').hidden=true;$('rs-ma').focus()};
+$('rs-form').onsubmit=e=>{e.preventDefault();restoreFrom($('rs-ma').value,t=>$('rs-say').textContent=t)};
+if(!CFG.SCRIPT_URL)$('rs-open').hidden=true;
+
+/* ================= ANH HÙNG BẢNG ================= */
+let AHT='tong';
+function ahHTML(d){
+ const list=Array.isArray(d.list)?d.list:[],me=normName(S.name),pos=list.findIndex(x=>normName(x.ten)===me);
+ if(!list.length)return `<p>${AHT==='tuan'?'Tuần này chưa ai ghi điểm. Em mở hàng đi!':'Chưa có ai trên bảng. Em mở hàng đi!'}</p>`;
+ const top=list.slice(0,3),ord=top.length===3?[1,0,2]:top.map((_,i)=>i);
+ const li=(x,i,c)=>`<li class="${i===pos?'me':''} ${c||''}"><span class="rk">${i+1}</span><span class="rn">${esc(x.ten)}</span><span class="rs">${esc(x.diem)}</span><span class="rt">${esc(x.chang)} chặng</span></li>`;
+ return `<p class="myrank">${pos>=0?`Em đang hạng <b>${pos+1}</b> trong ${Number(d.tong)||list.length} Hổ, ${esc(list[pos].diem)} điểm.${pos>0?` Thêm ${list[pos-1].diem-list[pos].diem+1} điểm là vượt ${esc(list[pos-1].ten)}.`:' Giữ vững ngôi đầu nhé!'}`:'Em chưa có tên ở đây. Qua một màn, một ải hoặc một phó bản là có điểm.'}</p>
+  <div class="podium n${top.length}">${ord.map(i=>`<div class="pod p${i+1} ${i===pos?'me':''}"><span class="md">${['🥇','🥈','🥉'][i]}</span><b>${esc(top[i].ten)}</b><i>${esc(top[i].diem)}</i></div>`).join('')}</div>
+  ${list.length>3?`<ol class="rank">${list.slice(3,30).map((x,i)=>li(x,i+3)).join('')}${pos>=30?li(list[pos],pos,'gap'):''}</ol>`:''}`;
+}
+function loadAH(){
+ const t=AHT,el=$('ah-list');el.innerHTML='<p>Đang tải bảng vàng…</p>';
+ if(!CFG.SCRIPT_URL){el.innerHTML='<p>Bảng này cần kết nối máy nhận kết quả.</p>';return}
+ fetch(CFG.SCRIPT_URL+'?ah='+t+'&t='+Date.now()).then(r=>r.json()).then(d=>{if(t===AHT)el.innerHTML=ahHTML(d)})
+  .catch(()=>{if(t===AHT)el.innerHTML='<p>Chưa tải được bảng. Kiểm tra mạng rồi bấm Tải lại.</p>'});
+}
+function renderAH(){
+ document.querySelectorAll('#ah-tabs button').forEach(b=>{const on=b.dataset.t===AHT;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.onclick=()=>{AHT=b.dataset.t;renderAH()}});
+ $('ah-ma').textContent=S.maho;$('ah-re').onclick=loadAH;
+ $('ah-copy').onclick=()=>{const ok=()=>toast('Đã chép Mã Hổ.');try{navigator.clipboard.writeText(S.maho).then(ok,()=>toast('Em chép tay mã này nhé.'))}catch(e){toast('Em chép tay mã này nhé.')}};
+ const w=$('ah-switch');w.textContent='Bạn khác muốn chơi trên máy này';w.dataset.s='';
+ w.onclick=()=>{
+  if(!w.dataset.s){w.dataset.s='1';w.textContent=`Đã ghi lại mã ${S.maho}? Bấm lần nữa để đổi người chơi`;return}
+  if(w.dataset.s==='2')return;w.dataset.s='2';w.textContent='Đang lưu tiến độ…';
+  pushSave().then(()=>{const snd=S.sound;S=blank();S.mapv=2;S.sound=snd;S.maho=newMaHo();lastXp=0;save();location.reload()})
+   .catch(()=>{w.dataset.s='';w.textContent='Bạn khác muốn chơi trên máy này';toast('Chưa có mạng nên chưa lưu được. Em thử lại khi có mạng nhé.')});
+ };
+ loadAH();
+}
+$('mg-ah').onclick=()=>show('ah');
 
 /* ================= BOOT ================= */
 flushOutbox();

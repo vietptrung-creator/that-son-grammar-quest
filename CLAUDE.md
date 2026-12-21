@@ -8,6 +8,10 @@ Game luyện ngữ pháp cho HS THPT Ba Chúc, An Giang. Chủ dự án: Lu (th�
 - `config.js`: `SHEET_ID` (ngân hàng câu hỏi, chia sẻ ai có link đều xem) và `SCRIPT_URL` (Apps Script nhận kết quả, ghi vào Sheet kết quả riêng tư).
 - Màn chào: HS chỉ nhập họ tên (Lu đã bỏ ô Lớp và môn phái; có thể thêm lại sau).
 - Tiến độ HS lưu `localStorage` khóa `tsgq-v1`; hàng đợi kết quả chưa gửi: `tsgq-outbox`.
+- Lưu tiến độ về Drive: mỗi máy có một **Mã Hổ** (`S.maho`, dạng `HO-XXXXXXXX`). `snapshot()` đi kèm mọi `report()` và khi HS rời trang; `Code.gs` ghi vào tab `NguoiChoi` (một dòng mỗi mã, XP thấp hơn không đè XP cao hơn). HS nhập Mã Hổ ở trang đầu để chơi tiếp trên máy khác.
+- Anh Hùng Bảng (màn `s-ah`): `doGet?ah=tuan|tong`, máy chủ tự tính từ tab `KetQua` = tổng số câu đúng cao nhất ở từng màn/ải/phó bản/Đại chiến. Chỉ trả họ tên và điểm, KHÔNG BAO GIỜ trả Mã Hổ.
+- Đài quan sát của thầy: `giaovien.html` + `js/giaovien.js`. Đăng nhập kiểm tra ở `Code.gs`; tài khoản, mật khẩu nằm ở tab `CaiDat` của Sheet kết quả (riêng tư). Kho này công khai: KHÔNG ghi mật khẩu, bản băm mật khẩu hay tên/điểm HS thật vào kho.
+- Mọi chữ lấy từ Sheet kết quả là do người chơi gõ: luôn qua `esc()` trước khi đưa vào trang.
 - HS không gọi AI trực tiếp (điều khoản nhà cung cấp AI cấm người dưới 18 tuổi).
 
 ## Ngân hàng câu hỏi (Sheet tab CauHoi)
