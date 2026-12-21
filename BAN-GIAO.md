@@ -6,7 +6,7 @@ Cập nhật ngày 22/12/2026 (đã có đủ 6 phó bản trên mạng). Chủ 
 
 **Mã đã lên GitHub ngày 22/12/2026, phó bản 5 và 6 đã chơi được thật** (đã mở game kiểm tra: cả 6 phó bản đều hiện "Sẵn sàng", đúng tên và đúng hình trùm).
 
-Còn một việc nhỏ chưa làm: **32 câu PB5–PB6 chưa được chép vào Sheet Ngân hàng câu hỏi** (dòng 186–217). Game vẫn chạy bình thường vì bộ câu dự phòng nằm trong `data/cauhoi.json`, nhưng chép vào Sheet rồi thì Lu mới sửa câu trực tiếp trong Sheet được.
+Đang làm: dựng lại 15 ải theo danh sách 15 điểm ngữ pháp Lu đã duyệt (mục 6). **Xong ải 1–5 (Luyện Khí)**, tiếp theo là ải 6–10 (Trúc Cơ).
 
 Lưu ý chung cho về sau: game đọc Sheet trước, chỉ nhóm nào Sheet thiếu mới lấy từ `data/cauhoi.json`. Vậy nên khi thêm phó bản hay màn mới, **đẩy mã lên GitHub trước, chép câu vào Sheet sau** — làm ngược thì học sinh sẽ thấy nội dung mới với tên và hình của bản cũ.
 
@@ -67,7 +67,7 @@ Cột: `ma | nhom | dang | cau_hoi | dap_an_dung | giai_thich | sai_1 | phan_hoi
 - `cau_hoi`: chỗ trống viết `___`. Dạng `err`: đúng 4 cụm trong `[ngoặc vuông]`; `dap_an_dung` là chữ A–D; `sai_1` ghi cách sửa.
 - `vong`: M1 `luyen`/`trum`; EX `p1`/`p2`/`p3`; PB `co`/`trung`/`cao`.
 - Tối thiểu: M1 10 luyện + 5 trùm; mỗi ải 6 câu; EX mỗi phần 5 câu; mỗi PB 5 `co` (mc) + `trung` (≥2 mc, ≥2 err, tổng ≥5) + 5 `cao` (mc).
-- **Sheet hiện có tới dòng 185**: dòng 2–121 (M1, A01–A15, EX), 122–153 (PB1–PB2), 154–185 (PB3–PB4). **32 câu PB5–PB6 chưa có trong Sheet**, mới chỉ có trong `data/cauhoi.json` của bản mã mới; chép vào dòng 186–217 sau khi đẩy mã (xem mục 0).
+- **Sheet khớp với `data/cauhoi.json`**: 246 câu ở dòng 2–247. Dòng 17–76 là ải A01–A05 (12 câu mỗi ải), 216–247 là PB5–PB6.
 - Thêm câu mới thì ghi vào dòng trống tiếp theo, đồng thời cập nhật `data/cauhoi.json` để bộ dự phòng khớp.
 - Tab BiKip: `nhom | bac | ten | cong_thuc (dòng cách bằng ||, **đậm**) | vi_du`. Tab HuongDan: hướng dẫn cho Lu.
 - Mỗi phương án sai phải có lời giải thích riêng, tiếng Việt, ngắn, nói rõ vì sao sai. Không trùng câu với các nhóm khác.
@@ -84,9 +84,8 @@ Cột: `ma | nhom | dang | cau_hoi | dap_an_dung | giai_thich | sai_1 | phan_hoi
 
 ## 6. Việc còn dang dở / gợi ý tiếp theo
 
-1. **Chép 32 câu PB5–PB6 vào Sheet** (mục 0), để Lu sửa câu được trong Sheet.
+1. **Dựng lại 15 ải** cho sát đề thi tốt nghiệp THPT và V-ACT, 12 câu mỗi ải, game bốc 6. Danh sách Lu đã duyệt: 1 Thì đơn & tiếp diễn; 2 Thì hoàn thành & phối hợp thì; 3 Hòa hợp chủ–vị; 4 Mạo từ, lượng từ, đại từ; 5 Giới từ & cụm động từ (1–5 đã xong); 6 Từ loại; 7 V-ing, to V, V nguyên mẫu; 8 Trật tự từ trong cụm danh từ; 9 So sánh hơn, nhất, kép; 10 Bị động; 11 Liên từ, từ nối; 12 Mệnh đề quan hệ; 13 Rút gọn mệnh đề; 14 Câu điều kiện các loại, unless; 15 Tường thuật & viết lại câu (kèm must have / can't have V3). Câu cũ cần sửa khi dựng: A07-02 (was), A10-04 (so).
 2. Nội dung **màn 2–10** trên bản đồ (khuôn màn 1: thẻ lý thuyết, 6 mã lỗi, 10 câu luyện + 5 câu trùm, quái riêng, thẻ địa danh). Màn kế tiếp là màn 2 Hồ Tà Pạ, ngữ pháp hiện tại đơn.
-3. Có thể soạn thêm câu cho 15 ải để HS chơi lại không bị trùng (hiện mỗi ải đúng 6 câu).
 4. **Trang giáo viên** ("Đài quan sát Núi Cấm"): tổng hợp Sheet kết quả theo HS, điểm mạnh/yếu, AI nhận xét phía giáo viên.
 5. Có thể thêm lại ô Lớp, hoặc thi đua theo nhóm, khi Lu muốn.
 
@@ -99,3 +98,4 @@ Cột: `ma | nhom | dang | cau_hoi | dap_an_dung | giai_thich | sai_1 | phan_hoi
 - **21/12/2026** — Soạn 32 câu cho PB5 Núi Ba Thê – Óc Eo và PB6 Ngã ba sông Vàm Nao (16 câu mỗi phó bản, đúng khuôn mục 4, không trùng câu cũ). Vẽ 2 hình trùm pixel `statue` và `croc`. Đổi tên, trùm và mô tả PB6 trong `PBS`. Ghi 32 câu vào `data/cauhoi.json`, đổi `?v=` thành `20261221a`. Lu đã duyệt bộ câu. Chưa đẩy lên GitHub vì tài khoản Claude chưa nối được GitHub. Chép bản zip lên Google Drive.
 - **22/12/2026** — Viết lại file bàn giao này cho khớp hiện trạng.
 - **22/12/2026** — Viết lại file bàn giao. Nối được GitHub, đẩy 5 file lên nhánh `main`. Mở game thật kiểm tra: PB5 Núi Ba Thê – Óc Eo và PB6 Ngã ba sông Vàm Nao đã hiện "Sẵn sàng", hình trùm hiện đúng. Chưa chép 32 câu vào Sheet.
+- **22/12/2026** — Đổi tên bậc thành Luyện Khí, Trúc Cơ, Kim Đan. Sửa PB5-07, PB6-06. Dựng lại ải 1–5 (60 câu, 5 bí kíp), Lu đã duyệt. Đồng bộ Sheet, chép PB5–PB6 vào Sheet.
