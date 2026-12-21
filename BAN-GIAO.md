@@ -1,21 +1,14 @@
 # BÀN GIAO DỰ ÁN · Back to Roots: Thất Sơn Grammar Quest
 
-Cập nhật ngày 22/12/2026. Chủ dự án: **Lu** (thầy Phạm Trung Việt, THPT Ba Chúc, An Giang). Lu không rành kỹ thuật: hãy trả lời bằng tiếng Việt, gọi là "Lu", làm trực tiếp giúp Lu chứ đừng bảo Lu tự làm, giải thích bằng lời thường.
+Cập nhật ngày 22/12/2026 (đã có đủ 6 phó bản trên mạng). Chủ dự án: **Lu** (thầy Phạm Trung Việt, THPT Ba Chúc, An Giang). Lu không rành kỹ thuật: hãy trả lời bằng tiếng Việt, gọi là "Lu", làm trực tiếp giúp Lu chứ đừng bảo Lu tự làm, giải thích bằng lời thường.
 
-## 0. ĐỌC TRƯỚC: việc đang dở dang giữa chừng
+## 0. ĐỌC TRƯỚC: việc đang dở dang
 
-**Phó bản 5 và 6 đã soạn xong nhưng CHƯA lên mạng.** Học sinh vào game bây giờ vẫn chưa thấy hai phó bản này.
+**Mã đã lên GitHub ngày 22/12/2026, phó bản 5 và 6 đã chơi được thật** (đã mở game kiểm tra: cả 6 phó bản đều hiện "Sẵn sàng", đúng tên và đúng hình trùm).
 
-- Bản mã mới (có PB5, PB6) nằm trong file zip `that-son-grammar-quest-21-12-2026.zip` trên Google Drive của Lu, ở "Drive của tôi".
-- Kho GitHub vẫn đang ở bản cũ (lần ghi cuối: "Thêm tài liệu bàn giao BAN-GIAO.md", 21/12/2026).
-- So với bản trên GitHub, bản mới chỉ khác 5 file: `data/cauhoi.json`, `js/game.js`, `index.html`, `CLAUDE.md`, `BAN-GIAO.md`.
+Còn một việc nhỏ chưa làm: **32 câu PB5–PB6 chưa được chép vào Sheet Ngân hàng câu hỏi** (dòng 186–217). Game vẫn chạy bình thường vì bộ câu dự phòng nằm trong `data/cauhoi.json`, nhưng chép vào Sheet rồi thì Lu mới sửa câu trực tiếp trong Sheet được.
 
-**Thứ tự phải làm, đừng đảo:**
-
-1. Đẩy 5 file trên lên GitHub nhánh `main`. Xong là PB5 và PB6 chơi được ngay, vì bộ câu dự phòng nằm sẵn trong `data/cauhoi.json`.
-2. Sau khi mã đã lên, mới chép 32 câu PB5–PB6 vào Sheet Ngân hàng câu hỏi (dòng 186–217).
-
-Lý do không được làm ngược: game đọc Sheet trước, nên nếu Sheet có câu PB5–PB6 mà mã trên mạng còn cũ, học sinh sẽ thấy phó bản 6 mở ra với tên cũ "Cù lao Ông Hổ" và hình trùm sai.
+Lưu ý chung cho về sau: game đọc Sheet trước, chỉ nhóm nào Sheet thiếu mới lấy từ `data/cauhoi.json`. Vậy nên khi thêm phó bản hay màn mới, **đẩy mã lên GitHub trước, chép câu vào Sheet sau** — làm ngược thì học sinh sẽ thấy nội dung mới với tên và hình của bản cũ.
 
 ## 1. Đường link và tài khoản
 
@@ -27,7 +20,7 @@ Lý do không được làm ngược: game đọc Sheet trước, nên nếu She
 | Sheet **Kết quả học sinh** (riêng tư, chỉ Lu) | https://docs.google.com/spreadsheets/d/1QZM5iDx_Wr3M5AIHmPYNUfbeAaCsRHUYbsdVR2fdJ3c/edit |
 | Apps Script nhận kết quả (gắn với Sheet kết quả) | https://script.google.com/home/projects/1RUAw44a1oWODZJk-e0W2BZA15y_8TAQzIIgxZt34e9aAaT1iLB7XS13V/edit |
 | Link ứng dụng web Apps Script (đã ghi trong `config.js`) | https://script.google.com/macros/s/AKfycby11xPDiS9llKMsILDtW5y5PiegiYbC2MiHDs19l372YOCwrD9coPrEer6EN0c7vf_a/exec |
-| Bản mã mới nhất (zip) | Google Drive của `viet.ptrung@gmail.com`, file `that-son-grammar-quest-21-12-2026.zip` |
+| Bản sao dự phòng (zip) | Google Drive của `viet.ptrung@gmail.com`, file `that-son-grammar-quest-21-12-2026.zip` (bản 21/12, file bàn giao bên trong đã cũ) |
 
 - Tài khoản GitHub: `vietptrung-creator`. Tài khoản Google sở hữu 2 Sheet, Apps Script và file zip: `viet.ptrung@gmail.com`.
 - Tài khoản Claude mới cần **kết nối GitHub** (thêm kho `vietptrung-creator/that-son-grammar-quest`, nhớ tick đúng kho này ở trang GitHub hỏi chọn kho) và **kết nối Google Drive / Google Sheets** bằng đúng tài khoản Google trên.
@@ -50,7 +43,7 @@ Hai tài khoản Claude **không nối với nhau được**: không chung trí 
    - 120s/câu, HS 5 tim, trùm 15 máu, đúng 3 câu liên tiếp tung Hổ Gầm;
    - mọi phó bản có câu đều mở sẵn, HS chọn tự do;
    - **bảng xếp hạng từng phó bản** (điểm cao nhất mỗi tên, bằng điểm thì ai nhanh hơn xếp trên), lấy từ `doGet?bxh=PBn`, không phải sửa Apps Script khi thêm phó bản.
-   - Đủ 6 phó bản, mỗi phó bản 16 câu (5 `co`, 6 `trung` gồm 3 mc + 3 err, 5 `cao`): **PB1 Đồi Tức Dụp** (Dơi Hang Tức Dụp), **PB2 Cánh đồng thốt nốt** (Bù Nhìn Thốt Nốt), **PB3 Chợ nổi Long Xuyên** (Ghe Ma Chợ Nổi), **PB4 Búng Bình Thiên** (Cá Lóc Khổng Lồ), **PB5 Núi Ba Thê – Óc Eo** (Tượng Đá Óc Eo), **PB6 Ngã ba sông Vàm Nao** (Cá Sấu 5 Chân). PB5 và PB6 xem mục 0.
+   - Đủ 6 phó bản, mỗi phó bản 16 câu (5 `co`, 6 `trung` gồm 3 mc + 3 err, 5 `cao`): **PB1 Đồi Tức Dụp** (Dơi Hang Tức Dụp), **PB2 Cánh đồng thốt nốt** (Bù Nhìn Thốt Nốt), **PB3 Chợ nổi Long Xuyên** (Ghe Ma Chợ Nổi), **PB4 Búng Bình Thiên** (Cá Lóc Khổng Lồ), **PB5 Núi Ba Thê – Óc Eo** (Tượng Đá Óc Eo), **PB6 Ngã ba sông Vàm Nao** (Cá Sấu 5 Chân).
 5. **Đại chiến Vồ Bồ Hong** (trước gọi Vòng Extra, mã nhóm EX): mở khi thắng 3 phó bản; 15 câu dạng đề thi (p1 chọn đáp án, p2 tìm lỗi sai, p3 câu gần nghĩa khó); 60s/câu; đúng ≥12/15 nhận Đôi cánh Núi Cấm.
 6. **Gửi kết quả tự động**: xong mỗi lượt, kết quả thành một dòng trong Sheet Kết quả (Thời điểm, Họ tên, Lớp (trống), Chế độ, Nhóm, Điểm, Tổng, Chi tiết, Thời gian, XP, Mã). Mất mạng thì lưu trên máy và gửi lại sau. Đã bỏ ô "mã kết quả" khỏi màn hình HS.
 7. Phụ: Sổ săn quái, Quái quay lại (ôn cá nhân hóa màn 1), thẻ địa danh "An Giang in English", tiến hóa hổ (Hổ Con → … → Hổ Có Cánh), chuỗi ngày, XP.
@@ -91,7 +84,7 @@ Cột: `ma | nhom | dang | cau_hoi | dap_an_dung | giai_thich | sai_1 | phan_hoi
 
 ## 6. Việc còn dang dở / gợi ý tiếp theo
 
-1. **Đẩy bản mã mới lên GitHub, rồi chép 32 câu vào Sheet** (mục 0). Việc gấp nhất.
+1. **Chép 32 câu PB5–PB6 vào Sheet** (mục 0), để Lu sửa câu được trong Sheet.
 2. Nội dung **màn 2–10** trên bản đồ (khuôn màn 1: thẻ lý thuyết, 6 mã lỗi, 10 câu luyện + 5 câu trùm, quái riêng, thẻ địa danh). Màn kế tiếp là màn 2 Hồ Tà Pạ, ngữ pháp hiện tại đơn.
 3. Có thể soạn thêm câu cho 15 ải để HS chơi lại không bị trùng (hiện mỗi ải đúng 6 câu).
 4. **Trang giáo viên** ("Đài quan sát Núi Cấm"): tổng hợp Sheet kết quả theo HS, điểm mạnh/yếu, AI nhận xét phía giáo viên.
@@ -105,3 +98,4 @@ Cột: `ma | nhom | dang | cau_hoi | dap_an_dung | giai_thich | sai_1 | phan_hoi
 
 - **21/12/2026** — Soạn 32 câu cho PB5 Núi Ba Thê – Óc Eo và PB6 Ngã ba sông Vàm Nao (16 câu mỗi phó bản, đúng khuôn mục 4, không trùng câu cũ). Vẽ 2 hình trùm pixel `statue` và `croc`. Đổi tên, trùm và mô tả PB6 trong `PBS`. Ghi 32 câu vào `data/cauhoi.json`, đổi `?v=` thành `20261221a`. Lu đã duyệt bộ câu. Chưa đẩy lên GitHub vì tài khoản Claude chưa nối được GitHub. Chép bản zip lên Google Drive.
 - **22/12/2026** — Viết lại file bàn giao này cho khớp hiện trạng.
+- **22/12/2026** — Viết lại file bàn giao. Nối được GitHub, đẩy 5 file lên nhánh `main`. Mở game thật kiểm tra: PB5 Núi Ba Thê – Óc Eo và PB6 Ngã ba sông Vàm Nao đã hiện "Sẵn sàng", hình trùm hiện đúng. Chưa chép 32 câu vào Sheet.
