@@ -103,5 +103,75 @@
 "ten": "Tường thuật & viết lại câu",
 "cong_thuc": "**Lùi thì**: am/is → was · will → would · can → could || Câu hỏi: asked + **if**/wh- + **S + V** (không đảo) || told sb **(not) to V** · suggested **V-ing** · apologised **for V-ing** || **must have V3**: chắc đã · **can’t have V3**: chắc chắn đã không || **started … ago** = have been V-ing **for** … · isn’t necessary = **don’t have to**",
 "vi_du": "“Where do you live?” → He asked me where **I lived**."
+},
+{
+"nhom": "M1",
+"bac": "Bản đồ",
+"ten": "Khung câu: đủ be, đúng -s",
+"cong_thuc": "Trước **tính từ, danh từ, nơi chốn** phải có **am / is / are** || Có động từ thường thì **không** thêm be: I **agree**, không phải I am agree || Chủ ngữ số ít (he, she, it, my brother) → động từ thêm **-s** || Tìm **chủ ngữ thật**, đừng nhìn danh từ đứng gần động từ || **Số ít**: everyone, each, môn học (Physics), khoảng cách, số tiền",
+"vi_du": "Tiếng Việt nói “Cô ấy tốt bụng”; tiếng Anh bắt buộc có is: She **is** kind."
+},
+{
+"nhom": "M2",
+"bac": "Bản đồ",
+"ten": "Thì đơn hay tiếp diễn?",
+"cong_thuc": "**Thói quen, sự thật**: V / V-s · usually, every day || **Đang diễn ra**: am/is/are + **V-ing** · now, Look! || **Quá khứ**: V2 · yesterday, last … · phủ định và câu hỏi: did + **nguyên mẫu** || **Việc dài** (was V-ing) bị **việc ngắn** (V2) xen vào || know, believe, understand, smell (có mùi): **không** chia tiếp diễn",
+"vi_du": "I **was sleeping** when the phone **rang**."
+},
+{
+"nhom": "M3",
+"bac": "Bản đồ",
+"ten": "Ba thì hoàn thành & phối hợp thì",
+"cong_thuc": "Có **yesterday, last, ago** → quá khứ đơn, **không** dùng have V3 || **for** + khoảng thời gian · **since** + mốc thời gian || Kéo dài đến nay: **have/has + V3** || Xảy ra trước một việc quá khứ khác: **had + V3** || Sau **when, until, as soon as** nói về tương lai: hiện tại đơn, **không** có will",
+"vi_du": "She **has lived** here **for** ten years. I’ll call you when I **get** home."
+},
+{
+"nhom": "M4",
+"bac": "Bản đồ",
+"ten": "Giới từ: học cả cụm",
+"cong_thuc": "depend **on** · belong **to** · listen **to** · wait **for** || famous **for** · good **at** · afraid **of** · interested **in** || **Không** có giới từ: discuss it · marry him · enter the room || **at** + giờ · **on** + ngày, thứ · **in** + tháng, năm || put **off** (hoãn) · take **off** (cởi) · hand **in** (nộp)",
+"vi_du": "Đừng dịch từng chữ: “bàn về kế hoạch” là **discuss the plan**."
+},
+{
+"nhom": "M5",
+"bac": "Bản đồ",
+"ten": "Đếm được hay không đếm được?",
+"cong_thuc": "**Không đếm được**: information, advice, homework, furniture, money, traffic → **much, little**, không -s, không a/an || **Đếm được** số nhiều → **many, few, a few** || **a/an** theo **âm** đầu: an honest man · nghề nghiệp phải có a/an || **another** + số ít · **others** đứng một mình || **its** = của nó · **it’s** = it is · số nhiều có -s: students**’**",
+"vi_du": "How **much** money do you need? She is **a** nurse."
+},
+{
+"nhom": "M6",
+"bac": "Bản đồ",
+"ten": "Năm chiếc giếng: chọn đúng đuôi từ",
+"cong_thuc": "**Danh từ**: sau a/an/the/my · -tion, -ment, -ness || **Tính từ**: trước danh từ, sau be · -ful, -ous, -ive || **Trạng từ** (-ly): đi với động từ, hoặc đứng trước tính từ || **-ed**: cảm xúc của người · **-ing**: tính chất của vật || Danh từ chính đứng **cuối** cụm · tính từ + **enough**",
+"vi_du": "a **beautiful** song · She sings **beautifully**."
+},
+{
+"nhom": "M7",
+"bac": "Bản đồ",
+"ten": "V-ing, to V và câu bị động",
+"cong_thuc": "enjoy, avoid, give up, suggest + **V-ing** · promise, want, decide + **to V** || Sau **giới từ** luôn là **V-ing** || let / make + người + **V nguyên mẫu** || remember **to V**: phải làm · stop **to V**: dừng lại để làm || **Bị động = be + V3**: thiếu be hay sai V3 đều hỏng",
+"vi_du": "The bridge **was built** in 1990. Thank you for **helping** me."
+},
+{
+"nhom": "M8",
+"bac": "Bản đồ",
+"ten": "So sánh và từ nối",
+"cong_thuc": "Đã có **-er** thì **không** thêm more || Từ ba trở lên → **the -est / the most** || **The + hơn …, the + hơn …**: cả hai vế đều có the || Một câu chỉ một từ nối: **although** (không but) · **because** (không so) || **although, because, so that** + mệnh đề · **despite, because of** + danh từ",
+"vi_du": "**Although** it rained, we went out. **The more**, **the better**."
+},
+{
+"nhom": "M9",
+"bac": "Bản đồ",
+"ten": "Mệnh đề bám vào danh từ",
+"cong_thuc": "**who**: người · **which**: vật · **whose + N**: của || Sau **dấu phẩy** không dùng **that** || Đã có who/which thì **không** thêm he, it, them || Câu sau đã đủ ý → **where** · còn thiếu tân ngữ → **which** || Rút gọn: chủ động **V-ing**, bị động **V3**, và bỏ luôn be",
+"vi_du": "The man **sitting** there is my uncle. The cakes **made** by her are good."
+},
+{
+"nhom": "M10",
+"bac": "Bản đồ",
+"ten": "Điều kiện, tường thuật, suy đoán",
+"cong_thuc": "Sau **If** không có will / would || Trái hiện tại: V2 → **would V** · Trái quá khứ: **had V3** → **would have V3** || **unless** đã có nghĩa “không” → không thêm not || Tường thuật câu hỏi: **không đảo** · **told** + người + (not) to V || Suy đoán quá khứ: **must have V3** · **can’t have V3**",
+"vi_du": "If I **had known**, I **would have called**. He asked where I **lived**."
 }
 ]

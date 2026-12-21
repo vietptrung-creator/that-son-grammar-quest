@@ -80,7 +80,15 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balanc
 .node.open .pin{border-color:var(--tiger);color:var(--tiger);background:var(--panel-2);animation:glow 1.8s ease-in-out infinite}
 .node.open .card{border-color:var(--tiger)}
 .node.done .pin{border-color:var(--jade);background:var(--jade);color:#06231A}
-.node.locked{opacity:.62}
+.node.ready .pin{border-color:var(--muted);color:var(--ink)}
+.node .card{display:grid;grid-template-columns:1fr 46px;gap:8px;align-items:center}
+.node .cinfo{display:block;min-width:0}.node .g,.node .mon{display:block}
+.node .cspr .px{width:46px;height:46px}
+.traps{display:flex;flex-direction:column;gap:8px}
+.trap{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;font-size:.92rem}
+.trap small{display:block;color:var(--muted);font-size:.86rem}
+.trap s{color:#F09A8C;text-decoration-thickness:1px}.trap em{font-style:normal;color:var(--jade);font-weight:600}
+.crown{position:absolute;left:50%;top:-12px;transform:translateX(-50%);font-size:1.7rem;z-index:1}
 .node.final .pin{border-color:var(--gold);color:var(--gold)}
 .node .here{position:absolute;left:-6px;top:-22px;width:34px;height:34px;z-index:2;animation:bob 1.4s ease-in-out infinite}
 .start{display:grid;grid-template-columns:66px 1fr;gap:12px;align-items:center}
@@ -357,21 +365,9 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balanc
 
 <!-- LESSON -->
 <section id="s-lesson" hidden>
-  <div class="screenhead"><button class="iconbtn" data-back aria-label="Về bản đồ">←</button><div><div class="lbl">Màn 1 · Rừng tràm Trà Sư</div><h2>Ông Hổ dạy chiêu</h2></div></div>
-  <div class="teach"><div id="lesson-elder"></div><div class="bubble">Chiêu đầu tiên: <b>to be</b>. Học xong chiêu này, em hạ được <b>Cò Trắng Thiếu Be</b>.</div></div>
-  <div class="scroll">
-    <h3>Chọn đúng am / is / are</h3>
-    <table class="bt"><tbody>
-      <tr><td>I</td><td>am</td></tr>
-      <tr><td>He / She / It / danh từ số ít / everyone</td><td>is</td></tr>
-      <tr><td>You / We / They / danh từ số nhiều</td><td>are</td></tr>
-    </tbody></table>
-    <div class="rule"><b>Khẳng định</b><span>S + am/is/are + danh từ / tính từ / nơi chốn<br>She <em>is</em> kind.</span></div>
-    <div class="rule"><b>Phủ định</b><span>S + am/is/are + <em>not</em><br>They <em>aren't</em> ready.</span></div>
-    <div class="rule"><b>Câu hỏi</b><span><em>Am/Is/Are</em> + S …?<br><em>Is</em> he a student?</span></div>
-    <div class="rule"><b>Trật tự câu</b><span>S + V + O, không có be trước động từ thường<br>They <em>play</em> football.</span></div>
-    <div class="tip">💡 Tiếng Việt nói “Cô ấy tốt bụng”, không cần chữ “là”. Tiếng Anh <b>bắt buộc</b> có is: She <b>is</b> kind.</div>
-  </div>
+  <div class="screenhead"><button class="iconbtn" data-back aria-label="Về bản đồ">←</button><div><div class="lbl" id="lesson-lbl">Màn 1</div><h2>Ông Hổ dạy chiêu</h2></div></div>
+  <div class="teach"><div id="lesson-elder"></div><div class="bubble" id="lesson-say"></div></div>
+  <div class="scroll" id="lesson-body" style="--tc:var(--tiger)"></div>
   <div class="nextrow"><button class="btn full" id="to-battle">Vào trận</button></div>
 </section>
 
@@ -404,9 +400,8 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balanc
   <div class="chhero"><div id="ch-elder"></div><div class="bubble">Mười lăm ải canh đường lên đỉnh. Ải nào cũng mở sẵn, em chọn ải mình muốn luyện. Hết <b>3 mạng</b> là phải đánh lại, nên đọc kỹ <b>bí kíp</b> trước mỗi ải.</div></div>
   <div class="tierbar"><span style="--tc:var(--bronze)">Cơ bản</span><span style="--tc:var(--silver)">Trung cấp</span><span style="--tc:var(--gold)">Cao cấp</span></div>
   <button class="vagate" id="va-open"><span class="vaic">🏯</span><span><b>Phó bản · đánh trùm</b><small id="va-sub">15 câu hỗn hợp mỗi phó bản · có bảng xếp hạng.</small></span><span class="cst">▶</span></button>
-  <button class="vagate exgate" id="ex-open"><span class="vaic" id="ex-ic">🔒</span><span><b>Đại chiến Vồ Bồ Hong</b><small id="ex-sub">15 câu dạng đề thi, khó dần. Thắng phó bản để mở khóa.</small></span><span class="cst">▶</span></button>
+  <button class="vagate exgate" id="ex-open"><span class="vaic" id="ex-ic">🔒</span><span><b>Đại chiến Vồ Bồ Hong</b><small id="ex-sub">15 câu dạng đề thi, khó dần. Mở sẵn, em vào lúc nào cũng được.</small></span><span class="cst">▶</span></button>
   <div id="ch-list"></div>
-  <button class="linkbtn" id="ch-unlock">Giáo viên: mở Đại chiến để xem thử</button>
 </section>
 
 <!-- PHÓ BẢN -->
@@ -428,10 +423,21 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balanc
 
 </div>
 
-<script src="config.js?v=20261222e"></script>
-<script src="js/data.js?v=20261222e"></script>
-<script src="js/game.js?v=20261222e"></script>
+<script src="config.js?v=20261222f"></script>
+<script src="js/levels.js?v=20261222f"></script>
+<script src="js/data.js?v=20261222f"></script>
+<script src="js/game.js?v=20261222f"></script>
 <script>
+/* Tự cập nhật: máy đang giữ trang cũ thì tải lại bản mới, tiến độ chơi vẫn còn */
+(function(){
+ var cur=(document.querySelector('script[src*="game.js"]').src.match(/v=(\w+)/)||[])[1];
+ fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(h){
+  var m=h.match(/game\.js\?v=(\w+)/);if(!m||m[1]===cur)return;
+  try{if(sessionStorage.getItem('tsgq-ver')===m[1])return;sessionStorage.setItem('tsgq-ver',m[1])}catch(e){return}
+  var home=document.getElementById('s-home');if(home&&home.hidden)return;
+  location.replace(location.pathname+'?v='+m[1]);
+ }).catch(function(){});
+})();
 loadData().then(function(D){startGame(D);var n=document.getElementById('loadnote');if(n)n.textContent='Câu hỏi lấy từ: '+D.source;})
  .catch(function(e){console.error(e);var n=document.getElementById('loadnote');if(n)n.textContent='Không tải được câu hỏi. Kiểm tra mạng rồi tải lại trang.';});
 </script>

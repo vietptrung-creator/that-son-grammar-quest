@@ -32,11 +32,20 @@ function errParts(s){
 function build(rows,bk){
  const g=k=>rows.filter(r=>T(r.nhom).toUpperCase()===k);
  const D={};
- /* Màn 1 */
- const m1=g('M1').filter(mcOk);
- const toM1=r=>({q:r.cau_hoi,ok:r.giai_thich,o:[[r.dap_an_dung,''],[r.sai_1,r.ma_loi_1||'B1',r.phan_hoi_1],[r.sai_2,r.ma_loi_2||'B1',r.phan_hoi_2],[r.sai_3,r.ma_loi_3||'B1',r.phan_hoi_3]]});
- const lu=m1.filter(r=>T(r.vong).toLowerCase()!=='trum'),tr=m1.filter(r=>T(r.vong).toLowerCase()==='trum');
- if(lu.length>=10&&tr.length>=5){D.m1=[...lu,...tr].map(toM1);D.practice=lu.map((_,i)=>i);D.boss=tr.map((_,i)=>lu.length+i)}
+ /* 10 màn trên bản đồ: M1 … M10, mỗi màn 10 câu luyện + 5 câu trùm, mã lỗi B1–B6 của riêng màn đó */
+ const cd=x=>{const m=/([1-6])\s*$/.exec(T(x));return m?+m[1]:1};
+ const toMap=r=>{
+  if(T(r.dang).toLowerCase()==='err'){const parts=errParts(r.cau_hoi),a='ABCD'.indexOf(T(r.dap_an_dung).toUpperCase());
+   return parts&&a>=0&&ok(r)?{k:'err',p:parts,a,fix:r.sai_1,ok:r.giai_thich,c:cd(r.ma_loi_1),boss:T(r.vong).toLowerCase()==='trum'}:null}
+  return mcOk(r)?{k:'mc',q:r.cau_hoi,ok:r.giai_thich,boss:T(r.vong).toLowerCase()==='trum',
+   o:[[r.dap_an_dung,0],[r.sai_1,cd(r.ma_loi_1),r.phan_hoi_1],[r.sai_2,cd(r.ma_loi_2),r.phan_hoi_2],[r.sai_3,cd(r.ma_loi_3),r.phan_hoi_3]]}:null;
+ };
+ D.maps=[];
+ for(let n=1;n<=10;n++){
+  const q=g('M'+n).map(toMap).filter(Boolean),b=bk.find(x=>T(x.nhom).toUpperCase()==='M'+n);
+  const lu=q.filter(x=>!x.boss),tr=q.filter(x=>x.boss);
+  D.maps.push(b&&lu.length>=10&&tr.length>=5?{q:[...lu,...tr],nl:lu.length,ten:T(b.ten),r:T(b.cong_thuc).split('||').map(x=>md(T(x))).filter(Boolean),eg:md(b.vi_du)}:null);
+ }
  /* 15 ải */
  const chain=[];
  for(let i=0;i<15;i++){
@@ -79,7 +88,7 @@ window.loadData=async function(){
  const L=build(lr,lb);let S=null,src='mặc định';
  if(CFG.SHEET_ID){try{const [sr,sb]=await Promise.all([sheetTab('CauHoi'),sheetTab('BiKip')]);S=build(sr,sb);src='Google Sheet'}catch(e){console.warn('Không đọc được Google Sheet, dùng bộ câu mặc định.',e)}}
  const D={source:src};
- if(S&&S.m1){D.m1=S.m1;D.practice=S.practice;D.boss=S.boss}else{D.m1=L.m1;D.practice=L.practice;D.boss=L.boss}
+ D.maps=L.maps.map((m,i)=>(S&&S.maps[i])||m);
  D.chain=L.chain.map((c,i)=>(S&&S.chain[i])||c);
  D.ex={};['p1','p2','p3'].forEach(p=>D.ex[p]=(S&&S.ex[p])||L.ex[p]);
  D.pb={};for(let i=1;i<=6;i++){const k='PB'+i;D.pb[k]=(S&&S.pb[k])||L.pb[k]||null}

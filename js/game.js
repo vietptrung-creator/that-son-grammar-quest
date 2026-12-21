@@ -1,7 +1,7 @@
 /* Back to Roots: Thất Sơn Grammar Quest – mã game. Dữ liệu câu hỏi đến từ js/data.js */
 function startGame(D){
 /* ================= SPRITES ================= */
-const PAL={k:'#1A1210',o:'#F28C28',d:'#B9560F',w:'#FFF7EA',p:'#F2A1A8',r:'#E53C32',y:'#F2C14E',v:'#6B4FA0',n:'#8B5A2B',s:'#E8C07A',g:'#3E8C5A',b:'#9FD3E6',u:'#2F5F8A'};
+const PAL={k:'#1A1210',o:'#F28C28',d:'#B9560F',w:'#FFF7EA',p:'#F2A1A8',r:'#E53C32',y:'#F2C14E',v:'#6B4FA0',n:'#8B5A2B',s:'#E8C07A',g:'#3E8C5A',b:'#9FD3E6',u:'#2F5F8A',e:'#93A1A3',t:'#C9D3DA'};
 const SPR={
  cub:["................","..kk........kk..",".kpok......kopk.",".koookkkkkkoook.","kooooookkooooook","koooookookoooook","kookwoooooowkook","kookkooooookkook","kdoowwwwwwwwoodk","kdowwwwkkwwwwodk","koowwkwkkwkwwook",".koowwwwwwwwook.","..kkoowwwwookk..","..kdoowwwwoodk..","..kooowwwwoook..","..kwwkkkkkkwwk.."],
  elder:["................","..kk........kk..",".kpok......kopk.",".koookkkkkkoook.","kooooookkooooook","kwwwookookoowwwk","kookwoooooowkook","kookkooooookkook","kdoowwwwwwwwoodk","kdowwwwkkwwwwodk","koowwkwkkwkwwook",".kwwwwwwwwwwwwk.","..kwwwwwwwwwwk..","...kwwwwwwwwk...","....kwwwwwwk....",".....kwwwwk....."],
@@ -12,7 +12,16 @@ const SPR={
  ghost:["................","......kkkk......",".....kbbbbk.....","....kbbbbbbk....","....kbkbbkbk....","....kbbbbbbk....","....kbbkkbbk....","....kbbbbbbk....","...kbbbbbbbbk...","...kbkbbbbkbk...","..kkkkkkkkkkkk..","..knnnnnnnnnnk..","...knnnnnnnnk...","....kkkkkkkk....","uu..uu..uu..uu..","................"],
  fish:["................","................","................","......kkkkkkk...","....kkgggggggk..","...kgggnggnggk.k","..kgwkgggggggkgk",".kgggggggggggggk",".krrgggnggngggk.","..kgggggggggkgk.","...kkgggggggk.kk",".....kkkkkkk....","................","................","................","................"],
  statue:["......kkkk......",".....ksyysk.....",".....kssssk.....","....kssssssk....","....kskssksk....","....kssssssk....","....ksskkssk....",".....kssssk.....",".kkksssssssskkk.",".kssssssssssssk.",".ksnssssssssnsk.","..kssssssssssk..","..ksssyyyysssk..","..kssssssssssk..","..kkkkkkkkkkkk..",".knnnnnnnnnnnnk."],
- croc:["................","......k.k.k.....",".....kgkgkgk....","...kkkgggggggk..","..kgggggggggggk.",".kgrgggggggggggk","kgggggggggggggk.","kwwggggggggggk..","kkwwkgggggggk...",".kkkkkkkkkkkk...",".kg.kg.kg.kg.kg.",".kk.kk.kk.kk.kk.","................","................","................","................"]
+ croc:["................","......k.k.k.....",".....kgkgkgk....","...kkkgggggggk..","..kgggggggggggk.",".kgrgggggggggggk","kgggggggggggggk.","kwwggggggggggk..","kkwwkgggggggk...",".kkkkkkkkkkkk...",".kg.kg.kg.kg.kg.",".kk.kk.kk.kk.kk.","................","................","................","................"],
+ snake:["................","...kkkkk........","..kgggggk.......",".kgrgggggk......",".kggggggggk.....","rrkwkkkgggk.....","...kk.kgggk.....","......kgggk..kk.",".....kgggk..kygk","....kgggk..kygk.","...kgggkkkkgggk.","..kggggggggggggk","..kgyygyyygyyggk","..kggggggggggggk","...kkkkkkkkkkkk.","................"],
+ elephant:["................",".....kkkkkkkk...","..kkkeeeeeeeek..",".keeeektteeeeek.",".kekeekttkeeeeek",".keeeeekkeeeeeek","keekeeeeeeeeeeek","keekwweeeeeeeekk","kek.kwkeeeeeeekk","kek..keeeeeeeek.","keek.keeeeeeeek.",".kk..keekkkkeek.",".....keek..keek.",".....keek..keek.",".....kttk..kttk.",".....kkkk..kkkk."],
+ parrot:["................",".....kkkkk......","....kgggggk.....","...kgwkgggk.....","..krrgggggk.....",".krrrkggggk.....",".krk.kggggkk....","..k.kyggguuuk...","....kyygguuuk...","....kyygguubuk..",".....kyyguubuk..","......kygguubk..",".......kkkuurk..","nnnnnnnokonnkrrk","..........k.krrk",".............kk."],
+ water:[".......kk.......","......kbbk......",".....kbwbbk.....","....kbwbbbbk....","...kbbbbbbbbk...","..kbbbbbbbbbbk..","..kbkkbbbbkkbk..",".kbbkwkbbkwkbbk.",".kbbkkkbbkkkbbk.",".kbbbbbbbbbbbbk.",".kbbkkkkkkkkbbk.",".kubkwwkkwwkbuk.","..kubkkkkkkbuk..","..kuuubbbbuuuk..","...kkuuuuuukk...",".bb.kkkkkkkk.bb."],
+ well:[".....kkkkkk.....","....kvvvvvvk....","...kvvvvvvvvk...","...kvwwvvwwvk...","...kvwkvvwkvk...",".kkkvvvvvvvvkkk.","kvvkvvkkkkvvkvvk","kvvkvvkwwkvvkvvk",".kk.kvvkkvvk.kk.",".kkkkkkkkkkkkkk.",".keettetteetetk.",".kkkkkkkkkkkkkk.","..ketetteetetk..","..kteetteteetk..","..ketteetteetk..","..kkkkkkkkkkkk.."],
+ dragon:["................","...y..y.........","..ky.ky...kkkk..",".krrrrrk.krrrrk.","krwkrrrrkrrkkrrk","krrrrrrrrrk.krrk","kykrrkrrrrk.krrk",".kkkk.krrk..krrk","......krrkkkrrk.",".....krrrrrrrk..","....krryyyrrk...","....krrrrrrk....",".....krkkrrkk...",".....kyk.krrrkk.",".........kkrrrrk","...........kkkk."],
+ phoenix:[".....y.y........",".....kykk.......","....kooook......","..ykkowkok...kk.","...ykoooook.kyyk","....kkooookkyook",".....koooookooyk","....koorrroooyk.","...kooorrrrooyk.","...koooorrrook..","....koooooook...",".....kkkookkrk..","......yky.krrok.","......yky.krroyk",".....yy.yy.krroy","............kkk."],
+ crab:[".....kkkkkk.....","...kknnnnnnkk...","..knnsnnnnsnnk..",".knnsnnnnnnsnnk.",".knrnnnnnnnnrnk.",".knnnnnddnnnnnk.",".kknndnnnndnnkk.","..kkkkkkkkkkkk..",".kyk.kddddk.kyk.","..kykddnnddkyk..","...kkddnnddkk...","....kkddddkk....","......kddk......",".......dk.......",".......dk.......",".......dk......."],
+ king:["...y..yy..y.....","...yy.yy.yy.....","...yyyryyyy.....","..kkkkkkkkkkk...",".kvvvvvvvvvvvk..",".kvrrvvvvvrrvk..",".kvvrrvvvrrvvk..",".kvvvvvvvvvvvk..",".kvkwkwkwkwkvk..",".kvkkkkkkkkkvk..",".kvkwkwkwkwkvk..","kkkvvvvvvvvvkkk.","kvvkvvvvvvvkvvk.","kvk.kvvvvvk.kvk.","....kvk.kvk.....","....kkk.kkk....."]
 };
 function px(name,flip,over){
   const P=over?Object.assign({},PAL,over):PAL;
@@ -23,29 +32,8 @@ function px(name,flip,over){
 
 /* ================= DATA ================= */
 const STAGES=[{n:'Hổ Con',at:0},{n:'Hổ Tơ',at:2},{n:'Hổ Săn',at:4},{n:'Hổ Chiến',at:6},{n:'Chúa Sơn Lâm',at:8},{n:'Hổ Có Cánh',at:10}];
-const LEVELS=[
- {n:'Rừng tràm Trà Sư',g:'To be & trật tự câu',m:'Cò Trắng Thiếu Be'},
- {n:'Hồ Tà Pạ',g:'Hiện tại đơn',m:'Rắn Quên S'},
- {n:'Núi Tượng',g:'Hiện tại tiếp diễn',m:'Voi Đá Thiếu Be-ing'},
- {n:'Núi Két',g:'Quá khứ đơn',m:'Két Nhại Did-ed'},
- {n:'Núi Nước',g:'Hiện tại hoàn thành',m:'Thủy Quái For-Since'},
- {n:'Núi Dài Năm Giếng',g:'Tương lai will / be going to',m:'Ma Giếng Will-To'},
- {n:'Núi Dài',g:'Danh từ & mạo từ a/an/the',m:'Rồng Ngủ A-An'},
- {n:'Núi Cô Tô',g:'Đại từ & sở hữu',m:"Phượng Nhầm It's-Its"},
- {n:'Núi Sam',g:'Giới từ in / on / at',m:'Sam Biển Lạc In-On-At'},
- {n:'Núi Cấm',g:'So sánh hơn & so sánh nhất',m:'Đại Vương Lỗi · Trùm Cuối'}
-];
-const CODES={
- B1:{m:'Cò Trắng Thiếu Be',d:'Thiếu to be trước tính từ / danh từ / nơi chốn'},
- B2:{m:'Cò Lạc Am-Is-Are',d:'Chọn sai am / is / are theo chủ ngữ'},
- B3:{m:'Cò Mượn Do-Does',d:'Dùng do / does với to be'},
- B4:{m:'Cò Thừa Be',d:'Thêm be trước động từ thường'},
- B5:{m:'Cò Ngược Not',d:'Sai vị trí not hoặc trật tự câu hỏi'},
- B6:{m:'Cò Lộn Trật Tự',d:'Sai trật tự S + V + O'}
-};
-/* q: text with ___ ; o: [text, code|'' (correct), feedback] ; first listed is not necessarily correct */
-const Q=D.m1;
-const PRACTICE=D.practice, BOSS=D.boss;
+const LEVELS=window.TSGQ_LEVELS; /* js/levels.js */
+const MAPS=D.maps;
 const PRAISE=['Vồ trúng rồi!','Chuẩn luôn!','Hổ Con giỏi lắm!','Trúng đòn!','Quá đỉnh!'];
 
 /* ================= STATE ================= */
@@ -53,6 +41,7 @@ const KEY='tsgq-v1';
 function blank(){return{name:'',xp:0,cleared:[],codes:{},missed:[],cards:[],streak:{last:'',n:0},sound:true,best:{}}}
 let S=blank();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(blank(),JSON.parse(raw))}catch(e){}
+if(S.mapv!==2){S.codes={};S.missed=[];S.mapv=2} /* bản đồ mới: mã lỗi đổi thành "màn.lỗi" */
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const $=id=>document.getElementById(id);
 function stageIdx(){let i=0;STAGES.forEach((s,k)=>{if(S.cleared.length>=s.at)i=k});return i}
@@ -87,13 +76,13 @@ function renderMap(){
  $('tb-ava').innerHTML=px('cub');$('tb-name').textContent=S.name||'Hổ Con';$('tb-stage').textContent=STAGES[si].n;
  $('tb-xp').textContent=S.xp;$('tb-streak').textContent=S.streak.n;$('snd').textContent=S.sound?'🔊':'🔇';
  $('stages').innerHTML=STAGES.map((s,k)=>`<div class="stg ${k<=si?'on':''} ${k===5?'wing':''}"><i></i>${s.n}</div>`).join('');
- const cur=S.cleared.length;let h='';
+ let next=1;while(next<=10&&S.cleared.includes(next))next++;let h='';
  for(let k=LEVELS.length-1;k>=0;k--){
-  const L=LEVELS[k],n=k+1,done=S.cleared.includes(n),open=!done&&n===cur+1,st=done?'done':open?'open':'locked';
+  const L=LEVELS[k],n=k+1,done=S.cleared.includes(n),here=n===next,st=done?'done':here?'open':'ready';
   h+=`<button class="node ${st} ${n===10?'final':''}" data-lv="${n}">
    <span class="pin">${done?'✓':n===10?'⛰':n}</span>
-   ${open?`<span class="here">${px('cub')}</span>`:''}
-   <span class="card"><h3>${L.n}</h3><div class="g">${L.g}</div><div class="mon">👾 ${L.m}</div></span></button>`;
+   ${here?`<span class="here">${px('cub')}</span>`:''}
+   <span class="card"><span class="cinfo"><h3>${esc(L.n)}</h3><span class="g">${esc(L.g)}</span><span class="mon">👾 ${esc(L.m)}</span></span><span class="cspr">${px(L.spr)}</span></span></button>`;
  }
  h+=`<div class="start"><span class="pin">🏫</span><div><b>Ba Chúc</b><small>Điểm xuất phát của bầy Hổ Con</small></div></div>`;
  $('trail').innerHTML=h;
@@ -107,10 +96,17 @@ function renderMap(){
  const here=$('trail').querySelector('.node.open');if(here)setTimeout(()=>here.scrollIntoView({block:'center'}),60);
 }
 $('snd').onclick=()=>{S.sound=!S.sound;save();$('snd').textContent=S.sound?'🔊':'🔇'};
+let LV=1;
 function openLevel(n){
- if(n===1){$('lesson-elder').innerHTML=px('elder');show('lesson');return}
- if(S.cleared.length<n-1){toast(`Hạ quái màn ${n-1} trước để mở ${LEVELS[n-1].n} nhé.`);return}
- toast(`Ông Hổ đang chuẩn bị ${LEVELS[n-1].n}. Màn này sắp mở!`);
+ const L=LEVELS[n-1],M=MAPS[n-1];
+ if(!M){toast(`Màn ${n} đang cập nhật câu hỏi, em thử màn khác nhé.`);return}
+ LV=n;
+ $('lesson-lbl').textContent=`Màn ${n} · ${L.n}`;
+ $('lesson-elder').innerHTML=px('elder');
+ $('lesson-say').innerHTML=`${esc(L.say)} Nắm được chiêu này, em hạ được <b>${esc(L.m)}</b>.`;
+ $('lesson-body').innerHTML=`<h3>${esc(M.ten)}</h3>${M.r.map(x=>`<div class="tip2">${x}</div>`).join('')}<div class="egl">💡 ${M.eg}</div>
+  <h3>Sáu lỗi quái hay gài</h3><div class="traps">${L.err.map((e,i)=>`<div class="trap"><span class="code">${n}.${i+1}</span><span><b>${esc(e[0])}</b><small><s>${esc(e[1])}</s> → <em>${esc(e[2])}</em></small></span></div>`).join('')}</div>`;
+ show('lesson');
 }
 $('d-book').onclick=()=>show('book');
 $('d-cards').onclick=()=>show('cards');
@@ -119,38 +115,51 @@ $('book-review').onclick=startReview;
 $('to-battle').onclick=()=>startBattle('practice');
 
 /* ================= BATTLE ================= */
-let B=null;
+/* B.list: [màn, số thứ tự câu trong MAPS[màn-1].q] */
+let B=null,LASTP=null;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+const itemOf=r=>MAPS[r[0]-1].q[r[1]];
+const refKey=r=>r[0]+':'+r[1];
+function codeInfo(c){const [n,i]=String(c).split('.').map(Number),L=LEVELS[n-1];return{L,n,e:L.err[i-1]}}
+function levelList(n,boss){const M=MAPS[n-1];return M.q.map((q,i)=>[n,i]).filter(r=>itemOf(r).boss===boss)}
 function startBattle(mode,list){
- const boss=mode==='boss';
- B={mode,list:list||(boss?shuffle(BOSS):PRACTICE.slice()),i:0,combo:0,right:0,wrong:0,hpMax:boss?5:10};
+ const boss=mode==='boss',rev=mode==='review';
+ B={mode,list:list||(boss?shuffle(levelList(LV,true)).slice(0,5):shuffle(levelList(LV,false)).slice(0,10)),i:0,combo:0,right:0,wrong:0,hpMax:boss?5:10,errs:{}};
  B.hp=B.hpMax;
- $('b-phase').textContent=mode==='review'?'Nhiệm vụ cá nhân · Quái quay lại':boss?'Màn 1 · Trùm màn':'Màn 1 · Luyện tập';
- $('b-title').textContent=mode==='review'?'Quái của em quay lại':boss?'Cò Chúa Thiếu Be':'Đánh quái nhỏ';
- $('b-foename').textContent=boss?'Cò Chúa Thiếu Be':mode==='review'?'Bầy Cò quay lại':'Cò Trắng Thiếu Be';
- $('f-hero').innerHTML=px('cub');$('f-foe').innerHTML=px(boss?'boss':'stork');
- $('f-foe').classList.toggle('big',boss);
+ const L=LEVELS[(rev?B.list[0][0]:LV)-1];
+ $('b-phase').textContent=rev?'Nhiệm vụ cá nhân · Quái quay lại':`Màn ${LV} · ${boss?'Trùm màn':'Luyện tập'}`;
+ $('b-title').textContent=rev?'Quái của em quay lại':boss?L.boss:'Đánh quái nhỏ';
+ $('b-foename').textContent=rev?'Bầy quái quay lại':boss?L.boss:L.m;
+ $('f-hero').innerHTML=px('cub');drawFoe(L,boss);
  $('b-hearts').hidden=!boss;document.querySelector('.hp').hidden=boss;
  show('battle');drawHud();askQ();
 }
+function drawFoe(L,boss){$('f-foe').innerHTML=(boss&&!L.crowned?'<span class="crown">👑</span>':'')+px(boss&&L.sprBoss?L.sprBoss:L.spr);$('f-foe').classList.toggle('big',boss)}
 function drawHud(){
  $('b-hp').style.width=(B.hp/B.hpMax*100)+'%';
  if(B.mode==='boss')$('b-hearts').textContent='❤️'.repeat(B.hp)+'🖤'.repeat(B.hpMax-B.hp);
  const c=$('b-combo');c.textContent=B.combo>=3?`🔥 Chuỗi ${B.combo}`:`Chuỗi ${B.combo}`;c.classList.toggle('hot',B.combo>=3);
 }
 function askQ(){
- const qi=B.list[B.i],q=Q[qi],opts=shuffle(q.o);
- const text=esc(q.q).replace(/___/g,'<span class="blank">?</span>');
- const total=B.list.length,need=B.mode==='boss'?' · cần đúng 4/5':'';
- $('b-body').innerHTML=`<div class="progress"><span>Câu ${B.i+1}/${total}${need}</span><span>⭐ ${S.xp}</span></div>
-  <div class="qcard" id="qc"><p class="qtext">${text}</p><div class="opts" id="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${'ABCD'[k]}</span><span>${esc(o[0])}</span></button>`).join('')}</div><div id="fbx"></div></div>`;
- $('opts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(qi,opts,+b.dataset.k));
+ const ref=B.list[B.i],q=itemOf(ref),total=B.list.length,need=B.mode==='boss'?' · cần đúng 4/5':'';
+ let opts=null,body;
+ if(B.mode==='review')drawFoe(LEVELS[ref[0]-1],false);
+ if(q.k==='err'){
+  let n=0;const sent=q.p.map(x=>typeof x==='string'?esc(x):`<button class="seg" data-k="${n}">${esc(x[0])}<sup>${'ABCD'[n++]}</sup></button>`).join('');
+  body=`<p class="qtext errline">${sent}</p><div class="lbl" style="margin-top:8px">Bắt lỗi: chạm vào phần sai, hoặc chọn chữ cái</div><div class="opts errpick" id="opts">${[0,1,2,3].map(j=>`<button class="opt" data-k="${j}"><span>${'ABCD'[j]}</span></button>`).join('')}</div>`;
+ }else{
+  opts=shuffle(q.o);
+  body=`<p class="qtext">${esc(q.q).replace(/___/g,'<span class="blank">?</span>')}</p><div class="opts" id="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${'ABCD'[k]}</span><span>${esc(o[0])}</span></button>`).join('')}</div>`;
+ }
+ $('b-body').innerHTML=`<div class="progress"><span>Câu ${B.i+1}/${total}${need}</span><span>⭐ ${S.xp}</span></div><div class="qcard" id="qc">${body}<div id="fbx"></div></div>`;
+ $('qc').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>answer(ref,opts,+b.dataset.k));
 }
-function answer(qi,opts,k){
- const box=$('opts');if(box.classList.contains('locked'))return;box.classList.add('locked');
- const pick=opts[k],ok=pick[1]==='',q=Q[qi],btns=box.querySelectorAll('.opt');
- const ci=opts.findIndex(o=>o[1]==='');btns[ci].classList.add('good');
- const hero=$('f-hero'),foe=$('f-foe');
+function answer(ref,opts,k){
+ const box=$('qc');if(box.classList.contains('locked'))return;box.classList.add('locked');$('opts').classList.add('locked');
+ const q=itemOf(ref),err=q.k==='err',ci=err?q.a:opts.findIndex(o=>!o[1]),ok=k===ci;
+ const mark=(j,c)=>box.querySelectorAll(`[data-k="${j}"]`).forEach(b=>b.classList.add(c));
+ mark(ci,'good');
+ const hero=$('f-hero'),foe=$('f-foe'),fixText=err?`Sửa phần ${'ABCD'[ci]}: <b>${esc(q.fix)}</b>. ${esc(q.ok)}`:'';
  let fb='';
  if(ok){
   B.combo++;B.right++;let roar=B.combo%3===0;
@@ -158,19 +167,18 @@ function answer(qi,opts,k){
   const dmg=B.mode==='boss'?1:(roar?2:1);B.hp=Math.max(0,B.hp-dmg);
   anim(hero,'lunge');setTimeout(()=>anim(foe,'hit'),160);
   if(roar){sfx.roar();const r=document.createElement('div');r.className='roar';r.textContent='HỔ GẦM!';$('arena').appendChild(r);setTimeout(()=>r.remove(),900)}else sfx.hit();
-  if(B.mode==='review'){codesOf(qi).forEach(c=>{if(S.codes[c])S.codes[c]--});S.missed=S.missed.filter(x=>x!==qi)}
-  fb=`<div class="verdict ok">${PRAISE[Math.random()*PRAISE.length|0]} +${gain} ⭐${roar?' · Hổ Gầm!':''}</div><div>${esc(q.ok)}</div>`;
+  if(B.mode==='review'){codesOf(ref).forEach(c=>{if(S.codes[c]>0)S.codes[c]--});S.missed=S.missed.filter(x=>x!==refKey(ref))}
+  fb=`<div class="verdict ok">${PRAISE[Math.random()*PRAISE.length|0]} +${gain} ⭐${roar?' · Hổ Gầm!':''}</div><div>${err?fixText:esc(q.ok)}</div>`;
  }else{
-  btns[k].classList.add('bad');B.combo=0;B.wrong++;
-  S.codes[pick[1]]=(S.codes[pick[1]]||0)+1;if(!S.missed.includes(qi))S.missed.push(qi);
+  mark(k,'bad');B.combo=0;B.wrong++;
+  const code=ref[0]+'.'+(err?q.c:opts[k][1]),C=codeInfo(code);
+  S.codes[code]=(S.codes[code]||0)+1;B.errs[code]=(B.errs[code]||0)+1;if(!S.missed.includes(refKey(ref)))S.missed.push(refKey(ref));
   if(B.mode!=='boss')B.hp=Math.min(B.hpMax,B.hp+1);
   sfx.bad();anim(foe,'heal');anim($('qc'),'shake');
-  const C=CODES[pick[1]];
   fb=`<div class="verdict no">Trượt rồi! ${B.mode==='boss'?'Trùm né được đòn.':'Quái hồi máu.'}</div>
-   <div><span class="code">${pick[1]}</span><b>${esc(C.m)}</b> vừa cắn em: ${esc(pick[2])}</div>
-   <div>Đáp án đúng: <b>${esc(opts[ci][0])}</b>. ${esc(q.ok)}</div>`;
+   <div><span class="code">${code}</span><b>${esc(C.e[0])}</b>${err?`: phần ${'ABCD'[k]} không sai.`:`: ${esc(opts[k][2])}`}</div>
+   <div>${err?fixText:`Đáp án đúng: <b>${esc(opts[ci][0])}</b>. ${esc(q.ok)}`}</div>`;
  }
- if(B.mode==='boss'&&ok)B.hp=Math.max(0,B.hp);
  save();drawHud();
  const last=B.i===B.list.length-1;
  $('fbx').innerHTML=`<div class="fb">${px('elder')}<div class="bubble">${fb}</div></div><div class="nextrow"><button class="btn full" id="nx">${last?'Xem kết quả':'Câu tiếp'}</button></div>`;
@@ -179,17 +187,16 @@ function answer(qi,opts,k){
  $('fbx').scrollIntoView({block:'nearest',behavior:'smooth'});
 }
 function anim(el,c){if(!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),500)}
-function codesOf(qi){return [...new Set(Q[qi].o.map(o=>o[1]).filter(Boolean))]}
+function codesOf(ref){const q=itemOf(ref);return q.k==='err'?[ref[0]+'.'+q.c]:[...new Set(q.o.map(o=>o[1]).filter(Boolean))].map(c=>ref[0]+'.'+c)}
 function bumpStreak(){const d=new Date(),t=d.toISOString().slice(0,10),y=new Date(d-864e5).toISOString().slice(0,10);if(S.streak.last===t)return;S.streak.n=S.streak.last===y?S.streak.n+1:1;S.streak.last=t}
 function endBattle(){
  bumpStreak();save();
+ const L=LEVELS[LV-1];
  if(B.mode==='practice'){
-  B.practice={right:B.right,total:B.list.length};
-  const pr=B.practice;
-  $('b-body').innerHTML=`<div class="phase">${px('boss')}<h2>Cò Chúa xuất hiện!</h2><p>Em vồ trúng ${pr.right}/${pr.total} đòn. Cò Trắng bỏ chạy và gọi <b>Cò Chúa Thiếu Be</b> tới. Hạ trùm: cần đúng 4 trên 5 câu.</p><button class="btn full" id="go-boss">Đánh trùm</button><button class="btn ghost full" id="re-lesson">Xem lại chiêu</button></div>`;
-  $('go-boss').onclick=()=>{const keep=B.practice;startBattle('boss');B.practice=keep};
-  $('re-lesson').onclick=()=>{$('lesson-elder').innerHTML=px('elder');show('lesson')};
-  window.__lastPractice=pr;
+  LASTP={n:LV,right:B.right,total:B.list.length,errs:B.errs};
+  $('b-body').innerHTML=`<div class="phase">${px(L.sprBoss||L.spr)}<h2>${esc(L.boss)} xuất hiện!</h2><p>Em vồ trúng ${B.right}/${B.list.length} đòn. Quái nhỏ bỏ chạy và gọi trùm tới. Hạ trùm: cần đúng 4 trên 5 câu.</p><button class="btn full" id="go-boss">Đánh trùm</button><button class="btn ghost full" id="re-lesson">Xem lại chiêu</button></div>`;
+  $('go-boss').onclick=()=>startBattle('boss');
+  $('re-lesson').onclick=()=>openLevel(LV);
   return;
  }
  if(B.mode==='review'){
@@ -198,71 +205,74 @@ function endBattle(){
   $('bk').onclick=()=>show('map');return;
  }
  /* boss */
- const win=B.right>=4;
- if(!win){
+ if(B.right<4){
   sfx.bad();
-  $('b-body').innerHTML=`<div class="phase">${px('boss')}<h2>Cò Chúa còn sức!</h2><p>Em đúng ${B.right}/5, cần 4/5 để thắng. Ông Hổ khuyên xem lại chiêu rồi đánh lại.</p><button class="btn full" id="rb">Đánh lại trùm</button><button class="btn ghost full" id="rl">Xem lại chiêu</button></div>`;
-  $('rb').onclick=()=>startBattle('boss');$('rl').onclick=()=>{$('lesson-elder').innerHTML=px('elder');show('lesson')};
+  $('b-body').innerHTML=`<div class="phase">${px(L.sprBoss||L.spr)}<h2>${esc(L.boss)} còn sức!</h2><p>Em đúng ${B.right}/5, cần 4/5 để thắng. Ông Hổ khuyên xem lại chiêu rồi đánh lại.</p><button class="btn full" id="rb">Đánh lại trùm</button><button class="btn ghost full" id="rl">Xem lại chiêu</button></div>`;
+  $('rb').onclick=()=>startBattle('boss');$('rl').onclick=()=>openLevel(LV);
   return;
  }
  sfx.win();
- const first=!S.cleared.includes(1);
- if(first){S.cleared.push(1);S.cards.push(1);S.xp+=50}
- S.best[1]={practice:(window.__lastPractice||{}).right??null,boss:B.right,date:new Date().toISOString().slice(0,10)};
+ const first=!S.cleared.includes(LV);
+ if(first){S.cleared.push(LV);if(!S.cards.includes(LV))S.cards.push(LV);S.xp+=50}
+ S.best[LV]={practice:LASTP&&LASTP.n===LV?LASTP.right:null,boss:B.right,date:new Date().toISOString().slice(0,10)};
  save();renderReward(first);
 }
 
 /* ================= REWARD ================= */
-function cardArt(){
- return `<svg class="art" viewBox="0 0 320 150" aria-hidden="true">
-  <rect width="320" height="150" fill="#BFE3D2"/>
-  <rect y="96" width="320" height="54" fill="#3E8C7A"/>
-  <g fill="#2F6B4F">${[18,52,90,130,170,210,250,290].map((x,i)=>`<rect x="${x}" y="${40+(i%3)*6}" width="6" height="${60-(i%3)*6}" fill="#6B4E32"/><ellipse cx="${x+3}" cy="${38+(i%3)*6}" rx="20" ry="16"/>`).join('')}</g>
-  <g fill="#2A7A68" opacity=".7"><rect x="0" y="104" width="320" height="3"/><rect x="0" y="118" width="320" height="2"/></g>
-  <g transform="translate(150,44) scale(2.4)">${px('stork').replace(/<svg[^>]*>|<\/svg>/g,'')}</g>
- </svg>`;
+function cardArt(n){
+ const L=LEVELS[n-1],[sky,far,near,ground]=L.pal;
+ const inner=px(L.spr).replace(/<svg[^>]*>|<\/svg>/g,'');
+ const scene=L.scene==='forest'?`<g>${[18,52,90,230,262,294].map((x,i)=>`<rect x="${x}" y="${40+(i%3)*6}" width="6" height="${60-(i%3)*6}" fill="#6B4E32"/><ellipse cx="${x+3}" cy="${38+(i%3)*6}" rx="20" ry="16" fill="${near}"/>`).join('')}</g>`
+  :L.scene==='lake'?`<path d="M0 90 L50 34 L96 72 L150 40 L210 76 L262 30 L320 86 V110 H0Z" fill="${far}"/><ellipse cx="160" cy="122" rx="150" ry="24" fill="${near}"/><path d="M60 118h50M190 126h60M130 134h40" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>`
+  :`<path d="M0 104 L60 58 L110 90 L180 ${L.peak||30} L250 84 L320 60 V110 H0Z" fill="${far}"/><path d="M0 112 L80 80 L150 106 L230 78 L320 108 V120 H0Z" fill="${near}"/>${L.scene==='wells'?[40,96,152,208,264].map(x=>`<ellipse cx="${x+8}" cy="124" rx="15" ry="6" fill="#93A1A3"/><ellipse cx="${x+8}" cy="123" rx="10" ry="3.5" fill="#2F5F8A"/>`).join(''):''}`;
+ return `<svg class="art" viewBox="0 0 320 150" aria-hidden="true"><rect width="320" height="150" fill="${sky}"/><rect y="104" width="320" height="46" fill="${ground}"/>${scene}<g transform="translate(126,58) scale(4.6)">${inner}</g></svg>`;
 }
-function resultCode(){
- const p=window.__lastPractice||{},b=S.best[1]||{};
- const weak=Object.entries(S.codes).filter(([,v])=>v>0).map(([k,v])=>k+':'+v).join(',')||'none';
- return `TSGQ|${S.name}|M1|L${p.right??'-'}/10|T${b.boss??'-'}/5|${weak}|XP${S.xp}`;
-}
+const errText=()=>{const o={};[LASTP&&LASTP.n===LV?LASTP.errs:{},B.errs].forEach(e=>Object.entries(e).forEach(([k,v])=>o[k]=(o[k]||0)+v));return Object.entries(o).map(([k,v])=>k+':'+v).join(',')||'không'};
 function renderReward(first){
- const si=stageIdx(),nextAt=STAGES[si+1]?STAGES[si+1].at:null,left=nextAt!=null?nextAt-S.cleared.length:0;
- const p=window.__lastPractice||{right:'-'};
+ const n=LV,L=LEVELS[n-1],si=stageIdx(),nextAt=STAGES[si+1]?STAGES[si+1].at:null,left=nextAt!=null?nextAt-S.cleared.length:0;
+ const pr=LASTP&&LASTP.n===n?LASTP.right:'-';
  const top=Object.entries(S.codes).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,2);
+ const nx=n<10&&!S.cleared.includes(n+1)?n+1:null;
  $('s-reward').innerHTML=`<div class="reward">
-  <div class="win">${px('cub').replace('class="px"','class="px" style="width:96px;height:96px"')}<div class="lbl">Màn 1 · Rừng tràm Trà Sư</div><h2>Hạ Cò Chúa!</h2>
+  <div class="win">${px('cub').replace('class="px"','class="px" style="width:96px;height:96px"')}<div class="lbl">Màn ${n} · ${esc(L.n)}</div><h2>Hạ ${esc(L.boss)}!</h2>
    <span class="chip">${first?'+50 ⭐ thưởng qua màn':'Đã qua màn này trước đó'}</span></div>
-  <div class="stats"><div class="st"><b>${p.right}/10</b><small>Luyện tập</small></div><div class="st"><b>${B.right}/5</b><small>Trùm màn</small></div><div class="st"><b>${S.xp}</b><small>Tổng ⭐</small></div></div>
+  <div class="stats"><div class="st"><b>${pr}/10</b><small>Luyện tập</small></div><div class="st"><b>${B.right}/5</b><small>Trùm màn</small></div><div class="st"><b>${S.xp}</b><small>Tổng ⭐</small></div></div>
+  <div class="box"><h3>⚔️ Luyện sâu chiêu này</h3><p>Sang Chuỗi thử thách để luyện đúng phần ngữ pháp vừa học.</p>${L.ai.map(i=>CHAIN[i-1]?`<button class="btn ghost full" data-ai="${i-1}">Ải ${String(i).padStart(2,'0')} · ${esc(CHAIN[i-1].n)}</button>`:'').join('')}</div>
   ${first?`<div class="lbl">Em nhận được thẻ địa danh</div>`:''}
-  ${cardHTML(1)}
-  <div class="box"><h3>🐯 ${STAGES[si].n}</h3><p>${left>0?`Qua thêm ${left} màn nữa để tiến hóa thành <b>${STAGES[si+1].n}</b>.`:'Em đã tiến hóa!'}</p></div>
-  <div class="box"><h3>📖 Quái còn bám theo em</h3><p>${top.length?top.map(([c,v])=>`<span class="code">${c}</span>${esc(CODES[c].m)} (${v} lần)`).join('<br>')+'<br>Vào <b>Quái quay lại</b> để đánh 5 câu dành riêng cho em.':'Không quái nào bám theo. Tuyệt vời!'}</p></div>
+  ${cardHTML(n)}
+  <div class="box"><h3>🐯 ${STAGES[si].n}</h3><p>${left>0?`Qua thêm ${left} màn nữa để tiến hóa thành <b>${STAGES[si+1].n}</b>.`:'Em đã tiến hóa tới bậc cao nhất!'}</p></div>
+  <div class="box"><h3>📖 Lỗi còn bám theo em</h3><p>${top.length?top.map(([c,v])=>`<span class="code">${c}</span>${esc(codeInfo(c).e[0])} (${v} lần)`).join('<br>')+'<br>Vào <b>Quái quay lại</b> để đánh 5 câu dành riêng cho em.':'Không lỗi nào bám theo. Tuyệt vời!'}</p></div>
   <p class="sendst" id="sendst">${sendNote()}</p>
-  <button class="btn full" id="rw-map">Về bản đồ</button>
+  ${nx?`<button class="btn full" id="rw-next">Màn tiếp: ${esc(LEVELS[nx-1].n)}</button>`:''}
+  <button class="btn ${nx?'ghost':''} full" id="rw-map">Về bản đồ</button>
  </div>`;
+ $('s-reward').querySelectorAll('[data-ai]').forEach(b=>b.onclick=()=>chIntro(+b.dataset.ai));
+ if(nx)$('rw-next').onclick=()=>openLevel(nx);
  $('rw-map').onclick=()=>show('map');
- report({che_do:'Màn 1',nhom:'M1',diem:B.right,tong:5,chi_tiet:`Luyện ${p.right}/10 · trùm ${B.right}/5 · lỗi ${Object.entries(S.codes).filter(([,v])=>v>0).map(([k,v])=>k+':'+v).join(',')||'không'}`,ma:resultCode()});
+ const et=errText();
+ report({che_do:'Màn '+n,nhom:'M'+n,diem:B.right,tong:5,chi_tiet:`${L.n} · luyện ${pr}/10 · trùm ${B.right}/5 · lỗi ${et}`,ma:`TSGQ|${S.name}|M${n}|L${pr}/10|T${B.right}/5|${et}|XP${S.xp}`});
  show('reward');
 }
 function cardHTML(n){
- return `<div class="pcard">${cardArt()}<div class="body"><div class="no">THẺ 01 / 10 · AN GIANG IN ENGLISH</div><h3>Tra Su Cajuput Forest</h3>
-  <p>Tra Su Cajuput Forest <b>is</b> in An Giang. It <b>is</b> home to many birds, like white storks. The forest <b>is</b> green and very quiet.</p>
-  <p class="vi">Rừng tràm Trà Sư ở An Giang, là nhà của nhiều loài chim như cò trắng. Khu rừng xanh mát và rất yên tĩnh.</p></div></div>`;
+ const L=LEVELS[n-1];
+ return `<div class="pcard">${cardArt(n)}<div class="body"><div class="no">THẺ ${String(n).padStart(2,'0')} / 10 · AN GIANG IN ENGLISH</div><h3>${esc(L.en[0])}</h3>
+  <p>${L.en[1]}</p><p class="vi">${esc(L.en[2])}</p></div></div>`;
 }
 
 /* ================= BOOK / REVIEW / CARDS ================= */
 function weakTotal(){return Object.values(S.codes).reduce((a,b)=>a+(b>0?b:0),0)}
 function renderBook(){
- $('book-list').innerHTML=Object.entries(CODES).map(([c,o])=>{const n=S.codes[c]||0;return `<div class="mrow ${n?'':'clear'}">${px('stork')}<div><b><span class="code">${c}</span>${esc(o.m)}</b><small>${esc(o.d)}</small></div><span class="n">${n||'✓'}</span></div>`}).join('');
+ const all=Object.entries(S.codes).filter(([,v])=>v>0);
+ $('book-list').innerHTML=all.length?LEVELS.map((L,k)=>{const rows=all.filter(([c])=>+c.split('.')[0]===k+1).sort((a,b)=>b[1]-a[1]);
+  return rows.length?`<div class="lbl" style="margin-top:6px">Màn ${k+1} · ${esc(L.n)}</div>`+rows.map(([c,v])=>{const e=codeInfo(c).e;return `<div class="mrow">${px(L.spr)}<div><b><span class="code">${c}</span>${esc(e[0])}</b><small>${esc(e[1])} → ${esc(e[2])}</small></div><span class="n">${v}</span></div>`}).join(''):''}).join('')
+  :`<div class="box"><h3>Sổ đang sạch</h3><p>Chưa có lỗi nào bám theo em. Vào một màn trên bản đồ để săn quái nhé.</p></div>`;
  $('book-review').disabled=!weakTotal();$('book-review').style.opacity=weakTotal()?1:.5;
 }
 function startReview(){
- if(!weakTotal()){toast('Chưa có quái nào bám theo em. Vào màn 1 để săn quái nhé!');return}
- const score=qi=>codesOf(qi).reduce((a,c)=>a+(S.codes[c]||0),0)+(S.missed.includes(qi)?5:0);
- const pick=Q.map((_,i)=>i).filter(i=>score(i)>0).sort((a,b)=>score(b)-score(a)).slice(0,5);
- startBattle('review',shuffle(pick));
+ if(!weakTotal()){toast('Chưa có quái nào bám theo em. Vào một màn trên bản đồ để săn quái nhé!');return}
+ const score=r=>codesOf(r).reduce((a,c)=>a+(S.codes[c]||0),0)+(S.missed.includes(refKey(r))?5:0);
+ const pick=[];MAPS.forEach((M,m)=>{if(M)M.q.forEach((_,i)=>{const r=[m+1,i],sc=score(r);if(sc>0)pick.push([sc,r])})});
+ startBattle('review',shuffle(pick.sort((a,b)=>b[0]-a[0]).slice(0,5).map(x=>x[1])));
 }
 function renderCards(){
  $('card-grid').innerHTML=LEVELS.map((L,k)=>{const n=k+1,got=S.cards.includes(n);return got?`<button class="slot got" data-c="${n}"><span class="n">THẺ ${String(n).padStart(2,'0')}</span><b>${L.n}</b><small>Chạm để xem</small></button>`:`<div class="slot"><span class="n">THẺ ${String(n).padStart(2,'0')}</span><b>${L.n}</b><small>🔒 Hạ quái màn ${n} để nhận</small></div>`}).join('');
@@ -296,7 +306,6 @@ function renderChain(){
  $('va-sub').textContent=`${pbWins()} trùm đã hạ · 15 câu hỗn hợp mỗi phó bản · có bảng xếp hạng.`;
  {const eo=exOpen();$('ex-open').classList.toggle('lock',!eo);$('ex-ic').textContent=eo?(S.ex&&S.ex.wings?'🪽':'🔥'):'🔒';
   $('ex-sub').textContent=!eo?'15 câu dạng đề thi, khó dần. '+exNeedText()+' khóa.':S.ex&&S.ex.best!=null?`Kỷ lục ${S.ex.best}/15${S.ex.wings?' · đã có Đôi cánh':''}. Đúng 12/15 để nhận Đôi cánh Núi Cấm.`:'Đã mở! 15 câu dạng đề thi. Đúng 12/15 để nhận Đôi cánh Núi Cấm.'}
- $('ch-unlock').textContent=S.unlockAll?'Giáo viên: khóa lại Đại chiến':'Giáo viên: mở Đại chiến để xem thử';
 }
 function chIntro(i){
  const c=CHAIN[i],T=TIERS[c.t];
@@ -377,7 +386,6 @@ function chEnd(){
  window.scrollTo(0,0);
 }
 $('d-chain').onclick=()=>show('chain');
-$('ch-unlock').onclick=()=>{S.unlockAll=!S.unlockAll;save();renderChain();toast(S.unlockAll?'Đã mở Đại chiến Vồ Bồ Hong để xem thử.':'Đã khóa lại Đại chiến.')};
 
 /* ================= VƯỢT ẢI: 15 CÂU, MỖI ẢI 1 CÂU ================= */
 let VA=null;
@@ -458,13 +466,13 @@ const EXP=['Chọn đáp án đúng','Tìm lỗi sai','Chọn câu gần nghĩa 
 const EXB=D.ex;
 const EXT=60;
 let EXS=null;
-function exOpen(){return S.unlockAll||!!(S.va&&S.va.passed)||pbWins()>=pbNeed()}
+function exOpen(){return true} /* Lu chọn mở sẵn Đại chiến */
 function exPart(k){return k<5?0:k<10?1:2}
 function exIntro(){
  if(!exOpen()){toast(exNeedText()+' Đại chiến Vồ Bồ Hong nhé.');return}
  const e=S.ex||{};
  $('ch-play').innerHTML=`<div class="screenhead"><button class="iconbtn" id="exb" aria-label="Về chuỗi thử thách">←</button><div><div class="lbl">Trận cuối · dạng đề thi</div><h2>Đại chiến Vồ Bồ Hong</h2></div></div>
-  <div class="teach">${px('elder')}<div class="bubble">Vòng cuối dành cho Hổ đã hạ trùm phó bản. <b>15 câu mới</b>, mỗi câu trộn nhiều điểm ngữ pháp, khó dần tới câu cuối. Đúng <b>12/15</b> thì nhận <b>🪽 Đôi cánh Núi Cấm</b>.</div></div>
+  <div class="teach">${px('elder')}<div class="bubble">Trận khó nhất trên núi Cấm. <b>15 câu mới</b>, mỗi câu trộn nhiều điểm ngữ pháp, khó dần tới câu cuối. Đúng <b>12/15</b> thì nhận <b>🪽 Đôi cánh Núi Cấm</b>.</div></div>
   <div class="box"><h3>Ba phần thi</h3><p>Câu 1–5: ${EXP[0]}<br>Câu 6–10: ${EXP[1]}, chạm vào phần gạch chân bị sai<br>Câu 11–15: ${EXP[2]}, cả 4 câu đều đúng ngữ pháp, phải xét nghĩa<br>${EXT} giây mỗi câu, không mất mạng.</p></div>
   ${e.best!=null?`<div class="box"><h3>Lần trước</h3><p>Lần gần nhất ${e.last}/15 · kỷ lục ${e.best}/15${e.wings?' · đã có Đôi cánh 🪽':''}</p></div>`:''}
   <div class="nextrow"><button class="btn full" id="exgo">Vào đại chiến</button></div>`;
