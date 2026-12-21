@@ -273,9 +273,9 @@ function renderCards(){
 /* ================= CHUỖI THỬ THÁCH: 15 ẢI ================= */
 /* Mỗi câu: [đề, giải thích khi đúng, đáp án đúng, sai 1, phản hồi 1, sai 2, phản hồi 2, sai 3, phản hồi 3] */
 const TIERS={
- b:{n:'Bậc Đồng',lv:'Cơ bản',c:'var(--bronze)',t:30,foe:'Cò Đồng Gác Ải'},
- m:{n:'Bậc Bạc',lv:'Trung cấp',c:'var(--silver)',t:40,foe:'Cò Bạc Gác Ải'},
- a:{n:'Bậc Vàng',lv:'Nâng cao',c:'var(--gold)',t:45,foe:'Cò Vàng Gác Ải'}
+ b:{n:'Luyện Khí',lv:'Cơ bản',c:'var(--bronze)',t:30,foe:'Cò Luyện Khí'},
+ m:{n:'Trúc Cơ',lv:'Trung cấp',c:'var(--silver)',t:40,foe:'Cò Trúc Cơ'},
+ a:{n:'Kim Đan',lv:'Nâng cao',c:'var(--gold)',t:45,foe:'Cò Kim Đan'}
 };
 const CHAIN=D.chain;
 
@@ -289,7 +289,7 @@ function renderChain(){
  $('ch-count').textContent=done+'/15';
  $('ch-list').innerHTML=['b','m','a'].map(t=>{
   const T=TIERS[t],idx=CHAIN.map((c,i)=>c.t===t?i:-1).filter(i=>i>=0),got=idx.filter(i=>st[i]&&st[i].done).length;
-  return `<div class="tier" style="--tc:${T.c}"><div class="tierhead"><span class="medal${got===5?' won':''}">${got===5?'🏅':got+'/5'}</span><div><b>${T.n} · ${T.lv}</b><small>${T.t} giây mỗi câu · 3 mạng · ${got===5?'Đã nhận huy chương':'Qua đủ 5 ải để nhận huy chương'}</small></div></div>
+  return `<div class="tier" style="--tc:${T.c}"><div class="tierhead"><span class="medal${got===5?' won':''}">${got===5?'🏅':got+'/5'}</span><div><b>${T.n} · ${T.lv}</b><small>${T.t} giây mỗi câu · 3 mạng · ${got===5?'Cảnh giới viên mãn':'Qua đủ 5 ải để viên mãn'}</small></div></div>
   ${idx.map(i=>{const c=CHAIN[i],s=st[i],open=chOpen(i),ok=s&&s.done;
    return `<button class="crow ${ok?'ok':open?'open':'lock'}" data-ch="${i}"><span class="cn">${String(i+1).padStart(2,'0')}</span><span class="cname"><b>${esc(c.n)}</b><small>${ok?'Kỷ lục '+s.best+'/6':open?'Sẵn sàng':'Qua ải '+String(i).padStart(2,'0')+' để mở'}</small></span><span class="cst">${ok?stars(s.stars):open?'▶':'🔒'}</span></button>`}).join('')}</div>`}).join('');
  $('ch-list').querySelectorAll('.crow').forEach(b=>b.onclick=()=>{const i=+b.dataset.ch;if(!chOpen(i)){toast('Qua ải trước để mở ải này nhé.');return}chIntro(i)});
@@ -366,7 +366,7 @@ function chEnd(){
   <h2>${win?'Qua ải!':'Ải chưa phá được'}</h2>
   ${win?`<div class="bigstars" style="color:${T.c}">${stars(nstar)}</div>`:''}
   <p>Em đúng ${CH.right}/6 câu trong ${sec} giây.${win?(first?' +30 ⭐ thưởng qua ải.':''):' Hết 3 mạng. Đọc lại bí kíp rồi thử lại nhé.'}</p>
-  ${medal?`<div class="medalwin" style="--tc:${T.c}">🏅 Huy chương ${T.n.replace('Bậc ','')} · hoàn thành 5 ải ${T.lv.toLowerCase()}</div>`:''}
+  ${medal?`<div class="medalwin" style="--tc:${T.c}">🏅 ${T.n} viên mãn · hoàn thành 5 ải ${T.lv.toLowerCase()}</div>`:''}
   </div>
   ${CH.miss.length?`<div class="box"><h3>Câu cần xem lại</h3><p>${CH.miss.map(m=>esc(m)).join('<br>')}</p></div>`:''}
   <p class="sendst" id="sendst">${sendNote()}</p>
@@ -444,8 +444,8 @@ function vaEnd(){
 function vaIntro(){
  const v=S.va||{};
  $('ch-play').innerHTML=`<div class="screenhead"><button class="iconbtn" id="vab" aria-label="Về chuỗi thử thách">←</button><div><div class="lbl">15 câu · 15 điểm ngữ pháp</div><h2>Vượt ải</h2></div></div>
-  <div class="teach">${px('elder')}<div class="bubble">Mỗi ải ra <b>1 câu</b>, từ Đồng lên Vàng. Không mất mạng, nhưng có đồng hồ. Đúng <b>10/15</b> là vượt ải. Ta sẽ chỉ cho em điểm ngữ pháp nào còn yếu.</div></div>
-  <div class="box"><h3>Luật chơi</h3><p>Câu 1–5: Bậc Đồng, 30 giây/câu<br>Câu 6–10: Bậc Bạc, 40 giây/câu<br>Câu 11–15: Bậc Vàng, 45 giây/câu<br>Mỗi lượt chơi ra câu khác nhau.</p></div>
+  <div class="teach">${px('elder')}<div class="bubble">Mỗi ải ra <b>1 câu</b>, từ Luyện Khí lên Kim Đan. Không mất mạng, nhưng có đồng hồ. Đúng <b>10/15</b> là vượt ải. Ta sẽ chỉ cho em điểm ngữ pháp nào còn yếu.</div></div>
+  <div class="box"><h3>Luật chơi</h3><p>Câu 1–5: Luyện Khí, 30 giây/câu<br>Câu 6–10: Trúc Cơ, 40 giây/câu<br>Câu 11–15: Kim Đan, 45 giây/câu<br>Mỗi lượt chơi ra câu khác nhau.</p></div>
   ${v.best!=null?`<div class="box"><h3>Lần trước</h3><p>Lần gần nhất ${v.last}/15 · kỷ lục ${v.best}/15${v.passed?' · đã vượt ải':''}</p></div>`:''}
   <div class="nextrow"><button class="btn full" id="vago">Bắt đầu vượt ải</button></div>`;
  $('vab').onclick=()=>show('chain');$('vago').onclick=vaStart;

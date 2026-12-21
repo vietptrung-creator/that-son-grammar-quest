@@ -402,7 +402,7 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balanc
 <section id="s-chain" hidden>
   <div class="screenhead"><button class="iconbtn" data-back aria-label="Về bản đồ">←</button><div><div class="lbl">15 điểm ngữ pháp · <span id="ch-count">0/15</span> ải đã qua</div><h2>Chuỗi thử thách</h2></div></div>
   <div class="chhero"><div id="ch-elder"></div><div class="bubble">Mười lăm ải canh đường lên đỉnh. Qua ải trước mới mở ải sau. Hết <b>3 mạng</b> là phải đánh lại, nên đọc kỹ <b>bí kíp</b> trước mỗi ải.</div></div>
-  <div class="tierbar"><span style="--tc:var(--bronze)">Đồng · Cơ bản</span><span style="--tc:var(--silver)">Bạc · Trung cấp</span><span style="--tc:var(--gold)">Vàng · Nâng cao</span></div>
+  <div class="tierbar"><span style="--tc:var(--bronze)">Luyện Khí<br>Cơ bản</span><span style="--tc:var(--silver)">Trúc Cơ<br>Trung cấp</span><span style="--tc:var(--gold)">Kim Đan<br>Nâng cao</span></div>
   <button class="vagate" id="va-open"><span class="vaic">🏯</span><span><b>Phó bản · đánh trùm</b><small id="va-sub">15 câu hỗn hợp mỗi phó bản · có bảng xếp hạng.</small></span><span class="cst">▶</span></button>
   <button class="vagate exgate" id="ex-open"><span class="vaic" id="ex-ic">🔒</span><span><b>Đại chiến Vồ Bồ Hong</b><small id="ex-sub">15 câu dạng đề thi, khó dần. Thắng phó bản để mở khóa.</small></span><span class="cst">▶</span></button>
   <div id="ch-list"></div>
@@ -428,9 +428,9 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balanc
 
 </div>
 
-<script src="config.js?v=20261221a"></script>
-<script src="js/data.js?v=20261221a"></script>
-<script src="js/game.js?v=20261221a"></script>
+<script src="config.js?v=20261222a"></script>
+<script src="js/data.js?v=20261222a"></script>
+<script src="js/game.js?v=20261222a"></script>
 <script>
 loadData().then(function(D){startGame(D);var n=document.getElementById('loadnote');if(n)n.textContent='Câu hỏi lấy từ: '+D.source;})
  .catch(function(e){console.error(e);var n=document.getElementById('loadnote');if(n)n.textContent='Không tải được câu hỏi. Kiểm tra mạng rồi tải lại trang.';});

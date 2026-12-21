@@ -20,7 +20,7 @@ Xem BAN-GIAO.md: đường link, tài khoản, hiện trạng và việc còn da
 ## Thiết kế đã chốt
 - 10 màn = 10 địa danh: Trà Sư, Hồ Tà Pạ, Núi Tượng, Núi Két, Núi Nước, Núi Dài Năm Giếng, Núi Dài, Núi Cô Tô, Núi Sam (quái: con sam biển), Núi Cấm. Màn 1 quái Cò Trắng.
 - Ông Hổ dẫn đường; HS tiến hóa Hổ Con → Hổ Tơ → Hổ Săn → Hổ Chiến → Chúa Sơn Lâm → Hổ Có Cánh.
-- 15 ải: Đồng (A01–05, 30s), Bạc (A06–10, 40s), Vàng (A11–15, 45s); 6 câu/lượt, 3 mạng.
+- 15 ải: Luyện Khí (A01–05, 30s), Trúc Cơ (A06–10, 40s), Kim Đan (A11–15, 45s); 6 câu/lượt, 3 mạng.
 - Đại chiến Vồ Bồ Hong (trước gọi Vòng Extra, mã nhóm EX): mở khi thắng min(3, số phó bản đã có) phó bản (hoặc đã vượt ải ở bản cũ); 5 câu mỗi phần p1 chọn đáp án, p2 tìm lỗi sai, p3 câu gần nghĩa (khó, cả 4 phương án đúng ngữ pháp); 60s/câu; ≥12/15 nhận Đôi cánh.
 - Phó bản (thay Vượt ải, code VA cũ còn nhưng không có lối vào): 6 phó bản trong PBS (js/game.js): PB1 Đồi Tức Dụp (Dơi Hang Tức Dụp), PB2 Cánh đồng thốt nốt (Bù Nhìn Thốt Nốt), PB3 Chợ nổi Long Xuyên, PB4 Búng Bình Thiên, PB5 Núi Ba Thê – Óc Eo (Tượng Đá Óc Eo, sprite `statue`), PB6 Ngã ba sông Vàm Nao (Cá Sấu 5 Chân, sprite `croc`). Cả 6 phó bản đã đủ 16 câu.
   Ngữ pháp hỗn hợp, 100% trắc nghiệm: câu 1–5 cơ bản chọn đáp án; 6–10 trung cấp, mỗi lượt bốc 2–3 câu tìm lỗi sai, còn lại chọn đáp án; 11–15 nâng cao chọn mệnh đề hoàn thành câu. 120s/câu, 5 tim, trùm 15 máu, Hổ Gầm khi đúng 3 câu liên tiếp. Mọi phó bản đã có câu đều mở sẵn, HS chọn tự do.

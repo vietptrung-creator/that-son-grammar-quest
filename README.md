@@ -4,7 +4,7 @@ Game luyện ngữ pháp tiếng Anh cho học sinh THPT Ba Chúc (An Giang). H�
 
 ## Các phần của game
 - **Màn 1 · Rừng tràm Trà Sư**: to be và trật tự câu (màn 2–10 đang xây dựng)
-- **Chuỗi thử thách 15 ải**: Đồng (cơ bản), Bạc (trung cấp), Vàng (nâng cao)
+- **Chuỗi thử thách 15 ải**: Luyện Khí (cơ bản), Trúc Cơ (trung cấp), Kim Đan (nâng cao)
 - **Vượt ải**: 15 câu, mỗi ải 1 câu
 - **Vòng Extra · Thử lửa Núi Cấm**: 15 câu dạng đề thi
 
