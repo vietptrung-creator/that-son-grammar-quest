@@ -14,6 +14,9 @@ Game luyện ngữ pháp cho HS THPT Ba Chúc, An Giang. Chủ dự án: Lu (th�
 Cột: ma, nhom (M1 / A01–A15 / EX / PB1–PB6), dang (mc / err), cau_hoi (___ là chỗ trống; err dùng 4 cụm [ngoặc vuông]), dap_an_dung (err: chữ A–D), giai_thich, sai_1/phan_hoi_1/ma_loi_1 … sai_3, vong (M1: luyen/trum; EX: p1/p2/p3; PB: co/trung/cao).
 Tối thiểu: M1 10 luyện + 5 trùm; mỗi ải 6 câu; EX mỗi phần 5 câu; mỗi PB 5 co (mc) + trung (≥2 mc, ≥2 err, tổng ≥5) + 5 cao (mc, chọn mệnh đề). Tab BiKip: nhom, bac, ten, cong_thuc (dòng cách bằng ||, **đậm**), vi_du.
 
+## Bàn giao
+Xem BAN-GIAO.md: đường link, tài khoản, hiện trạng và việc còn dang dở.
+
 ## Thiết kế đã chốt
 - 10 màn = 10 địa danh: Trà Sư, Hồ Tà Pạ, Núi Tượng, Núi Két, Núi Nước, Núi Dài Năm Giếng, Núi Dài, Núi Cô Tô, Núi Sam (quái: con sam biển), Núi Cấm. Màn 1 quái Cò Trắng.
 - Ông Hổ dẫn đường; HS tiến hóa Hổ Con → Hổ Tơ → Hổ Săn → Hổ Chiến → Chúa Sơn Lâm → Hổ Có Cánh.
