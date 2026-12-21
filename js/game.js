@@ -10,7 +10,9 @@ const SPR={
  bat:["................","..k..........k..",".kvk........kvk.",".kvvk......kvvk.","kvvvvk.kk.kvvvvk","kvvvvvkvvkvvvvvk","kvvvvkvvvvkvvvvk","kvvvkvrvvrvkvvvk",".kvvkvvvvvvkvvk.","..kvkvwvvwvkvk..","...kkvvvvvvkk...",".....kvvvvk.....","......kvvk......",".......kk.......","................","................"],
  scare:["......kkkk......",".....knnnnk.....","....knnnnnnk....","...kkkkkkkkkk...","....kssssssk....","....kskssksk....","....kssssssk....","....ksskkssk....","..kkkkggggkkkk..","..ksggggggggsk..","..k.kggggggk.k..","....kggggggk....","....kgnggngk....",".....kggggk.....",".......nn.......","......nnnn......"],
  ghost:["................","......kkkk......",".....kbbbbk.....","....kbbbbbbk....","....kbkbbkbk....","....kbbbbbbk....","....kbbkkbbk....","....kbbbbbbk....","...kbbbbbbbbk...","...kbkbbbbkbk...","..kkkkkkkkkkkk..","..knnnnnnnnnnk..","...knnnnnnnnk...","....kkkkkkkk....","uu..uu..uu..uu..","................"],
- fish:["................","................","................","......kkkkkkk...","....kkgggggggk..","...kgggnggnggk.k","..kgwkgggggggkgk",".kgggggggggggggk",".krrgggnggngggk.","..kgggggggggkgk.","...kkgggggggk.kk",".....kkkkkkk....","................","................","................","................"]
+ fish:["................","................","................","......kkkkkkk...","....kkgggggggk..","...kgggnggnggk.k","..kgwkgggggggkgk",".kgggggggggggggk",".krrgggnggngggk.","..kgggggggggkgk.","...kkgggggggk.kk",".....kkkkkkk....","................","................","................","................"],
+ statue:["......kkkk......",".....ksyysk.....",".....kssssk.....","....kssssssk....","....kskssksk....","....kssssssk....","....ksskkssk....",".....kssssk.....",".kkksssssssskkk.",".kssssssssssssk.",".ksnssssssssnsk.","..kssssssssssk..","..ksssyyyysssk..","..kssssssssssk..","..kkkkkkkkkkkk..",".knnnnnnnnnnnnk."],
+ croc:["................","......k.k.k.....",".....kgkgkgk....","...kkkgggggggk..","..kgggggggggggk.",".kgrgggggggggggk","kgggggggggggggk.","kwwggggggggggk..","kkwwkgggggggk...",".kkkkkkkkkkkk...",".kg.kg.kg.kg.kg.",".kk.kk.kk.kk.kk.","................","................","................","................"]
 };
 function px(name,flip,over){
   const P=over?Object.assign({},PAL,over):PAL;
@@ -546,8 +548,8 @@ const PBS=[
  {k:'PB2',n:'Cánh đồng thốt nốt',boss:'Bù Nhìn Thốt Nốt',spr:'scare',d:'Giữa hàng thốt nốt Tri Tôn, bù nhìn bày bẫy câu sai.'},
  {k:'PB3',n:'Chợ nổi Long Xuyên',boss:'Ghe Ma Chợ Nổi',spr:'ghost',d:'Lúc trời chưa sáng, chiếc ghe ma len giữa chợ nổi, chở đầy câu sai.'},
  {k:'PB4',n:'Búng Bình Thiên',boss:'Cá Lóc Khổng Lồ',spr:'fish',d:'Dưới mặt hồ Búng Bình Thiên, con cá lóc khổng lồ rình đớp lỗi ngữ pháp.'},
- {k:'PB5',n:'Núi Ba Thê – Óc Eo',boss:'Tượng Đá Óc Eo',spr:'stork',d:'Sắp mở.'},
- {k:'PB6',n:'Cù lao Ông Hổ',boss:'Bóng Hổ Thử Thách',spr:'stork',d:'Sắp mở.'}
+ {k:'PB5',n:'Núi Ba Thê – Óc Eo',boss:'Tượng Đá Óc Eo',spr:'statue',d:'Giữa cánh đồng Ba Thê, pho tượng đá Óc Eo ngàn năm tỉnh giấc, ra câu đố ngữ pháp cho ai dám tới gần.'},
+ {k:'PB6',n:'Ngã ba sông Vàm Nao',boss:'Cá Sấu 5 Chân',spr:'croc',d:'Nơi hai dòng sông gặp nhau, con cá sấu năm chân trong truyền thuyết rình dưới xoáy nước Vàm Nao.'}
 ];
 const PBT=120,PBHP=15,PBLIVES=5;
 const WAVES=['Cơ bản','Trung cấp','Nâng cao'];
